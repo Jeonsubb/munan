@@ -1,0 +1,117 @@
+{
+ "response": {
+  "header": {
+   "resultCode": "0000",
+   "resultMsg": "OK"
+  },
+  "body": {
+   "items": {
+    "item": [
+     {
+      "title": "예약완료",
+      "alternativeTitle": null,
+      "creator": "홈페이지",
+      "regDate": "2022-01-01 01:40:58",
+      "collectionDb": "공연행사정보",
+      "subjectCategory": null,
+      "subjectKeyword": "1",
+      "extent": ".",
+      "description": null,
+      "spatial": null,
+      "temporalCoverage": " ",
+      "person": null,
+      "language": "kor",
+      "sourceTitle": "문의:.",
+      "rights": "제작:.||주최:.",
+      "copyrightOthers": null,
+      "uci": "G706+KSCD08-D.performInfo.0000001946",
+      "contributor": null
+     },
+     {
+      "title": "예약완료",
+      "alternativeTitle": null,
+      "creator": "홈페이지",
+      "regDate": "2022-01-01 01:40:58",
+      "collectionDb": "공연행사정보",
+      "subjectCategory": null,
+      "subjectKeyword": "1",
+      "extent": ".",
+      "description": null,
+      "spatial": null,
+      "temporalCoverage": " ",
+      "person": null,
+      "language": "kor",
+      "sourceTitle": "문의:.",
+      "rights": "제작:.||주최:.",
+      "copyrightOthers": null,
+      "uci": "G706+KSCD08-D.performInfo.0000001947",
+      "contributor": null
+     },
+     {
+      "title": "준비대관",
+      "alternativeTitle": null,
+      "creator": "홈페이지",
+      "regDate": "2022-01-01 01:40:58",
+      "collectionDb": "공연행사정보",
+      "subjectCategory": null,
+      "subjectKeyword": "0",
+      "extent": ".",
+      "description": null,
+      "spatial": null,
+      "temporalCoverage": " ",
+      "person": null,
+      "language": "kor",
+      "sourceTitle": "문의:.",
+      "rights": "제작:.||주최:.",
+      "copyrightOthers": null,
+      "uci": "G706+KSCD08-D.performInfo.0000001948",
+      "contributor": null
+     },
+     {
+      "title": "예약완료",
+      "alternativeTitle": null,
+      "creator": "홈페이지",
+      "regDate": "2022-01-01 01:40:58",
+      "collectionDb": "공연행사정보",
+      "subjectCategory": null,
+      "subjectKeyword": "0",
+      "extent": ".",
+      "description": null,
+      "spatial": null,
+      "temporalCoverage": " ",
+      "person": null,
+      "language": "kor",
+      "sourceTitle": "문의:.",
+      "rights": "제작:.||주최:.",
+      "copyrightOthers": null,
+      "uci": "G706+KSCD08-D.performInfo.0000001695",
+      "contributor": null
+     },
+     {
+      "title": "예약완료",
+      "alternativeTitle": null,
+      "creator": "홈페이지",
+      "regDate": "2022-01-01 01:40:58",
+      "collectionDb": "공연행사정보",
+      "subjectCategory": null,
+      "subjectKeyword": "0",
+      "extent": ".",
+      "description": null,
+      "spatial": null,
+      "temporalCoverage": " ",
+      "person": null,
+      "language": "kor",
+      "sourceTitle": "문의:.",
+      "rights": "제작:.||주최:.",
+      "copyrightOthers": null,
+      "uci": "G706+KSCD08-D.performInfo.0000001696",
+      "contributor": null
+     }
+    ]
+   },
+   "numOfRows": "5",
+   "pageNo": "1",
+   "totalCount": "2185"
+  }
+ }
+}

@@ -1,0 +1,393 @@
+import SwiftUI
+import UIKit
+
+// MARK: - 색
+
+/// 상태를 나타내는 색. 라이트/다크와 대비 증가 설정마다 배경 대비 4.5:1 이상이 되도록 고른 값이다.
+/// 색은 보조 수단이며, 상태는 항상 아이콘과 글자로 함께 전달한다.
+enum StatusTone: Sendable {
+    case ok, warning, danger, info, neutral
+
+    var color: Color {
+        switch self {
+        case .ok: return Self.dynamic(light: 0x0B6B2E, dark: 0x6FE09B, lightHC: 0x064D20, darkHC: 0x9DF0BD)
+        case .warning: return Self.dynamic(light: 0x8A4B00, dark: 0xFFB84D, lightHC: 0x663600, darkHC: 0xFFD08A)
+        case .danger: return Self.dynamic(light: 0xA1151A, dark: 0xFF8F89, lightHC: 0x7A0D11, darkHC: 0xFFB3AE)
+        case .info: return Self.dynamic(light: 0x0B4F9C, dark: 0x82BBFF, lightHC: 0x083A73, darkHC: 0xADD2FF)
+        case .neutral: return Color(.secondaryLabel)
+        }
+    }
+
+    private static func dynamic(light: UInt32, dark: UInt32, lightHC: UInt32, darkHC: UInt32) -> Color {
+        Color(UIColor { traits in
+            let highContrast = traits.accessibilityContrast == .high
+            let hex: UInt32
+            if traits.userInterfaceStyle == .dark { hex = highContrast ? darkHC : dark } else { hex = highContrast ? lightHC : light }
+            return UIColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                           blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        })
+    }
+}
+
+// MARK: - 접근성 환경
+
+private struct ForceOpaqueSurfacesKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// 시연과 UI 테스트에서 "투명도 줄이기"와 같은 효과를 강제로 켜는 값(시뮬레이터는 이 설정을 명령으로 바꿀 수 없다).
+    var forceOpaqueSurfaces: Bool {
+        get { self[ForceOpaqueSurfacesKey.self] }
+        set { self[ForceOpaqueSurfacesKey.self] = newValue }
+    }
+}
+
+// MARK: - 글래스 표면
+
+/// 카드 배경. iOS 26 이상은 Liquid Glass, iOS 17~18은 Material, 투명도 줄이기나 대비 증가가 켜져 있으면 불투명 배경.
+/// 긴 본문 뒤에는 쓰지 않는다(본문에는 `SolidCard`를 쓴다).
+struct GlassSurface: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.forceOpaqueSurfaces) private var forceOpaque
+    var cornerRadius: CGFloat = 22
+    var interactive = false
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        if reduceTransparency || forceOpaque || contrast == .increased {
+            content
+                .background(Color(.secondarySystemBackground), in: shape)
+                .overlay(shape.strokeBorder(Color.primary.opacity(contrast == .increased ? 0.7 : 0.25), lineWidth: contrast == .increased ? 2 : 1))
+        } else if #available(iOS 26.0, *) {
+            content.glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
+        } else {
+            content
+                .background(.ultraThinMaterial, in: shape)
+                .overlay(shape.strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
+        }
+    }
+}
+
+extension View {
+    func glassSurface(cornerRadius: CGFloat = 22, interactive: Bool = false) -> some View {
+        modifier(GlassSurface(cornerRadius: cornerRadius, interactive: interactive))
+    }
+}
+
+/// 요약 정보용 글래스 카드.
+struct GlassCard<Content: View>: View {
+    var padding: CGFloat = 18
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassSurface()
+    }
+}
+
+/// 본문 글이 들어가는 불투명 카드.
+struct SolidCard<Content: View>: View {
+    @Environment(\.colorSchemeContrast) private var contrast
+    var padding: CGFloat = 16
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        content
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemGroupedBackground), in: shape)
+            .overlay(shape.strokeBorder(Color.primary.opacity(contrast == .increased ? 0.6 : 0.1), lineWidth: contrast == .increased ? 1.5 : 0.5))
+    }
+}
+
+// MARK: - 버튼
+
+/// 화면의 핵심 행동 하나를 담는 하단 버튼. 한 손 조작과 휠체어 거치 상태를 고려해 화면 아래에 둔다.
+struct PrimaryActionButton: View {
+    var title: LocalizedStringKey
+    var systemImage: String
+    var hint: LocalizedStringKey?
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 32)
+                .padding(.vertical, 6)
+        }
+        .modifier(ProminentStyle())
+        .controlSize(.large)
+        .accessibilityHint(hint.map { Text($0) } ?? Text(""))
+    }
+}
+
+private struct ProminentStyle: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.forceOpaqueSurfaces) private var forceOpaque
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *), !reduceTransparency, !forceOpaque, contrast != .increased {
+            content.buttonStyle(.glassProminent)
+        } else {
+            content.buttonStyle(.borderedProminent)
+        }
+    }
+}
+
+/// 보조 행동 버튼. 터치 영역은 최소 44pt.
+struct SecondaryActionButton: View {
+    var title: LocalizedStringKey
+    var systemImage: String
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 28)
+                .padding(.vertical, 4)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+    }
+}
+
+/// 화면 아래에 고정되는 행동 영역.
+struct BottomActionBar<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: 10) { content }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 8)
+            .frame(maxWidth: .infinity)
+            .background(.bar)
+    }
+}
+
+// MARK: - 배지
+
+/// 아이콘과 글자로 상태를 전달하는 배지. 색만으로 구분하지 않는다.
+struct InfoBadge: View {
+    enum Kind: Hashable {
+        case sample, live, cached, verified, needsCheck, stairs, stepFree, confirmed, estimate
+
+        var symbol: String {
+            switch self {
+            case .sample: return "doc.badge.clock"
+            case .live: return "dot.radiowaves.left.and.right"
+            case .cached: return "clock.arrow.circlepath"
+            case .verified: return "checkmark.seal.fill"
+            case .needsCheck: return "exclamationmark.triangle.fill"
+            case .stairs: return "figure.stairs"
+            case .stepFree: return "figure.roll"
+            case .confirmed: return "person.2.badge.plus"
+            case .estimate: return "ruler"
+            }
+        }
+
+        var tone: StatusTone {
+            switch self {
+            case .sample, .needsCheck, .cached: return .warning
+            case .live, .verified, .stepFree, .confirmed: return .ok
+            case .stairs: return .danger
+            case .estimate: return .info
+            }
+        }
+
+        var defaultTitle: LocalizedStringKey {
+            switch self {
+            case .sample: return "샘플 데이터"
+            case .live: return "실시간"
+            case .cached: return "저장된 데이터"
+            case .verified: return "공식 자료 확인"
+            case .needsCheck: return "현장 확인 필요"
+            case .stairs: return "계단 있음"
+            case .stepFree: return "무계단"
+            case .confirmed: return "확인됨"
+            case .estimate: return "추정"
+            }
+        }
+    }
+
+    var kind: Kind
+    var title: LocalizedStringKey?
+
+    var body: some View {
+        Label {
+            Text(title ?? kind.defaultTitle)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.primary)
+        } icon: {
+            Image(systemName: kind.symbol)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(kind.tone.color)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(Color(.tertiarySystemFill), in: Capsule())
+        .overlay(Capsule().strokeBorder(kind.tone.color.opacity(0.7), lineWidth: 1))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+extension DataOrigin {
+    var badgeKind: InfoBadge.Kind {
+        switch self {
+        case .live: return .live
+        case .cache: return .cached
+        case .sample: return .sample
+        }
+    }
+}
+
+/// 데이터 출처 표기. 어떤 공공데이터를 썼는지와 샘플 여부를 모든 데이터 화면 아래에 적는다.
+struct DataSourceFooter: View {
+    var datasets: [DatasetInfo]
+    var origin: DataOrigin
+    var fetchedAt: Date?
+    var fallbackReason: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            InfoBadge(kind: origin.badgeKind)
+            ForEach(datasets, id: \.self) { dataset in
+                Text("출처: 한국체육산업개발(주) \(AppLanguage.current == .en ? dataset.nameEn : dataset.nameKo) (공공데이터포털 \(dataset.identifier))")
+            }
+            if let fetchedAt {
+                Text("기준 시각: \(fetchedAt.formatted(date: .abbreviated, time: .shortened))")
+            }
+            if let fallbackReason, origin != .live {
+                Text(fallbackReason)
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - 레이아웃 보조
+
+/// 글자 크기가 접근성 크기일 때 가로 배치를 세로 배치로 바꾼다.
+struct AdaptiveStack<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var spacing: CGFloat = 12
+    var horizontalAlignment: HorizontalAlignment = .leading
+    var verticalAlignment: VerticalAlignment = .center
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: horizontalAlignment, spacing: spacing) { content }
+        } else {
+            HStack(alignment: verticalAlignment, spacing: spacing) { content }
+        }
+    }
+}
+
+struct SectionTitle: View {
+    var title: LocalizedStringKey
+    var subtitle: LocalizedStringKey?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.title3.weight(.bold))
+            if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// 값이 비어 있을 때의 안내.
+struct EmptyNotice: View {
+    var systemImage: String
+    var title: LocalizedStringKey
+    var message: LocalizedStringKey
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Image(systemName: systemImage).font(.largeTitle).foregroundStyle(.secondary).accessibilityHidden(true)
+            Text(title).font(.headline)
+            Text(message).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 28)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// 필터 칩. 선택 상태를 색과 체크 기호, 접근성 특성으로 함께 전달한다.
+struct FilterChip: View {
+    var title: String
+    var isSelected: Bool
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                if isSelected { Image(systemName: "checkmark").font(.footnote.weight(.bold)) }
+                Text(verbatim: title).font(.subheadline.weight(.semibold))
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 44)
+            .foregroundStyle(isSelected ? Color(.systemBackground) : Color.primary)
+            .background(isSelected ? Color.primary : Color(.tertiarySystemFill), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+extension PlaceKind {
+    var symbolName: String {
+        switch self {
+        case .gate: return "door.left.hand.open"
+        case .emergencyExit: return "figure.walk.departure"
+        case .elevator: return "arrow.up.arrow.down.square"
+        case .ramp: return "road.lanes"
+        case .stairs: return "figure.stairs"
+        case .concourse: return "point.topleft.down.to.point.bottomright.curvepath"
+        case .seatZone: return "figure.roll"
+        case .restroomAccessible: return "toilet"
+        case .restroom: return "toilet"
+        case .nursingRoom: return "figure.and.child.holdinghands"
+        case .wheelchairRental: return "figure.roll"
+        case .strollerStorage: return "stroller"
+        case .infoDesk: return "info.circle"
+        case .firstAid: return "cross.case"
+        case .store: return "cart"
+        }
+    }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .gate: return "출입문"
+        case .emergencyExit: return "피난 출입구"
+        case .elevator: return "엘리베이터"
+        case .ramp: return "경사로"
+        case .stairs: return "계단"
+        case .concourse: return "통로"
+        case .seatZone: return "좌석 구역"
+        case .restroomAccessible: return "장애인 화장실"
+        case .restroom: return "화장실"
+        case .nursingRoom: return "수유실"
+        case .wheelchairRental: return "휠체어 대여"
+        case .strollerStorage: return "유아차 보관"
+        case .infoDesk: return "안내 데스크"
+        case .firstAid: return "의무실"
+        case .store: return "매점"
+        }
+    }
+}

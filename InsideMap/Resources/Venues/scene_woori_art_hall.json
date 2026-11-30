@@ -1,0 +1,18 @@
+{
+ "venueId": "woori_art_hall",
+ "modelFile": "woori_art_hall",
+ "modelNote": null,
+ "hiddenNodes": [
+  "roof"
+ ],
+ "stage": null,
+ "viewpoints": [],
+ "planWidthMeters": null,
+ "planWidthNote": null,
+ "topView": {
+  "image": "top_woori_art_hall",
+  "pixelsPerMeter": 26,
+  "widthPx": 1629,
+  "heightPx": 1568
+ }
+}

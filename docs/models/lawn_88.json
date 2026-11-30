@@ -1,0 +1,257 @@
+{
+ "id": "lawn_88",
+ "scnFile": "InsideMap/Resources/Models/lawn_88.scn",
+ "scnBytes": 3877849,
+ "source": {
+  "file": "88_glb.zip / 88JandiMadang.glb",
+  "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/88_glb.zip",
+  "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600",
+  "dataset": "공공데이터포털 15127487"
+ },
+ "sourceTriangles": 491804,
+ "triangles": 83833,
+ "coordinateSystem": "미터, Y-up, 오른손 좌표계. XZ 경계 상자 중심이 원점, 기준 바닥이 y=0.",
+ "transform": {
+  "unitScale": 1.0,
+  "axis": "none",
+  "translation": [
+   0.0603,
+   2.9,
+   2.2374
+  ],
+  "note": "최종 좌표 = (원본 좌표 x 단위 스케일, 축 변환 적용) + translation. 미터, Y-up."
+ },
+ "floorReference": "원본 좌표의 y = -2.9 m 를 y = 0 으로 옮겼다 (수평면 면적 분포에서 고른 기준 바닥).",
+ "bbox": {
+  "min": [
+   -44.0,
+   -0.009,
+   -41.535
+  ],
+  "max": [
+   44.0,
+   11.634,
+   41.535
+  ]
+ },
+ "bboxWithoutRoof": {
+  "min": [
+   -44.0,
+   -0.009,
+   -41.535
+  ],
+  "max": [
+   44.0,
+   11.634,
+   41.535
+  ]
+ },
+ "nodes": [
+  {
+   "name": "aisles",
+   "triangles": 2226,
+   "vertices": 1113,
+   "bbox": [
+    [
+     -16.183,
+     -0.009,
+     -13.743
+    ],
+    [
+     30.64,
+     1.149,
+     38.969
+    ]
+   ]
+  },
+  {
+   "name": "floor",
+   "triangles": 21059,
+   "vertices": 10537,
+   "bbox": [
+    [
+     -44.0,
+     0.136,
+     -41.535
+    ],
+    [
+     44.0,
+     1.634,
+     41.535
+    ]
+   ]
+  },
+  {
+   "name": "nature",
+   "triangles": 15808,
+   "vertices": 13823,
+   "bbox": [
+    [
+     -17.438,
+     0.835,
+     9.613
+    ],
+    [
+     27.047,
+     11.024,
+     32.318
+    ]
+   ]
+  },
+  {
+   "name": "other",
+   "triangles": 44740,
+   "vertices": 53854,
+   "bbox": [
+    [
+     -18.29,
+     0.133,
+     -13.892
+    ],
+    [
+     30.892,
+     11.634,
+     39.049
+    ]
+   ]
+  }
+ ],
+ "nodeTree": "rootNode > venue > (aisles, floor, nature, other)",
+ "material": "노드마다 재질 1개(lightingModel = constant, 양면). 색과 음영은 정점 색(color 소스)에 구워 넣었다. 법선 소스도 들어 있다.",
+ "simplification": {
+  "method": "재질별 정점 클러스터링(격자 스냅 후 병합, 퇴화·중복 삼각형 제거)",
+  "grid": {
+   "base": 0.04,
+   "factors": {
+    "aisles": 1.0,
+    "floor": 1.0,
+    "nature": 3.0,
+    "other": 1.0
+   }
+  },
+  "seatBoxes": null,
+  "croppedTriangles": null,
+  "droppedTriangles": 2296
+ },
+ "classificationRules": [
+  {
+   "group": "drop",
+   "materials": [
+    "Niraj_"
+   ],
+   "nodes": null,
+   "triangles": 2296
+  },
+  {
+   "group": "nature",
+   "materials": null,
+   "nodes": [
+    "stems",
+    "flowers"
+   ],
+   "triangles": 418050
+  },
+  {
+   "group": "floor",
+   "materials": [
+    "groundcover_seamless"
+   ],
+   "nodes": null,
+   "triangles": 23446
+  },
+  {
+   "group": "aisles",
+   "materials": [
+    "Concrete_Walk"
+   ],
+   "nodes": null,
+   "triangles": 2248
+  }
+ ],
+ "contains": {
+  "seats": {
+   "value": false,
+   "evidence": "좌석 형상이 없다. 잔디 지형과 보행로, 중앙 원형 바닥, 나무 2그루만 보인다."
+  },
+  "aisles": {
+   "value": true,
+   "evidence": "재질 Concrete_Walk(보행로)를 aisles 노드로 분리했다. 평면 뷰에서 중앙 원형 바닥을 둘러싼 고리 모양 보행로와 +Z 쪽으로 이어지는 진입로가 보인다."
+  },
+  "stage": {
+   "value": "unclear",
+   "evidence": "중앙에 지름 약 18.5 m의 원형 바닥(중심 약 (0, 2.3), 작은 계단 3개)이 있으나 이름이 없어 무대인지 광장인지 확인할 수 없다. other 노드에 포함되어 있다."
+  },
+  "roof": {
+   "value": false,
+   "evidence": "야외 잔디마당이며 지붕 구조물이 없다."
+  }
+ },
+ "hints": {
+  "centerCircle": {
+   "note": "평면 뷰에서 읽은 값(±0.5 m 오차 가능)",
+   "center": [
+    0.0,
+    2.3
+   ],
+   "radius": 9.25
+  }
+ },
+ "notes": [
+  "사람 모형(재질 Niraj_*, 삼각형 2,296개)을 제거했다.",
+  "모델이 실제 88잔디마당 전체를 나타내는지는 확인하지 못했다. 모델 범위는 약 88 m x 83 m이다.",
+  "휠체어석, 엘리베이터, 화장실, 대피로를 가리키는 노드 이름이나 재질 이름은 찾지 못했다. 이 모델만으로는 해당 시설의 위치를 알 수 없다.",
+  "iOS 26.5 시뮬레이터에서 SCNScene(url:) 로딩과 hitTestWithSegment 동작을 확인했다. 실제 기기에서는 확인하지 않았다.",
+  "법선 소스가 들어 있으나 원본의 면 방향이 일정하지 않아 조명 기반 셰이딩으로 바꾸면 얼룩이 생길 수 있다. 기본 재질은 constant 조명 모델과 정점 색을 쓴다."
+ ],
+ "topImage": {
+  "width": 1600,
+  "down": "+Z",
+  "file": "lawn_88_top.png",
+  "height": 1522,
+  "hiddenNodes": [
+   "roof"
+  ],
+  "gridSpacingMeters": 10,
+  "pixelsPerMeter": 16,
+  "centerWorldXZ": [
+   0,
+   0
+  ],
+  "centerPixel": [
+   800,
+   761
+  ],
+  "right": "+X",
+  "formula": "X = (u - width/2) / pixelsPerMeter, Z = (v - height/2) / pixelsPerMeter (u: 왼쪽에서, v: 위에서 센 픽셀)"
+ },
+ "perspImage": {
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "hiddenNodes": [
+   "roof"
+  ],
+  "eye": [
+   55,
+   50.599999999999994,
+   63.8
+  ],
+  "file": "lawn_88_persp.png"
+ },
+ "interiorImage": {
+  "fovDeg": 65,
+  "file": "lawn_88_interior.png",
+  "eye": [
+   0,
+   3,
+   -28
+  ],
+  "target": [
+   0,
+   1.2,
+   3
+  ]
+ }
+}

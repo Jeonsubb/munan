@@ -1,0 +1,18 @@
+{
+ "venueId": "lawn_88",
+ "modelFile": "lawn_88",
+ "modelNote": null,
+ "hiddenNodes": [
+  "roof"
+ ],
+ "stage": null,
+ "viewpoints": [],
+ "planWidthMeters": null,
+ "planWidthNote": null,
+ "topView": {
+  "image": "top_lawn_88",
+  "pixelsPerMeter": 16,
+  "widthPx": 1600,
+  "heightPx": 1522
+ }
+}

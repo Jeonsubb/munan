@@ -1,0 +1,1471 @@
+{
+  "id": "woori_art_hall",
+  "name": {
+    "ko": "우리금융아트홀",
+    "en": "Woori Financial Art Hall"
+  },
+  "aliases": [
+    "우리금융아트홀",
+    "우리금융 아트홀",
+    "올림픽공원 우리금융아트홀",
+    "Woori Art Hall"
+  ],
+  "summary": {
+    "ko": "공식 좌석배치도에 1층 A, B, C구역(GATE 3~6)과 2층 D, E, F구역(GATE 9, 12)이 표시되어 있고, 1층 최후열 양쪽에 휠체어 그림이 6개씩(합계 12개) 그려져 있다. 무대도면에는 '11인승' 승강기와 '리프트' 2곳, 주출입구, 부출입구가 표기되어 있다. 좌석배치도의 층과 무대도면의 층이 어떻게 대응하는지, 로비에서 휠체어석까지 단차가 없는지는 공식 자료로 확인하지 못했다.",
+    "en": "The official seat map shows 1F Zones A, B, C (GATE 3-6) and 2F Zones D, E, F (GATE 9, 12), with six wheelchair pictograms on each side of the last 1F row (12 in total). The stage drawings label an '11-person' elevator, two 'lifts', the main entrance and a secondary entrance. How the seat-map floors correspond to the drawing levels, and whether the path from the lobby to the wheelchair spaces is step-free, could not be confirmed from official material."
+  },
+  "sources": [
+    {
+      "id": "seatmap",
+      "title": "우리금융아트홀 좌석배치도 (form5_12.jpg)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/form5_12.jpg",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "arch1",
+      "title": "우리금융아트홀 무대도면 PDF: 전체평면도(객석1층), 2013-11-16, 1/300 (f09_2.zip)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/f09_2.zip",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "arch2",
+      "title": "우리금융아트홀 무대도면 PDF: 전체평면도(객석2층), 2013-11-16, 1/280 (f09_2.zip)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/f09_2.zip",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "page",
+      "title": "한국체육산업개발 대관&시설자료: 우리금융아트홀",
+      "url": "https://www.ksponco.or.kr/menu.es?mid=a10405050500",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "floors": [
+    {
+      "id": "1F",
+      "name": {
+        "ko": "객석 1층(좌석배치도)",
+        "en": "Auditorium 1F (seat map)"
+      },
+      "planImage": "plan_woori_art_hall_seatmap",
+      "planAspect": 1.1178,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "약식 좌석 안내도. 1층과 2층이 한 장에 그려져 있으며 축척이 없음.",
+        "en": "Schematic seat guide. 1F and 2F are drawn on one sheet with no scale."
+      }
+    },
+    {
+      "id": "2F",
+      "name": {
+        "ko": "객석 2층(좌석배치도)",
+        "en": "Auditorium 2F (seat map)"
+      },
+      "planImage": "plan_woori_art_hall_seatmap",
+      "planAspect": 1.1178,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "1층과 같은 약식 좌석 안내도를 사용함.",
+        "en": "Uses the same schematic seat guide as 1F."
+      }
+    },
+    {
+      "id": "L1",
+      "name": {
+        "ko": "무대도면: 전체평면도(객석 1층)",
+        "en": "Stage drawing: overall plan (auditorium lower level)"
+      },
+      "planImage": "plan_woori_art_hall_l1",
+      "planAspect": 0.707,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "무대와 분장실, 출입구가 그려진 건축 도면(2013년 11월 16일자, 축척 1/300). 좌석배치도의 층과의 대응은 확인하지 못함.",
+        "en": "Architectural drawing showing the stage, dressing rooms and entrances (dated 16 Nov 2013, scale 1/300). Correspondence with the seat-map floors is not confirmed."
+      }
+    },
+    {
+      "id": "L2",
+      "name": {
+        "ko": "무대도면: 전체평면도(객석 2층)",
+        "en": "Stage drawing: overall plan (auditorium upper level)"
+      },
+      "planImage": "plan_woori_art_hall_l2",
+      "planAspect": 0.707,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "라운지, 음료코너, 계단실2, 11인승 승강기가 표기된 건축 도면(2013년 11월 16일자, 축척 1/280). 좌석배치도의 층과의 대응은 확인하지 못함.",
+        "en": "Architectural drawing labelling the lounge, drinks corner, Staircase 2 and an 11-person elevator (dated 16 Nov 2013, scale 1/280). Correspondence with the seat-map floors is not confirmed."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "entrance_l",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "출입구(안내도 왼쪽)",
+        "en": "Entrance (left on the guide)"
+      },
+      "plan": {
+        "x": 0.3634,
+        "y": 0.9488
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "entrance_r",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "출입구(안내도 오른쪽)",
+        "en": "Entrance (right on the guide)"
+      },
+      "plan": {
+        "x": 0.6463,
+        "y": 0.9488
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "lobby",
+      "kind": "concourse",
+      "floor": "1F",
+      "name": {
+        "ko": "로비",
+        "en": "Lobby"
+      },
+      "plan": {
+        "x": 0.5049,
+        "y": 0.9101
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "gate_3",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "GATE 3",
+        "en": "GATE 3"
+      },
+      "plan": {
+        "x": 0.2843,
+        "y": 0.5767
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "gate_4",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "GATE 4",
+        "en": "GATE 4"
+      },
+      "plan": {
+        "x": 0.4078,
+        "y": 0.5767
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "gate_5",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "GATE 5",
+        "en": "GATE 5"
+      },
+      "plan": {
+        "x": 0.6033,
+        "y": 0.5767
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "gate_6",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "GATE 6",
+        "en": "GATE 6"
+      },
+      "plan": {
+        "x": 0.724,
+        "y": 0.5767
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "seat_wc_left",
+      "kind": "seatZone",
+      "floor": "1F",
+      "name": {
+        "ko": "휠체어석(GATE 3과 4 사이, A구역 뒤)",
+        "en": "Wheelchair spaces (between GATE 3 and 4, behind Zone A)"
+      },
+      "plan": {
+        "x": 0.3467,
+        "y": 0.5535
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도 1층 최후열(22열 뒤)에 국제 장애인 접근성 기호(휠체어 그림) 6개가 표시되어 있음. 글자 설명은 없음. 접근 경로의 단차 유무는 좌석배치도로 확인할 수 없어 현장 확인 필요.",
+        "en": "Six International Symbol of Access pictograms are drawn behind row 22 at the back of 1F on the seat map. There is no text caption. Step-free access cannot be confirmed from the seat map and needs on-site check."
+      }
+    },
+    {
+      "id": "seat_wc_right",
+      "kind": "seatZone",
+      "floor": "1F",
+      "name": {
+        "ko": "휠체어석(GATE 5와 6 사이, C구역 뒤)",
+        "en": "Wheelchair spaces (between GATE 5 and 6, behind Zone C)"
+      },
+      "plan": {
+        "x": 0.6657,
+        "y": 0.5535
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도 1층 최후열(22열 뒤)에 국제 장애인 접근성 기호(휠체어 그림) 6개가 표시되어 있음. 글자 설명은 없음. 접근 경로의 단차 유무는 좌석배치도로 확인할 수 없어 현장 확인 필요.",
+        "en": "Six International Symbol of Access pictograms are drawn behind row 22 at the back of 1F on the seat map. There is no text caption. Step-free access cannot be confirmed from the seat map and needs on-site check."
+      }
+    },
+    {
+      "id": "seat_a",
+      "kind": "seatZone",
+      "floor": "1F",
+      "name": {
+        "ko": "A구역(1층)",
+        "en": "Zone A (1F)"
+      },
+      "plan": {
+        "x": 0.3467,
+        "y": 0.4062
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "seat_b",
+      "kind": "seatZone",
+      "floor": "1F",
+      "name": {
+        "ko": "B구역(1층)",
+        "en": "Zone B (1F)"
+      },
+      "plan": {
+        "x": 0.5049,
+        "y": 0.4062
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "seat_c",
+      "kind": "seatZone",
+      "floor": "1F",
+      "name": {
+        "ko": "C구역(1층)",
+        "en": "Zone C (1F)"
+      },
+      "plan": {
+        "x": 0.6657,
+        "y": 0.4062
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "restroom_l",
+      "kind": "restroom",
+      "floor": "1F",
+      "name": {
+        "ko": "화장실(안내도 왼쪽)",
+        "en": "Restroom (left on the guide)"
+      },
+      "plan": {
+        "x": 0.2455,
+        "y": 0.3907
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "restroom_r",
+      "kind": "restroom",
+      "floor": "1F",
+      "name": {
+        "ko": "화장실(안내도 오른쪽)",
+        "en": "Restroom (right on the guide)"
+      },
+      "plan": {
+        "x": 0.767,
+        "y": 0.3907
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "ticket_office",
+      "kind": "infoDesk",
+      "floor": "1F",
+      "name": {
+        "ko": "매표소",
+        "en": "Ticket office"
+      },
+      "plan": {
+        "x": 0.2455,
+        "y": 0.4434
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "cloakroom",
+      "kind": "infoDesk",
+      "floor": "1F",
+      "name": {
+        "ko": "물품보관소",
+        "en": "Cloakroom"
+      },
+      "plan": {
+        "x": 0.2455,
+        "y": 0.4961
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 '물품보관소'로 표기됨. 유아차나 휠체어 보관 가능 여부는 확인하지 못함. 좌표는 약식 안내도 위의 위치임.",
+        "en": "Labelled 'cloakroom' on the seat map. Whether strollers or wheelchairs can be stored is not confirmed. The coordinate is the position on the schematic guide."
+      }
+    },
+    {
+      "id": "cafeteria",
+      "kind": "store",
+      "floor": "1F",
+      "name": {
+        "ko": "카페테리아",
+        "en": "Cafeteria"
+      },
+      "plan": {
+        "x": 0.767,
+        "y": 0.4961
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "gate_9",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "GATE 9",
+        "en": "GATE 9"
+      },
+      "plan": {
+        "x": 0.2843,
+        "y": 0.7054
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "gate_12",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "GATE 12",
+        "en": "GATE 12"
+      },
+      "plan": {
+        "x": 0.724,
+        "y": 0.7054
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "seat_d",
+      "kind": "seatZone",
+      "floor": "2F",
+      "name": {
+        "ko": "D구역(2층)",
+        "en": "Zone D (2F)"
+      },
+      "plan": {
+        "x": 0.3467,
+        "y": 0.7597
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "seat_e",
+      "kind": "seatZone",
+      "floor": "2F",
+      "name": {
+        "ko": "E구역(2층)",
+        "en": "Zone E (2F)"
+      },
+      "plan": {
+        "x": 0.5049,
+        "y": 0.7597
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "seat_f",
+      "kind": "seatZone",
+      "floor": "2F",
+      "name": {
+        "ko": "F구역(2층)",
+        "en": "Zone F (2F)"
+      },
+      "plan": {
+        "x": 0.6657,
+        "y": 0.7597
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도에 글자로 표기되어 있음. 좌석배치도는 약식 안내도여서 좌표는 안내도 위의 위치이며 실제 건물 내 위치와 다를 수 있음.",
+        "en": "Labelled in text on the seat map. The seat map is a schematic guide, so the coordinate is the position on the guide and may differ from the real location in the building."
+      }
+    },
+    {
+      "id": "gate_main",
+      "kind": "gate",
+      "floor": "L1",
+      "name": {
+        "ko": "주출입구",
+        "en": "Main entrance"
+      },
+      "plan": {
+        "x": 0.8822,
+        "y": 0.6659
+      },
+      "verified": true,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "무대도면(전체평면도)에 글자로 표기되어 있음. 이 도면의 층과 좌석배치도의 1층, 2층이 어떻게 대응하는지는 확인하지 못함.",
+        "en": "Labelled in text on the stage drawings (overall plan). How this drawing's level corresponds to 1F/2F of the seat map is not confirmed."
+      }
+    },
+    {
+      "id": "gate_hall",
+      "kind": "gate",
+      "floor": "L1",
+      "name": {
+        "ko": "공연장출입구",
+        "en": "Hall entrance"
+      },
+      "plan": {
+        "x": 0.9013,
+        "y": 0.5624
+      },
+      "verified": true,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "무대도면에 '공연장출입구'로 표기됨. 바로 옆에 계단 기호가 있음. 관객용인지 출연자용인지는 도면에 적혀 있지 않음.",
+        "en": "Labelled 'hall entrance' on the stage drawing. A stair symbol is drawn right next to it. The drawing does not say whether it is for audience or performers."
+      }
+    },
+    {
+      "id": "gate_sub",
+      "kind": "gate",
+      "floor": "L1",
+      "name": {
+        "ko": "부출입구",
+        "en": "Secondary entrance"
+      },
+      "plan": {
+        "x": 0.126,
+        "y": 0.588
+      },
+      "verified": true,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "무대도면에 '부출입구'로 표기됨. 문 바깥에 계단 기호가 그려져 있음.",
+        "en": "Labelled 'secondary entrance' on the stage drawing. A stair symbol is drawn outside the door."
+      }
+    },
+    {
+      "id": "elev_11_l1",
+      "kind": "elevator",
+      "floor": "L1",
+      "name": {
+        "ko": "엘리베이터(11인승)",
+        "en": "Elevator (11-person)"
+      },
+      "plan": {
+        "x": 0.3298,
+        "y": 0.4484
+      },
+      "verified": true,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "도면에 '11인승'으로 표기된 승강기. 객석 1층 도면과 객석 2층 도면의 대응하는 위치(계단 옆)에 모두 표기되어 있음. 좌석배치도의 층과의 대응은 미확인.",
+        "en": "An elevator labelled '11-person' on the drawing. It is labelled at the corresponding position (next to stairs) on both the lower and upper auditorium drawings. Correspondence with the seat-map floors is not confirmed."
+      }
+    },
+    {
+      "id": "lift_sub_l1",
+      "kind": "elevator",
+      "floor": "L1",
+      "name": {
+        "ko": "리프트(부출입구 옆)",
+        "en": "Lift (by the secondary entrance)"
+      },
+      "plan": {
+        "x": 0.202,
+        "y": 0.5933
+      },
+      "verified": true,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "도면에 '리프트'로 표기된 X 표시 사각형. 승객용인지 화물용인지는 도면에 적혀 있지 않음. 현장 확인 필요.",
+        "en": "A crossed box labelled 'lift' on the drawing. The drawing does not say whether it is for passengers or freight. Needs on-site check."
+      }
+    },
+    {
+      "id": "lift_hall_l1",
+      "kind": "elevator",
+      "floor": "L1",
+      "name": {
+        "ko": "리프트(공연장출입구 옆)",
+        "en": "Lift (by the hall entrance)"
+      },
+      "plan": {
+        "x": 0.8319,
+        "y": 0.557
+      },
+      "verified": true,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "도면에 '리프트'로 표기된 X 표시 사각형. 승객용인지 화물용인지는 도면에 적혀 있지 않음. 현장 확인 필요.",
+        "en": "A crossed box labelled 'lift' on the drawing. The drawing does not say whether it is for passengers or freight. Needs on-site check."
+      }
+    },
+    {
+      "id": "stairs_l1_a",
+      "kind": "stairs",
+      "floor": "L1",
+      "name": {
+        "ko": "계단(11인승 엘리베이터 옆)",
+        "en": "Stairs (next to the 11-person elevator)"
+      },
+      "plan": {
+        "x": 0.357,
+        "y": 0.449
+      },
+      "verified": false,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the drawing; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "elev_11_l2",
+      "kind": "elevator",
+      "floor": "L2",
+      "name": {
+        "ko": "엘리베이터(11인승)",
+        "en": "Elevator (11-person)"
+      },
+      "plan": {
+        "x": 0.5422,
+        "y": 0.5926
+      },
+      "verified": true,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "도면에 '11인승'으로 표기된 승강기. 객석 1층 도면과 객석 2층 도면의 대응하는 위치(계단 옆)에 모두 표기되어 있음. 좌석배치도의 층과의 대응은 미확인.",
+        "en": "An elevator labelled '11-person' on the drawing. It is labelled at the corresponding position (next to stairs) on both the lower and upper auditorium drawings. Correspondence with the seat-map floors is not confirmed."
+      }
+    },
+    {
+      "id": "stairs_2",
+      "kind": "stairs",
+      "floor": "L2",
+      "name": {
+        "ko": "계단실2",
+        "en": "Staircase 2"
+      },
+      "plan": {
+        "x": 0.3972,
+        "y": 0.6115
+      },
+      "verified": true,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "무대도면(전체평면도)에 글자로 표기되어 있음. 이 도면의 층과 좌석배치도의 1층, 2층이 어떻게 대응하는지는 확인하지 못함.",
+        "en": "Labelled in text on the stage drawings (overall plan). How this drawing's level corresponds to 1F/2F of the seat map is not confirmed."
+      }
+    },
+    {
+      "id": "lounge",
+      "kind": "concourse",
+      "floor": "L2",
+      "name": {
+        "ko": "라운지",
+        "en": "Lounge"
+      },
+      "plan": {
+        "x": 0.39,
+        "y": 0.6602
+      },
+      "verified": true,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "무대도면(전체평면도)에 글자로 표기되어 있음. 이 도면의 층과 좌석배치도의 1층, 2층이 어떻게 대응하는지는 확인하지 못함.",
+        "en": "Labelled in text on the stage drawings (overall plan). How this drawing's level corresponds to 1F/2F of the seat map is not confirmed."
+      }
+    },
+    {
+      "id": "drink_corner",
+      "kind": "store",
+      "floor": "L2",
+      "name": {
+        "ko": "음료코너",
+        "en": "Drinks corner"
+      },
+      "plan": {
+        "x": 0.4395,
+        "y": 0.6372
+      },
+      "verified": true,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "무대도면(전체평면도)에 글자로 표기되어 있음. 이 도면의 층과 좌석배치도의 1층, 2층이 어떻게 대응하는지는 확인하지 못함.",
+        "en": "Labelled in text on the stage drawings (overall plan). How this drawing's level corresponds to 1F/2F of the seat map is not confirmed."
+      }
+    },
+    {
+      "id": "restroom_l2_a",
+      "kind": "restroom",
+      "floor": "L2",
+      "name": {
+        "ko": "화장실(라운지 쪽, 추정)",
+        "en": "Restroom (lounge side, assumed)"
+      },
+      "plan": {
+        "x": 0.4635,
+        "y": 0.6041
+      },
+      "verified": false,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "도면에 명칭이 없고 칸막이와 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 확인하지 못함. 현장 확인 필요.",
+        "en": "No name on the drawing; assumed to be a restroom from stall and fixture symbols. Whether an accessible restroom exists is not confirmed. Needs on-site check."
+      }
+    },
+    {
+      "id": "restroom_l2_b",
+      "kind": "restroom",
+      "floor": "L2",
+      "name": {
+        "ko": "화장실(반대쪽, 추정)",
+        "en": "Restroom (opposite side, assumed)"
+      },
+      "plan": {
+        "x": 0.4635,
+        "y": 0.3147
+      },
+      "verified": false,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "도면에 명칭이 없고 칸막이와 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 확인하지 못함. 현장 확인 필요.",
+        "en": "No name on the drawing; assumed to be a restroom from stall and fixture symbols. Whether an accessible restroom exists is not confirmed. Needs on-site check."
+      }
+    },
+    {
+      "id": "stairs_l2_b",
+      "kind": "stairs",
+      "floor": "L2",
+      "name": {
+        "ko": "계단(반대쪽)",
+        "en": "Stairs (opposite side)"
+      },
+      "plan": {
+        "x": 0.3972,
+        "y": 0.3065
+      },
+      "verified": false,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the drawing; identified from the stair symbol."
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "from": "entrance_l",
+      "to": "lobby",
+      "kind": "door",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l2",
+      "from": "entrance_r",
+      "to": "lobby",
+      "kind": "door",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l3",
+      "from": "lobby",
+      "to": "gate_3",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l4",
+      "from": "lobby",
+      "to": "gate_4",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l5",
+      "from": "lobby",
+      "to": "gate_5",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l6",
+      "from": "lobby",
+      "to": "gate_6",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l7",
+      "from": "gate_3",
+      "to": "seat_wc_left",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l8",
+      "from": "gate_4",
+      "to": "seat_wc_left",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l9",
+      "from": "gate_5",
+      "to": "seat_wc_right",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l10",
+      "from": "gate_6",
+      "to": "seat_wc_right",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l11",
+      "from": "gate_3",
+      "to": "seat_a",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l12",
+      "from": "gate_4",
+      "to": "seat_a",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l13",
+      "from": "gate_4",
+      "to": "seat_b",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l14",
+      "from": "gate_5",
+      "to": "seat_b",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l15",
+      "from": "gate_5",
+      "to": "seat_c",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l16",
+      "from": "gate_6",
+      "to": "seat_c",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l17",
+      "from": "lobby",
+      "to": "restroom_l",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l18",
+      "from": "lobby",
+      "to": "restroom_r",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l19",
+      "from": "lobby",
+      "to": "ticket_office",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l20",
+      "from": "lobby",
+      "to": "cloakroom",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l21",
+      "from": "lobby",
+      "to": "cafeteria",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l22",
+      "from": "lobby",
+      "to": "gate_9",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "1층 로비에서 2층 GATE로 올라가는 수단(계단, 엘리베이터)은 좌석배치도에 표시되어 있지 않음. 무계단 여부 미확인.",
+        "en": "How to get from the 1F lobby up to the 2F gates (stairs or elevator) is not shown on the seat map. Step-free status unknown."
+      }
+    },
+    {
+      "id": "l23",
+      "from": "lobby",
+      "to": "gate_12",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "1층 로비에서 2층 GATE로 올라가는 수단(계단, 엘리베이터)은 좌석배치도에 표시되어 있지 않음. 무계단 여부 미확인.",
+        "en": "How to get from the 1F lobby up to the 2F gates (stairs or elevator) is not shown on the seat map. Step-free status unknown."
+      }
+    },
+    {
+      "id": "l24",
+      "from": "gate_9",
+      "to": "seat_d",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l25",
+      "from": "gate_9",
+      "to": "seat_e",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l26",
+      "from": "gate_12",
+      "to": "seat_e",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l27",
+      "from": "gate_12",
+      "to": "seat_f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석배치도는 약식 안내도여서 실제 동선, 거리, 단차 유무를 확인할 수 없음.",
+        "en": "The seat map is schematic, so the real path, distance and step-free status cannot be confirmed."
+      }
+    },
+    {
+      "id": "l28",
+      "from": "elev_11_l1",
+      "to": "elev_11_l2",
+      "kind": "elevator",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": true,
+      "verified": true,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "두 도면의 대응하는 위치에 '11인승' 승강기가 표기되어 있음. 운행 여부와 운행 시간은 현장 확인 필요.",
+        "en": "An '11-person' elevator is labelled at the corresponding position on both drawings. Operation and hours need on-site check."
+      }
+    },
+    {
+      "id": "l29",
+      "from": "lounge",
+      "to": "elev_11_l2",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "같은 도면 안에서 인접해 보이는 시설을 연결한 것으로, 실제 동선과 단차 유무는 확인하지 못함.",
+        "en": "Connects facilities that look adjacent on the same drawing; the real path and step-free status are not confirmed."
+      }
+    },
+    {
+      "id": "l30",
+      "from": "lounge",
+      "to": "stairs_2",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "같은 도면 안에서 인접해 보이는 시설을 연결한 것으로, 실제 동선과 단차 유무는 확인하지 못함.",
+        "en": "Connects facilities that look adjacent on the same drawing; the real path and step-free status are not confirmed."
+      }
+    },
+    {
+      "id": "l31",
+      "from": "lounge",
+      "to": "drink_corner",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "같은 도면 안에서 인접해 보이는 시설을 연결한 것으로, 실제 동선과 단차 유무는 확인하지 못함.",
+        "en": "Connects facilities that look adjacent on the same drawing; the real path and step-free status are not confirmed."
+      }
+    },
+    {
+      "id": "l32",
+      "from": "lounge",
+      "to": "restroom_l2_a",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "arch2",
+      "note": {
+        "ko": "같은 도면 안에서 인접해 보이는 시설을 연결한 것으로, 실제 동선과 단차 유무는 확인하지 못함.",
+        "en": "Connects facilities that look adjacent on the same drawing; the real path and step-free status are not confirmed."
+      }
+    },
+    {
+      "id": "l33",
+      "from": "elev_11_l1",
+      "to": "stairs_l1_a",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "arch1",
+      "note": {
+        "ko": "같은 도면 안에서 인접해 보이는 시설을 연결한 것으로, 실제 동선과 단차 유무는 확인하지 못함.",
+        "en": "Connects facilities that look adjacent on the same drawing; the real path and step-free status are not confirmed."
+      }
+    }
+  ],
+  "seatZones": [
+    {
+      "id": "wc_left",
+      "placeId": "seat_wc_left",
+      "name": {
+        "ko": "휠체어석(GATE 3과 4 사이)",
+        "en": "Wheelchair spaces (between GATE 3 and 4)"
+      },
+      "capacity": 6,
+      "capacityNote": {
+        "ko": "좌석배치도에 그려진 휠체어 그림의 개수(6개)를 센 값임. 좌석 수가 글자로 적혀 있지는 않음.",
+        "en": "Counted from the wheelchair pictograms on the seat map (6). The number is not printed in text."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "wc_right",
+      "placeId": "seat_wc_right",
+      "name": {
+        "ko": "휠체어석(GATE 5와 6 사이)",
+        "en": "Wheelchair spaces (between GATE 5 and 6)"
+      },
+      "capacity": 6,
+      "capacityNote": {
+        "ko": "좌석배치도에 그려진 휠체어 그림의 개수(6개)를 센 값임. 좌석 수가 글자로 적혀 있지는 않음.",
+        "en": "Counted from the wheelchair pictograms on the seat map (6). The number is not printed in text."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "zone_a",
+      "placeId": "seat_a",
+      "name": {
+        "ko": "A구역(1층)",
+        "en": "Zone A (1F)"
+      },
+      "capacity": null,
+      "capacityNote": {
+        "ko": "구역별 좌석 수는 좌석배치도에 합계로 적혀 있지 않아 기재하지 않음.",
+        "en": "Per-zone seat totals are not printed on the seat map, so none is given."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "zone_b",
+      "placeId": "seat_b",
+      "name": {
+        "ko": "B구역(1층)",
+        "en": "Zone B (1F)"
+      },
+      "capacity": null,
+      "capacityNote": {
+        "ko": "구역별 좌석 수는 좌석배치도에 합계로 적혀 있지 않아 기재하지 않음.",
+        "en": "Per-zone seat totals are not printed on the seat map, so none is given."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "zone_c",
+      "placeId": "seat_c",
+      "name": {
+        "ko": "C구역(1층)",
+        "en": "Zone C (1F)"
+      },
+      "capacity": null,
+      "capacityNote": {
+        "ko": "구역별 좌석 수는 좌석배치도에 합계로 적혀 있지 않아 기재하지 않음.",
+        "en": "Per-zone seat totals are not printed on the seat map, so none is given."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "zone_d",
+      "placeId": "seat_d",
+      "name": {
+        "ko": "D구역(2층)",
+        "en": "Zone D (2F)"
+      },
+      "capacity": null,
+      "capacityNote": {
+        "ko": "구역별 좌석 수는 좌석배치도에 합계로 적혀 있지 않아 기재하지 않음.",
+        "en": "Per-zone seat totals are not printed on the seat map, so none is given."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "zone_e",
+      "placeId": "seat_e",
+      "name": {
+        "ko": "E구역(2층)",
+        "en": "Zone E (2F)"
+      },
+      "capacity": null,
+      "capacityNote": {
+        "ko": "구역별 좌석 수는 좌석배치도에 합계로 적혀 있지 않아 기재하지 않음.",
+        "en": "Per-zone seat totals are not printed on the seat map, so none is given."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "zone_f",
+      "placeId": "seat_f",
+      "name": {
+        "ko": "F구역(2층)",
+        "en": "Zone F (2F)"
+      },
+      "capacity": null,
+      "capacityNote": {
+        "ko": "구역별 좌석 수는 좌석배치도에 합계로 적혀 있지 않아 기재하지 않음.",
+        "en": "Per-zone seat totals are not printed on the seat map, so none is given."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    }
+  ],
+  "evacuation": [
+    {
+      "zoneId": "wc_left",
+      "exitPlaceId": "entrance_l",
+      "via": [
+        "gate_3",
+        "lobby"
+      ],
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "평면도만으로는 무계단 여부를 확인할 수 없음. 좌석배치도는 약식 안내도이며 비상구가 표시되어 있지 않음.",
+        "en": "Step-free status cannot be confirmed from the plan alone. The seat map is schematic and shows no emergency exits."
+      }
+    },
+    {
+      "zoneId": "wc_right",
+      "exitPlaceId": "entrance_r",
+      "via": [
+        "gate_6",
+        "lobby"
+      ],
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "평면도만으로는 무계단 여부를 확인할 수 없음. 좌석배치도는 약식 안내도이며 비상구가 표시되어 있지 않음.",
+        "en": "Step-free status cannot be confirmed from the plan alone. The seat map is schematic and shows no emergency exits."
+      }
+    }
+  ]
+}

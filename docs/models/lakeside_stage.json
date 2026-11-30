@@ -1,0 +1,301 @@
+{
+ "id": "lakeside_stage",
+ "scnFile": "InsideMap/Resources/Models/lakeside_stage.scn",
+ "scnBytes": 11515864,
+ "source": {
+  "file": "lake_glb.zip / OlympicPark_LakeSideStage.glb",
+  "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/lake_glb.zip",
+  "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600",
+  "dataset": "공공데이터포털 15127487"
+ },
+ "sourceTriangles": 665670,
+ "triangles": 197796,
+ "coordinateSystem": "미터, Y-up, 오른손 좌표계. XZ 경계 상자 중심이 원점, 기준 바닥이 y=0.",
+ "transform": {
+  "unitScale": 1.0,
+  "axis": "none",
+  "translation": [
+   -0.9717,
+   2.0,
+   -4.2225
+  ],
+  "note": "최종 좌표 = (원본 좌표 x 단위 스케일, 축 변환 적용) + translation. 미터, Y-up."
+ },
+ "floorReference": "원본 좌표의 y = -2.0 m 를 y = 0 으로 옮겼다 (수평면 면적 분포에서 고른 기준 바닥).",
+ "bbox": {
+  "min": [
+   -37.883,
+   -1.007,
+   -32.252
+  ],
+  "max": [
+   37.972,
+   17.563,
+   32.131
+  ]
+ },
+ "bboxWithoutRoof": {
+  "min": [
+   -37.883,
+   -1.007,
+   -32.252
+  ],
+  "max": [
+   37.972,
+   17.563,
+   32.131
+  ]
+ },
+ "nodes": [
+  {
+   "name": "seats",
+   "triangles": 3885,
+   "vertices": 2562,
+   "bbox": [
+    [
+     -16.306,
+     2.323,
+     9.409
+    ],
+    [
+     17.445,
+     3.083,
+     20.01
+    ]
+   ]
+  },
+  {
+   "name": "fences",
+   "triangles": 1165,
+   "vertices": 791,
+   "bbox": [
+    [
+     -26.393,
+     -0.021,
+     -30.245
+    ],
+    [
+     23.029,
+     3.333,
+     14.451
+    ]
+   ]
+  },
+  {
+   "name": "stage",
+   "triangles": 5628,
+   "vertices": 3176,
+   "bbox": [
+    [
+     -36.582,
+     -1.007,
+     -32.252
+    ],
+    [
+     34.842,
+     4.908,
+     31.309
+    ]
+   ]
+  },
+  {
+   "name": "roof",
+   "triangles": 19491,
+   "vertices": 9701,
+   "bbox": [
+    [
+     -18.542,
+     2.323,
+     6.756
+    ],
+    [
+     20.318,
+     5.605,
+     20.269
+    ]
+   ]
+  },
+  {
+   "name": "nature",
+   "triangles": 140124,
+   "vertices": 223705,
+   "bbox": [
+    [
+     -37.883,
+     -0.839,
+     -31.923
+    ],
+    [
+     37.972,
+     17.563,
+     32.131
+    ]
+   ]
+  },
+  {
+   "name": "other",
+   "triangles": 27503,
+   "vertices": 13512,
+   "bbox": [
+    [
+     -19.299,
+     2.343,
+     0.216
+    ],
+    [
+     19.34,
+     9.245,
+     22.264
+    ]
+   ]
+  }
+ ],
+ "nodeTree": "rootNode > venue > (seats, fences, stage, roof, nature, other)",
+ "material": "노드마다 재질 1개(lightingModel = constant, 양면). 색과 음영은 정점 색(color 소스)에 구워 넣었다. 법선 소스도 들어 있다.",
+ "simplification": {
+  "method": "재질별 정점 클러스터링(격자 스냅 후 병합, 퇴화·중복 삼각형 제거)",
+  "grid": {
+   "base": 0.04,
+   "factors": {
+    "seats": 1.0,
+    "fences": 1.0,
+    "stage": 1.0,
+    "roof": 1.0,
+    "nature": 3.0,
+    "other": 1.0
+   }
+  },
+  "seatBoxes": null,
+  "croppedTriangles": null,
+  "droppedTriangles": 0
+ },
+ "classificationRules": [
+  {
+   "group": "seats",
+   "materials": null,
+   "nodes": [
+    "돌의자"
+   ],
+   "triangles": 5874
+  },
+  {
+   "group": "roof",
+   "materials": null,
+   "nodes": [
+    "등나무"
+   ],
+   "triangles": 20704
+  },
+  {
+   "group": "fences",
+   "materials": null,
+   "nodes": [
+    "팬스"
+   ],
+   "triangles": 11062
+  },
+  {
+   "group": "stage",
+   "materials": null,
+   "nodes": [
+    "1.Stage"
+   ],
+   "triangles": 10414
+  },
+  {
+   "group": "nature",
+   "materials": null,
+   "nodes": [
+    "3.Nature_object"
+   ],
+   "triangles": 379280
+  }
+ ],
+ "contains": {
+  "seats": {
+   "value": true,
+   "evidence": "노드 돌의자를 seats 노드로 분리했다. 평면 뷰에서 원형 바닥의 +Z 쪽에 호 모양의 벤치 5~6열이 보인다."
+  },
+  "aisles": {
+   "value": true,
+   "evidence": "평면 뷰에서 벤치 열을 끊는 방사형 계단 통로가 보인다. 이름이 없어 별도 노드로 분리하지 못했고 stage 노드(1.Stage)에 포함되어 있다."
+  },
+  "stage": {
+   "value": true,
+   "evidence": "노드 1.Stage를 stage 노드로 분리했다. 다만 이 노드는 원형 바닥뿐 아니라 계단식 객석 기단과 주변 구조물 전체를 포함한다. 평면 뷰에서 중심 약 (-0.9, -4.5), 바깥 반지름 약 9.4 m의 원형 바닥(테두리 있음)이 보인다. 무대 위 구조물(지붕, 스크린)은 없다."
+  },
+  "roof": {
+   "value": false,
+   "evidence": "야외 공연장이며 건물 지붕은 없다. 객석 위쪽의 등나무(퍼걸러) 노드가 평면 뷰에서 객석을 가리기 때문에 roof 노드로 분리해 두었다."
+  }
+ },
+ "hints": {
+  "stageCircle": {
+   "note": "평면 뷰에서 읽은 값(±0.5 m 오차 가능)",
+   "center": [
+    -0.9,
+    -4.5
+   ],
+   "outerRadius": 9.4,
+   "y": 0.0
+  }
+ },
+ "notes": [
+  "기준 바닥을 가장 넓은 수평면(원본 y=-2.0, 원형 바닥 높이)으로 잡았기 때문에 그보다 낮은 면(원본 y=-3.0)이 y=-1.0에 남아 있다.",
+  "지시된 이름 목록에 없던 nature 노드(나무, 잔디)를 추가했다.",
+  "휠체어석, 엘리베이터, 화장실, 대피로를 가리키는 노드 이름이나 재질 이름은 찾지 못했다. 이 모델만으로는 해당 시설의 위치를 알 수 없다.",
+  "iOS 26.5 시뮬레이터에서 SCNScene(url:) 로딩과 hitTestWithSegment 동작을 확인했다. 실제 기기에서는 확인하지 않았다.",
+  "법선 소스가 들어 있으나 원본의 면 방향이 일정하지 않아 조명 기반 셰이딩으로 바꾸면 얼룩이 생길 수 있다. 기본 재질은 constant 조명 모델과 정점 색을 쓴다."
+ ],
+ "topImage": {
+  "centerWorldXZ": [
+   0,
+   0
+  ],
+  "right": "+X",
+  "formula": "X = (u - width/2) / pixelsPerMeter, Z = (v - height/2) / pixelsPerMeter (u: 왼쪽에서, v: 위에서 센 픽셀)",
+  "gridSpacingMeters": 10,
+  "down": "+Z",
+  "hiddenNodes": [
+   "roof"
+  ],
+  "width": 1671,
+  "file": "lakeside_stage_top.png",
+  "height": 1454,
+  "centerPixel": [
+   835.5,
+   727
+  ],
+  "pixelsPerMeter": 19
+ },
+ "perspImage": {
+  "hiddenNodes": [
+   "roof"
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "file": "lakeside_stage_persp.png",
+  "eye": [
+   47.465,
+   43.6678,
+   55.059400000000004
+  ]
+ },
+ "interiorImage": {
+  "fovDeg": 65,
+  "eye": [
+   0,
+   3.3,
+   10.5
+  ],
+  "file": "lakeside_stage_interior.png",
+  "target": [
+   0.5,
+   1,
+   -5
+  ]
+ }
+}

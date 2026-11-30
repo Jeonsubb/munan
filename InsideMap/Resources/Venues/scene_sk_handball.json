@@ -1,0 +1,18 @@
+{
+ "venueId": "sk_handball",
+ "modelFile": "sk_handball",
+ "modelNote": null,
+ "hiddenNodes": [
+  "roof"
+ ],
+ "stage": null,
+ "viewpoints": [],
+ "planWidthMeters": null,
+ "planWidthNote": null,
+ "topView": {
+  "image": "top_sk_handball",
+  "pixelsPerMeter": 15,
+  "widthPx": 1660,
+  "heightPx": 1638
+ }
+}

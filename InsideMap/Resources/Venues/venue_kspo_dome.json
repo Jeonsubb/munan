@@ -1,0 +1,2187 @@
+{
+  "id": "kspo_dome",
+  "name": {
+    "ko": "KSPO DOME",
+    "en": "KSPO DOME"
+  },
+  "aliases": [
+    "KSPO DOME",
+    "체조경기장",
+    "올림픽체조경기장",
+    "케이스포돔",
+    "올림픽공원 체조경기장"
+  ],
+  "summary": {
+    "ko": "올림픽공원 안의 원형 실내 공연장. 공원안내도 기준 지하 1층·지상 3층, 수용인원 15,000석. 관람객 출입문은 2층에 2-1문·2-2문·2-3문이 있고, 좌석 배치도 기준 장애인석은 5~11구역 뒤쪽 띠에 있음.",
+    "en": "Circular indoor arena in Olympic Park. Per the park guide: 1 basement level, 3 floors above ground, capacity 15,000. Audience gates 2-1, 2-2 and 2-3 are on 2F; per the seating chart, wheelchair seats are in a band behind sections 5–11."
+  },
+  "sources": [
+    {
+      "id": "plan1f",
+      "title": "KSPO DOME 1층 평면도(케이스포돔 대관사무실 현황) PDF",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_acro_1f.pdf",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "plan2f",
+      "title": "KSPO DOME 2층 평면도(체조경기장 지상2층 평면도) PDF",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_acro_2f.pdf",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "plan3f",
+      "title": "KSPO DOME 3층 평면도(체조경기장 지상3층 평면도) PDF",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_acro_3f.pdf",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "seatmap",
+      "title": "KSPO DOME 좌석 배치도 JPG",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_acro_seat.jpg",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "venuepage",
+      "title": "한국체육산업개발 대관 안내: KSPO DOME 평면도/좌석배치도",
+      "url": "https://www.ksponco.or.kr/menu.es?mid=a10405050100",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "parkmap",
+      "title": "올림픽공원 공원안내도(시설 개요: 규모, 수용인원)",
+      "url": "https://www.ksponco.or.kr/olympicpark/map?mid=a20102000000",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "id": "parkconv",
+      "title": "올림픽공원 공원편의시설(매점 위치 안내)",
+      "url": "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20106020000",
+      "retrieved": "2026-12-01"
+    }
+  ],
+  "floors": [
+    {
+      "id": "1F",
+      "name": {
+        "ko": "1층",
+        "en": "1F"
+      },
+      "planImage": "plan_kspo_dome_1f",
+      "planAspect": 1.4144,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "원본 PDF를 반시계 방향으로 90도 회전해 2층 평면도와 방향을 맞춤. 근거: 1-1문 양옆의 계단 구조물과 1-2문·1-3문 돌출부의 배치가 2층 평면도 아래쪽(VIP실·운영사무실 쪽)의 구조물 배치와 대응함. 방향 표기(방위표)는 원본에 없어 형태 대응으로 판단한 것임. 1층은 분장실·대기실 등 대관 시설 위주이며 건물 원의 절반만 그려져 있음.",
+        "en": "Rotated 90° counter-clockwise from the source PDF to match the 2F plan. Basis: the stair structures beside Gate 1-1 and the projections at Gates 1-2 and 1-3 correspond to the structures on the lower (VIP room / operations office) side of the 2F plan. The source has no north arrow, so this alignment is inferred from shape. The 1F plan mainly shows backstage rooms and draws only half of the building."
+      }
+    },
+    {
+      "id": "2F",
+      "name": {
+        "ko": "2층",
+        "en": "2F"
+      },
+      "planImage": "plan_kspo_dome_2f",
+      "planAspect": 1.4144,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "원본 방향 그대로(회전 없음). 다른 층 이미지의 기준 방향. 방위표가 없어 실제 동서남북은 확인하지 못함. 거리 환산에는 2-1문 로비의 치수 표기 6,022(mm로 해석)를 사용함: 이미지 가로 전체가 약 291m에 해당.",
+        "en": "Source orientation (no rotation); reference orientation for the other images. No north arrow, so compass directions are unconfirmed. Distances are scaled from the dimension '6,022' (read as mm) drawn in the Gate 2-1 lobby: the full image width corresponds to about 291 m."
+      }
+    },
+    {
+      "id": "3F",
+      "name": {
+        "ko": "3층",
+        "en": "3F"
+      },
+      "planImage": "plan_kspo_dome_3f",
+      "planAspect": 1.4144,
+      "sourceId": "plan3f",
+      "note": {
+        "ko": "원본 방향 그대로(회전 없음). 2층 평면도와 같은 도면 양식이며 객석 블록 배치가 같아 같은 방향으로 판단함. 표기된 명칭은 BOX객석 1~8, A·B·C·D 블록, 방송실, 기자석 등이며 관람객 편의시설 명칭은 찾지 못함.",
+        "en": "Source orientation (no rotation). Same drawing template and seating-block layout as the 2F plan, so it is taken to share its orientation. Labels include BOX seats 1–8, blocks A–D, broadcast room and press seats; no audience amenity labels were found."
+      }
+    },
+    {
+      "id": "SEAT",
+      "name": {
+        "ko": "좌석 배치도",
+        "en": "Seating chart"
+      },
+      "planImage": "plan_kspo_dome_seat",
+      "planAspect": 1.0627,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "원본 JPG를 반시계 방향으로 90도 회전해 2층·3층 평면도와 방향을 맞춤. 근거: 좌석 배치도의 Box객석 1~4, 5~8 위치가 3층 평면도의 BOX객석 1~4, 5~8 위치와 이 회전에서 일치함. 회전 후 장애인석 띠(5~11구역 뒤쪽)는 위쪽, 즉 2-2문 쪽에 놓임. 가운데 좌석 수 표는 옆으로 누워 보임. 이 이미지에는 places 좌표를 두지 않음.",
+        "en": "Rotated 90° counter-clockwise from the source JPG to match the 2F/3F plans. Basis: with this rotation the Box seats 1–4 and 5–8 coincide with BOX seats 1–4 and 5–8 on the 3F plan. After rotation the wheelchair band (behind sections 5–11) is at the top, i.e. on the Gate 2-2 side. The seat-count table in the centre appears sideways. No place coordinates are defined on this image."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "gate_2_2",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-2문",
+        "en": "Gate 2-2"
+      },
+      "plan": {
+        "x": 0.485,
+        "y": 0.189
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"2-2문\" 표기와 화살표, 방풍실 #4·#5·#6 표기. 좌석 배치도와 방향을 맞추면 장애인석 띠에 가장 가까운 출입문임.",
+        "en": "Labelled \"2-2문\" with an arrow; vestibules #4, #5, #6. With the seating chart aligned, this is the gate closest to the wheelchair band."
+      }
+    },
+    {
+      "id": "gate_2_1",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-1문",
+        "en": "Gate 2-1"
+      },
+      "plan": {
+        "x": 0.2714,
+        "y": 0.4033
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"2-1 문\" 표기와 화살표, 방풍실 #1·#2·#3 표기. 방풍실 #2 옆에 \"장애인 촉지판\" 표기가 있음.",
+        "en": "Labelled \"2-1 문\" with an arrow; vestibules #1, #2, #3. A \"tactile map for the disabled\" (장애인 촉지판) is labelled beside vestibule #2."
+      }
+    },
+    {
+      "id": "gate_2_3",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-3문",
+        "en": "Gate 2-3"
+      },
+      "plan": {
+        "x": 0.6986,
+        "y": 0.4104
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"2-3 문\" 표기와 화살표, 방풍실 #7·#8·#9 표기.",
+        "en": "Labelled \"2-3 문\" with an arrow; vestibules #7, #8, #9."
+      }
+    },
+    {
+      "id": "conc_2f_n",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2-2문 로비",
+        "en": "Gate 2-2 lobby"
+      },
+      "plan": {
+        "x": 0.485,
+        "y": 0.2215
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_n_w",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-2문 로비, 2-1문 방향)",
+        "en": "2F concourse (Gate 2-2 lobby, toward Gate 2-1)"
+      },
+      "plan": {
+        "x": 0.4245,
+        "y": 0.2439
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_nnw",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-2문과 2-1문 사이, 화장실 앞)",
+        "en": "2F concourse (between Gates 2-2 and 2-1, by the restrooms)"
+      },
+      "plan": {
+        "x": 0.3802,
+        "y": 0.279
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_nw",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (매점1 앞)",
+        "en": "2F concourse (by Snack bar 1)"
+      },
+      "plan": {
+        "x": 0.3218,
+        "y": 0.3575
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_w",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2-1문 로비",
+        "en": "Gate 2-1 lobby"
+      },
+      "plan": {
+        "x": 0.296,
+        "y": 0.445
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_w_s",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-1문 옆 승강기 앞)",
+        "en": "2F concourse (by the lift near Gate 2-1)"
+      },
+      "plan": {
+        "x": 0.2925,
+        "y": 0.5075
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_wsw",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-1문 지나 2-2문 반대 방향 화장실 앞)",
+        "en": "2F concourse (restrooms past Gate 2-1, away from Gate 2-2)"
+      },
+      "plan": {
+        "x": 0.2967,
+        "y": 0.5641
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_sw",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-1문 지나 통로 끝)",
+        "en": "2F concourse (far end, Gate 2-1 side)"
+      },
+      "plan": {
+        "x": 0.337,
+        "y": 0.6961
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_n_e",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-2문 로비, 2-3문 방향)",
+        "en": "2F concourse (Gate 2-2 lobby, toward Gate 2-3)"
+      },
+      "plan": {
+        "x": 0.5455,
+        "y": 0.2439
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_nne",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-2문과 2-3문 사이, 화장실 앞)",
+        "en": "2F concourse (between Gates 2-2 and 2-3, by the restrooms)"
+      },
+      "plan": {
+        "x": 0.5898,
+        "y": 0.279
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_ne",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (신설화장실(여)2 앞)",
+        "en": "2F concourse (by New women's restroom 2)"
+      },
+      "plan": {
+        "x": 0.6482,
+        "y": 0.3575
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_e",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2-3문 로비",
+        "en": "Gate 2-3 lobby"
+      },
+      "plan": {
+        "x": 0.674,
+        "y": 0.445
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_e_s",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-3문 지나 2-2문 반대 방향 화장실 앞)",
+        "en": "2F concourse (restrooms past Gate 2-3, away from Gate 2-2)"
+      },
+      "plan": {
+        "x": 0.6775,
+        "y": 0.5075
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_ese",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (개선화장실(여) 앞)",
+        "en": "2F concourse (by the renovated women's restroom)"
+      },
+      "plan": {
+        "x": 0.6733,
+        "y": 0.5641
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "conc_2f_se",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 통로 (2-3문 지나 통로 끝)",
+        "en": "2F concourse (far end, Gate 2-3 side)"
+      },
+      "plan": {
+        "x": 0.633,
+        "y": 0.6961
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 평면도의 바깥쪽 원형 통로 위에 임의로 둔 점이며 시설이 아님.",
+        "en": "Routing waypoint placed on the outer ring corridor of the plan; not a facility."
+      }
+    },
+    {
+      "id": "inner_2f_nw",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "객석 뒤 통로 (2-1문 방향 경사로 끝)",
+        "en": "Aisle behind the seats (end of the passage on the Gate 2-1 side)"
+      },
+      "plan": {
+        "x": 0.4255,
+        "y": 0.2959
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 장애인화장실 옆 통로가 객석 뒤 통로와 만나는 지점.",
+        "en": "Routing waypoint where the passage beside the accessible restroom meets the aisle behind the seats."
+      }
+    },
+    {
+      "id": "inner_2f_ne",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "객석 뒤 통로 (2-3문 방향 경사로 끝)",
+        "en": "Aisle behind the seats (end of the passage on the Gate 2-3 side)"
+      },
+      "plan": {
+        "x": 0.5454,
+        "y": 0.2953
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 계산용 분기점. 장애인화장실 옆 통로가 객석 뒤 통로와 만나는 지점.",
+        "en": "Routing waypoint where the passage beside the accessible restroom meets the aisle behind the seats."
+      }
+    },
+    {
+      "id": "seat_wc_main",
+      "kind": "seatZone",
+      "floor": "2F",
+      "name": {
+        "ko": "장애인석 (5~11구역 뒤)",
+        "en": "Wheelchair seats (behind sections 5–11)"
+      },
+      "plan": {
+        "x": 0.485,
+        "y": 0.2965
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석 배치도에 5~11구역 뒤쪽 호 모양 띠로 \"장애인석 84석\"이 표기되어 있음(구역 위치는 공식 자료로 확인). 다만 2층 평면도에는 장애인석 표기가 없어, 이 좌표는 좌석 배치도와 평면도의 방향을 맞춰 옮긴 추정 위치임. 띠는 5~11구역 전체 폭에 걸쳐 있고 이 점은 그 가운데(8구역 뒤)임.",
+        "en": "The seating chart marks \"장애인석 84석\" as an arc band behind sections 5–11 (zone position confirmed by the official chart). The 2F plan has no wheelchair-seat label, so this coordinate is an estimate transferred by aligning the chart with the plan. The band spans the full width of sections 5–11; this point is its middle (behind section 8)."
+      }
+    },
+    {
+      "id": "wc_acc_2f_nw",
+      "kind": "restroomAccessible",
+      "floor": "2F",
+      "name": {
+        "ko": "장애인 화장실 (2-2문 로비, 2-1문 방향)",
+        "en": "Accessible restroom (Gate 2-2 lobby, toward Gate 2-1)"
+      },
+      "plan": {
+        "x": 0.4293,
+        "y": 0.2687
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "범례의 \"기존 장애인화장실 2개소\"(빨간 테두리)와 방 안의 휠체어 기호로 확인. 방 이름 글자는 없음. 2-2문 양옆에 한 곳씩 있음. 기념품판매대-2 옆.",
+        "en": "Identified from the legend \"existing accessible restrooms: 2\" (red outline) and the wheelchair symbol drawn inside the room; the room itself has no text label. One on each side of Gate 2-2. Next to Souvenir stand 2."
+      }
+    },
+    {
+      "id": "wc_acc_2f_ne",
+      "kind": "restroomAccessible",
+      "floor": "2F",
+      "name": {
+        "ko": "장애인 화장실 (2-2문 로비, 2-3문 방향)",
+        "en": "Accessible restroom (Gate 2-2 lobby, toward Gate 2-3)"
+      },
+      "plan": {
+        "x": 0.5414,
+        "y": 0.2657
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "범례의 \"기존 장애인화장실 2개소\"(빨간 테두리)와 방 안의 휠체어 기호로 확인. 방 이름 글자는 없음. 2-2문 양옆에 한 곳씩 있음. 매점2 옆.",
+        "en": "Identified from the legend \"existing accessible restrooms: 2\" (red outline) and the wheelchair symbol drawn inside the room; the room itself has no text label. One on each side of Gate 2-2. Next to Snack bar 2."
+      }
+    },
+    {
+      "id": "ramp_2f_nw",
+      "kind": "ramp",
+      "floor": "2F",
+      "name": {
+        "ko": "객석 방향 통로 (2-1문 쪽, 경사로 추정)",
+        "en": "Passage to the seats (Gate 2-1 side, assumed ramp)"
+      },
+      "plan": {
+        "x": 0.4195,
+        "y": 0.28
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "장애인화장실과 화장실 사이 통로. 평면도에 \"UP\" 글자와 방향 화살표만 있고 계단 디딤판 표시가 없어 경사로로 추정함. 경사로라는 글자 표기, 기울기, 폭은 확인하지 못함.",
+        "en": "Passage between the accessible restroom and the restroom block. The plan shows only \"UP\" and a direction arrow without stair treads, so it is assumed to be a ramp. No \"ramp\" label, gradient or width could be confirmed."
+      }
+    },
+    {
+      "id": "ramp_2f_ne",
+      "kind": "ramp",
+      "floor": "2F",
+      "name": {
+        "ko": "객석 방향 통로 (2-3문 쪽, 경사로 추정)",
+        "en": "Passage to the seats (Gate 2-3 side, assumed ramp)"
+      },
+      "plan": {
+        "x": 0.551,
+        "y": 0.279
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "장애인화장실과 화장실 사이 통로. 평면도에 \"UP\" 글자와 방향 화살표만 있고 계단 디딤판 표시가 없어 경사로로 추정함. 경사로라는 글자 표기, 기울기, 폭은 확인하지 못함.",
+        "en": "Passage between the accessible restroom and the restroom block. The plan shows only \"UP\" and a direction arrow without stair treads, so it is assumed to be a ramp. No \"ramp\" label, gradient or width could be confirmed."
+      }
+    },
+    {
+      "id": "stairs_2f_n_center",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "2-2문 로비 중앙 계단 (객석 방향)",
+        "en": "Central stairs from the Gate 2-2 lobby (to the seats)"
+      },
+      "plan": {
+        "x": 0.4854,
+        "y": 0.2749
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음. 로비에서 객석 뒤 통로로 올라가는 중앙 통로에 계단이 그려져 있음.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label. Stairs are drawn in the central passage from the lobby up to the aisle behind the seats."
+      }
+    },
+    {
+      "id": "stairs_2f_n_lobby_w",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "2-2문 로비 계단 (2-1문 방향)",
+        "en": "Gate 2-2 lobby stairs (Gate 2-1 side)"
+      },
+      "plan": {
+        "x": 0.4714,
+        "y": 0.2313
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음. 위층으로 올라가는 계단으로 보임.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label. Appears to lead to the upper level."
+      }
+    },
+    {
+      "id": "stairs_2f_n_lobby_e",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "2-2문 로비 계단 (2-3문 방향)",
+        "en": "Gate 2-2 lobby stairs (Gate 2-3 side)"
+      },
+      "plan": {
+        "x": 0.4986,
+        "y": 0.2313
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음. 위층으로 올라가는 계단으로 보임.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label. Appears to lead to the upper level."
+      }
+    },
+    {
+      "id": "stairs_2f_w_lobby",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "2-1문 로비 계단",
+        "en": "Gate 2-1 lobby stairs"
+      },
+      "plan": {
+        "x": 0.3086,
+        "y": 0.3932
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label."
+      }
+    },
+    {
+      "id": "stairs_2f_e_lobby",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "2-3문 로비 계단",
+        "en": "Gate 2-3 lobby stairs"
+      },
+      "plan": {
+        "x": 0.664,
+        "y": 0.4
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label."
+      }
+    },
+    {
+      "id": "stairs_2f_w_core",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "계단실 (매점1 옆)",
+        "en": "Stairwell (by Snack bar 1)"
+      },
+      "plan": {
+        "x": 0.3329,
+        "y": 0.4013
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label."
+      }
+    },
+    {
+      "id": "stairs_2f_e_core",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "계단실 (2-3문 로비 안쪽)",
+        "en": "Stairwell (inside the Gate 2-3 lobby)"
+      },
+      "plan": {
+        "x": 0.6386,
+        "y": 0.3993
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label."
+      }
+    },
+    {
+      "id": "stairs_2f_sw_core",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "계단실 (2-1문 지나 통로 끝 화장실 옆)",
+        "en": "Stairwell (by the far restrooms, Gate 2-1 side)"
+      },
+      "plan": {
+        "x": 0.3386,
+        "y": 0.6269
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label."
+      }
+    },
+    {
+      "id": "stairs_2f_se_core",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "계단실 (2-3문 지나 통로 끝 화장실 옆)",
+        "en": "Stairwell (by the far restrooms, Gate 2-3 side)"
+      },
+      "plan": {
+        "x": 0.6329,
+        "y": 0.6289
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호(디딤판)와 \"UP\"/\"DN\" 표기로 판단. 명칭 글자는 없음.",
+        "en": "Judged from the stair-tread symbol and \"UP\"/\"DN\" marks; no text label."
+      }
+    },
+    {
+      "id": "elevator_2f_w",
+      "kind": "elevator",
+      "floor": "2F",
+      "name": {
+        "ko": "승강기 (2-1문 로비 옆, 추정)",
+        "en": "Lift (beside the Gate 2-1 lobby, assumed)"
+      },
+      "plan": {
+        "x": 0.2904,
+        "y": 0.4845
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "승강로와 문, 그 앞의 점자블록으로 보이는 기호로 판단. \"엘리베이터\" 글자 표기는 없음. 관람객이 이용할 수 있는지, 어느 층을 운행하는지는 확인하지 못함. 1층 평면도의 같은 쪽에도 비슷한 기호가 있음.",
+        "en": "Judged from a symbol showing a shaft, door and what looks like tactile paving in front. There is no \"elevator\" text. Whether the audience may use it and which floors it serves are unconfirmed. A similar symbol appears on the same side of the 1F plan."
+      }
+    },
+    {
+      "id": "store_souvenir_2",
+      "kind": "store",
+      "floor": "2F",
+      "name": {
+        "ko": "기념품판매대-2",
+        "en": "Souvenir stand 2"
+      },
+      "plan": {
+        "x": 0.4586,
+        "y": 0.2556
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"기념품판매대-2 N217\" 표기.",
+        "en": "Labelled \"기념품판매대-2 N217\"."
+      }
+    },
+    {
+      "id": "store_souvenir_1",
+      "kind": "store",
+      "floor": "2F",
+      "name": {
+        "ko": "기념품판매대-1",
+        "en": "Souvenir stand 1"
+      },
+      "plan": {
+        "x": 0.3143,
+        "y": 0.4458
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"기념품판매대-1 N216\" 표기.",
+        "en": "Labelled \"기념품판매대-1 N216\"."
+      }
+    },
+    {
+      "id": "store_snack_1",
+      "kind": "store",
+      "floor": "2F",
+      "name": {
+        "ko": "매점1",
+        "en": "Snack bar 1"
+      },
+      "plan": {
+        "x": 0.3407,
+        "y": 0.3646
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"매점1\" 표기. 공원편의시설 안내에도 매점이 KSPO DOME 2층 내부에 있다고 기재됨.",
+        "en": "Labelled \"매점1\". The park amenities page also states that snack bars are inside KSPO DOME on 2F."
+      }
+    },
+    {
+      "id": "store_snack_2",
+      "kind": "store",
+      "floor": "2F",
+      "name": {
+        "ko": "매점2",
+        "en": "Snack bar 2"
+      },
+      "plan": {
+        "x": 0.5229,
+        "y": 0.2626
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"매점2\" 표기.",
+        "en": "Labelled \"매점2\"."
+      }
+    },
+    {
+      "id": "wc_2f_nw_f1",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-2문과 2-1문 사이, 2-2문 쪽)",
+        "en": "Women's restroom (between Gates 2-2 and 2-1, nearer 2-2)"
+      },
+      "plan": {
+        "x": 0.4036,
+        "y": 0.2919
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기.",
+        "en": "Labelled \"화장실(여)\"."
+      }
+    },
+    {
+      "id": "wc_2f_nw_f2",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-2문과 2-1문 사이, 2-1문 쪽)",
+        "en": "Women's restroom (between Gates 2-2 and 2-1, nearer 2-1)"
+      },
+      "plan": {
+        "x": 0.3793,
+        "y": 0.3152
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기.",
+        "en": "Labelled \"화장실(여)\"."
+      }
+    },
+    {
+      "id": "wc_2f_ne_m",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "남자 화장실 (2-2문과 2-3문 사이)",
+        "en": "Men's restroom (between Gates 2-2 and 2-3)"
+      },
+      "plan": {
+        "x": 0.5671,
+        "y": 0.2859
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(남)\" 표기.",
+        "en": "Labelled \"화장실(남)\"."
+      }
+    },
+    {
+      "id": "wc_2f_ne_f",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-2문과 2-3문 사이)",
+        "en": "Women's restroom (between Gates 2-2 and 2-3)"
+      },
+      "plan": {
+        "x": 0.5964,
+        "y": 0.3131
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기.",
+        "en": "Labelled \"화장실(여)\"."
+      }
+    },
+    {
+      "id": "wc_2f_new_f1",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (신설화장실(여)1, 2-1문 옆)",
+        "en": "Women's restroom (New restroom 1, beside Gate 2-1)"
+      },
+      "plan": {
+        "x": 0.3021,
+        "y": 0.3394
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"신설화장실(여)1 N201\" 표기.",
+        "en": "Labelled \"신설화장실(여)1 N201\"."
+      }
+    },
+    {
+      "id": "wc_2f_new_f2",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (신설화장실(여)2, 2-3문 옆)",
+        "en": "Women's restroom (New restroom 2, beside Gate 2-3)"
+      },
+      "plan": {
+        "x": 0.6686,
+        "y": 0.3394
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"신설화장실(여)2 N202\" 표기.",
+        "en": "Labelled \"신설화장실(여)2 N202\"."
+      }
+    },
+    {
+      "id": "wc_2f_w_m",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "남자 화장실 (2-1문 지나 2-2문 반대 방향)",
+        "en": "Men's restroom (past Gate 2-1, away from Gate 2-2)"
+      },
+      "plan": {
+        "x": 0.3179,
+        "y": 0.5297
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(남)\" 표기.",
+        "en": "Labelled \"화장실(남)\"."
+      }
+    },
+    {
+      "id": "wc_2f_w_f",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-1문 지나 2-2문 반대 방향)",
+        "en": "Women's restroom (past Gate 2-1, away from Gate 2-2)"
+      },
+      "plan": {
+        "x": 0.3243,
+        "y": 0.5751
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기.",
+        "en": "Labelled \"화장실(여)\"."
+      }
+    },
+    {
+      "id": "wc_2f_e_f",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-3문 지나 2-2문 반대 방향)",
+        "en": "Women's restroom (past Gate 2-3, away from Gate 2-2)"
+      },
+      "plan": {
+        "x": 0.6557,
+        "y": 0.5185
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기(글자 일부가 선에 가려짐).",
+        "en": "Labelled \"화장실(여)\" (partly covered by a line)."
+      }
+    },
+    {
+      "id": "wc_2f_e_f_renewed",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (개선화장실(여), 2-3문 지나 2-2문 반대 방향)",
+        "en": "Women's restroom (renovated, past Gate 2-3, away from Gate 2-2)"
+      },
+      "plan": {
+        "x": 0.65,
+        "y": 0.5671
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"개선화장실(여) N203\" 표기.",
+        "en": "Labelled \"개선화장실(여) N203\"."
+      }
+    },
+    {
+      "id": "wc_2f_sw_f1",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-1문 지나 통로 끝, 첫째)",
+        "en": "Women's restroom (far end, Gate 2-1 side, first)"
+      },
+      "plan": {
+        "x": 0.3557,
+        "y": 0.6521
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기.",
+        "en": "Labelled \"화장실(여)\"."
+      }
+    },
+    {
+      "id": "wc_2f_sw_f2",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-1문 지나 통로 끝, 둘째)",
+        "en": "Women's restroom (far end, Gate 2-1 side, second)"
+      },
+      "plan": {
+        "x": 0.3764,
+        "y": 0.6733
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기.",
+        "en": "Labelled \"화장실(여)\"."
+      }
+    },
+    {
+      "id": "wc_2f_se_m",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "남자 화장실 (2-3문 지나 통로 끝)",
+        "en": "Men's restroom (far end, Gate 2-3 side)"
+      },
+      "plan": {
+        "x": 0.6164,
+        "y": 0.6521
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(남)\" 표기.",
+        "en": "Labelled \"화장실(남)\"."
+      }
+    },
+    {
+      "id": "wc_2f_se_f",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "여자 화장실 (2-3문 지나 통로 끝)",
+        "en": "Women's restroom (far end, Gate 2-3 side)"
+      },
+      "plan": {
+        "x": 0.595,
+        "y": 0.6814
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도에 \"화장실(여)\" 표기.",
+        "en": "Labelled \"화장실(여)\"."
+      }
+    },
+    {
+      "id": "gate_1_1",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-1문",
+        "en": "Gate 1-1"
+      },
+      "plan": {
+        "x": 0.3793,
+        "y": 0.7601
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "평면도에 \"1-1문\" 표기와 화살표. 문 앞에 \"UP\" 표기가 있는 계단 구조물이 그려져 있음. 관람객 출입문으로 쓰이는지는 확인하지 못함.",
+        "en": "Labelled \"1-1문\" with an arrow. Stair structures marked \"UP\" are drawn in front. Whether it is used as an audience entrance is unconfirmed."
+      }
+    },
+    {
+      "id": "gate_1_2",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-2문",
+        "en": "Gate 1-2"
+      },
+      "plan": {
+        "x": 0.1187,
+        "y": 0.5622
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "평면도에 \"1-2 문\" 표기. 3층 평면도 주석에 \"1-2문 피난출입구 신설\"이라고 기재됨.",
+        "en": "Labelled \"1-2 문\". A note on the 3F plan reads \"new evacuation exit at Gate 1-2\"."
+      }
+    },
+    {
+      "id": "gate_1_3",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-3문",
+        "en": "Gate 1-3"
+      },
+      "plan": {
+        "x": 0.6413,
+        "y": 0.5549
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "평면도에 \"1-3문\" 표기. 바로 옆에 \"공연차량진입구\" 표기가 있음(차량용).",
+        "en": "Labelled \"1-3문\". \"Performance vehicle entrance\" (공연차량진입구) is labelled right beside it (for vehicles)."
+      }
+    },
+    {
+      "id": "exit_1f_evac",
+      "kind": "emergencyExit",
+      "floor": "1F",
+      "name": {
+        "ko": "피난출입구 (1-2문 옆)",
+        "en": "Evacuation exit (beside Gate 1-2)"
+      },
+      "plan": {
+        "x": 0.0919,
+        "y": 0.5035
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "평면도에 \"피난출입구\" 표기와 화살표, 안쪽에 \"신설피난통로 N101\" 표기. 출입구 바깥 구조물에 \"UP\" 표기가 있으나 계단인지 경사로인지는 확인하지 못함.",
+        "en": "Labelled \"피난출입구\" with an arrow; \"new evacuation passage N101\" inside. The structure outside is marked \"UP\", but whether it is stairs or a ramp is unconfirmed."
+      }
+    },
+    {
+      "id": "elevator_1f_w",
+      "kind": "elevator",
+      "floor": "1F",
+      "name": {
+        "ko": "승강기 (추정)",
+        "en": "Lift (assumed)"
+      },
+      "plan": {
+        "x": 0.109,
+        "y": 0.293
+      },
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "승강로와 문으로 보이는 기호로 판단. 글자 표기 없음. 분장실·대기실이 있는 대관 구역 복도에 있어 관람객 이용 가능 여부를 확인하지 못함.",
+        "en": "Judged from a shaft-and-door symbol; no text. It sits in the backstage corridor, so audience access is unconfirmed."
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "l01",
+      "from": "conc_2f_n",
+      "to": "conc_2f_n_w",
+      "kind": "walk",
+      "distanceM": 18,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l02",
+      "from": "conc_2f_n_w",
+      "to": "conc_2f_nnw",
+      "kind": "walk",
+      "distanceM": 15,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l03",
+      "from": "conc_2f_nnw",
+      "to": "conc_2f_nw",
+      "kind": "walk",
+      "distanceM": 23,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l04",
+      "from": "conc_2f_nw",
+      "to": "conc_2f_w",
+      "kind": "walk",
+      "distanceM": 20,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l05",
+      "from": "conc_2f_w",
+      "to": "conc_2f_w_s",
+      "kind": "walk",
+      "distanceM": 13,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l06",
+      "from": "conc_2f_w_s",
+      "to": "conc_2f_wsw",
+      "kind": "walk",
+      "distanceM": 12,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l07",
+      "from": "conc_2f_wsw",
+      "to": "conc_2f_sw",
+      "kind": "walk",
+      "distanceM": 30,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l08",
+      "from": "conc_2f_n",
+      "to": "conc_2f_n_e",
+      "kind": "walk",
+      "distanceM": 18,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l09",
+      "from": "conc_2f_n_e",
+      "to": "conc_2f_nne",
+      "kind": "walk",
+      "distanceM": 15,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l10",
+      "from": "conc_2f_nne",
+      "to": "conc_2f_ne",
+      "kind": "walk",
+      "distanceM": 23,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l11",
+      "from": "conc_2f_ne",
+      "to": "conc_2f_e",
+      "kind": "walk",
+      "distanceM": 20,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l12",
+      "from": "conc_2f_e",
+      "to": "conc_2f_e_s",
+      "kind": "walk",
+      "distanceM": 13,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l13",
+      "from": "conc_2f_e_s",
+      "to": "conc_2f_ese",
+      "kind": "walk",
+      "distanceM": 12,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l14",
+      "from": "conc_2f_ese",
+      "to": "conc_2f_se",
+      "kind": "walk",
+      "distanceM": 30,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 바깥쪽 원형 통로 구간. 통로 안의 단차 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Outer ring corridor segment. Level changes within the corridor could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l15",
+      "from": "gate_2_2",
+      "to": "conc_2f_n",
+      "kind": "door",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 방풍실 출입문 통과. 문 폭과 문턱 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Through the vestibule doors. Door width and thresholds could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l16",
+      "from": "gate_2_1",
+      "to": "conc_2f_w",
+      "kind": "door",
+      "distanceM": 11,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 방풍실 출입문 통과. 문 폭과 문턱 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Through the vestibule doors. Door width and thresholds could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l17",
+      "from": "gate_2_3",
+      "to": "conc_2f_e",
+      "kind": "door",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 방풍실 출입문 통과. 문 폭과 문턱 유무는 평면도에서 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Through the vestibule doors. Door width and thresholds could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l18",
+      "from": "conc_2f_n_w",
+      "to": "ramp_2f_nw",
+      "kind": "ramp",
+      "distanceM": 8,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 경사로로 추정한 통로(\"UP\" 표기와 화살표, 계단 디딤판 없음). 기울기와 폭 미확인.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Passage assumed to be a ramp (\"UP\" and an arrow, no stair treads). Gradient and width unconfirmed."
+      }
+    },
+    {
+      "id": "l19",
+      "from": "ramp_2f_nw",
+      "to": "inner_2f_nw",
+      "kind": "ramp",
+      "distanceM": 4,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 경사로로 추정한 통로(\"UP\" 표기와 화살표, 계단 디딤판 없음). 기울기와 폭 미확인.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Passage assumed to be a ramp (\"UP\" and an arrow, no stair treads). Gradient and width unconfirmed."
+      }
+    },
+    {
+      "id": "l20",
+      "from": "conc_2f_n_e",
+      "to": "ramp_2f_ne",
+      "kind": "ramp",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 경사로로 추정한 통로(\"UP\" 표기와 화살표, 계단 디딤판 없음). 기울기와 폭 미확인.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Passage assumed to be a ramp (\"UP\" and an arrow, no stair treads). Gradient and width unconfirmed."
+      }
+    },
+    {
+      "id": "l21",
+      "from": "ramp_2f_ne",
+      "to": "inner_2f_ne",
+      "kind": "ramp",
+      "distanceM": 4,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 경사로로 추정한 통로(\"UP\" 표기와 화살표, 계단 디딤판 없음). 기울기와 폭 미확인.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Passage assumed to be a ramp (\"UP\" and an arrow, no stair treads). Gradient and width unconfirmed."
+      }
+    },
+    {
+      "id": "l22",
+      "from": "inner_2f_nw",
+      "to": "seat_wc_main",
+      "kind": "walk",
+      "distanceM": 17,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 객석 뒤 통로. 장애인석 띠는 이 통로를 따라 5~11구역 뒤에 놓임(좌석 배치도 기준).",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Aisle behind the seats. Per the seating chart, the wheelchair band lies along this aisle behind sections 5–11."
+      }
+    },
+    {
+      "id": "l23",
+      "from": "seat_wc_main",
+      "to": "inner_2f_ne",
+      "kind": "walk",
+      "distanceM": 18,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 객석 뒤 통로. 장애인석 띠는 이 통로를 따라 5~11구역 뒤에 놓임(좌석 배치도 기준).",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Aisle behind the seats. Per the seating chart, the wheelchair band lies along this aisle behind sections 5–11."
+      }
+    },
+    {
+      "id": "l24",
+      "from": "conc_2f_n",
+      "to": "stairs_2f_n_center",
+      "kind": "stairs",
+      "distanceM": 11,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 기호가 그려진 구간.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Segment drawn with a stair symbol."
+      }
+    },
+    {
+      "id": "l25",
+      "from": "stairs_2f_n_center",
+      "to": "seat_wc_main",
+      "kind": "stairs",
+      "distanceM": 4,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 기호가 그려진 구간.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Segment drawn with a stair symbol."
+      }
+    },
+    {
+      "id": "l26",
+      "from": "conc_2f_n",
+      "to": "stairs_2f_n_lobby_w",
+      "kind": "stairs",
+      "distanceM": 4,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l27",
+      "from": "conc_2f_n",
+      "to": "stairs_2f_n_lobby_e",
+      "kind": "stairs",
+      "distanceM": 4,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l28",
+      "from": "conc_2f_w",
+      "to": "stairs_2f_w_lobby",
+      "kind": "stairs",
+      "distanceM": 11,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l29",
+      "from": "conc_2f_e",
+      "to": "stairs_2f_e_lobby",
+      "kind": "stairs",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l30",
+      "from": "conc_2f_w",
+      "to": "stairs_2f_w_core",
+      "kind": "stairs",
+      "distanceM": 14,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l31",
+      "from": "conc_2f_e",
+      "to": "stairs_2f_e_core",
+      "kind": "stairs",
+      "distanceM": 14,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l32",
+      "from": "conc_2f_sw",
+      "to": "stairs_2f_sw_core",
+      "kind": "stairs",
+      "distanceM": 14,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l33",
+      "from": "conc_2f_se",
+      "to": "stairs_2f_se_core",
+      "kind": "stairs",
+      "distanceM": 14,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 계단 위치까지의 연결. 계단이 이어지는 층은 확인하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the stairs. The floor they lead to is unconfirmed."
+      }
+    },
+    {
+      "id": "l34",
+      "from": "conc_2f_n_w",
+      "to": "wc_acc_2f_nw",
+      "kind": "walk",
+      "distanceM": 5,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l35",
+      "from": "conc_2f_n_e",
+      "to": "wc_acc_2f_ne",
+      "kind": "walk",
+      "distanceM": 5,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l36",
+      "from": "conc_2f_n",
+      "to": "store_souvenir_2",
+      "kind": "walk",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l37",
+      "from": "conc_2f_n_e",
+      "to": "store_snack_2",
+      "kind": "walk",
+      "distanceM": 8,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l38",
+      "from": "conc_2f_nnw",
+      "to": "wc_2f_nw_f1",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l39",
+      "from": "conc_2f_nnw",
+      "to": "wc_2f_nw_f2",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l40",
+      "from": "conc_2f_nne",
+      "to": "wc_2f_ne_m",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l41",
+      "from": "conc_2f_nne",
+      "to": "wc_2f_ne_f",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l42",
+      "from": "conc_2f_nw",
+      "to": "wc_2f_new_f1",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l43",
+      "from": "conc_2f_nw",
+      "to": "store_snack_1",
+      "kind": "walk",
+      "distanceM": 6,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l44",
+      "from": "conc_2f_ne",
+      "to": "wc_2f_new_f2",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l45",
+      "from": "conc_2f_w",
+      "to": "store_souvenir_1",
+      "kind": "walk",
+      "distanceM": 5,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l46",
+      "from": "conc_2f_w_s",
+      "to": "elevator_2f_w",
+      "kind": "walk",
+      "distanceM": 5,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l47",
+      "from": "conc_2f_w_s",
+      "to": "wc_2f_w_m",
+      "kind": "walk",
+      "distanceM": 9,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l48",
+      "from": "conc_2f_wsw",
+      "to": "wc_2f_w_f",
+      "kind": "walk",
+      "distanceM": 8,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l49",
+      "from": "conc_2f_e_s",
+      "to": "wc_2f_e_f",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l50",
+      "from": "conc_2f_ese",
+      "to": "wc_2f_e_f_renewed",
+      "kind": "walk",
+      "distanceM": 7,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l51",
+      "from": "conc_2f_sw",
+      "to": "wc_2f_sw_f1",
+      "kind": "walk",
+      "distanceM": 11,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l52",
+      "from": "conc_2f_sw",
+      "to": "wc_2f_sw_f2",
+      "kind": "walk",
+      "distanceM": 12,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l53",
+      "from": "conc_2f_se",
+      "to": "wc_2f_se_m",
+      "kind": "walk",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    },
+    {
+      "id": "l54",
+      "from": "conc_2f_se",
+      "to": "wc_2f_se_f",
+      "kind": "walk",
+      "distanceM": 11,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도 치수 표기 6,022(mm로 해석)로 환산한 직선 근사 거리. 시설까지의 연결. 시설 출입문의 정확한 위치와 문 폭은 평면도에서 확정하지 못함.",
+        "en": "Straight-line estimate scaled from the plan dimension \"6,022\" (read as mm). Connection to the facility. The exact door position and width could not be determined from the plan."
+      }
+    }
+  ],
+  "seatZones": [
+    {
+      "id": "wc_main",
+      "placeId": "seat_wc_main",
+      "name": {
+        "ko": "장애인석 (5~11구역 뒤쪽)",
+        "en": "Wheelchair seats (behind sections 5–11)"
+      },
+      "capacity": 84,
+      "capacityNote": {
+        "ko": "공식 자료마다 수가 다름: 좌석 배치도의 띠 표기는 84석, 같은 좌석 배치도의 구역별 표는 82석, 3층 평면도의 주석은 87석. 여기서는 구역 위에 직접 적힌 84를 넣었으며 실제 운영 석수는 공연마다 다를 수 있음.",
+        "en": "Official sources disagree: the band label on the seating chart says 84, the per-section table on the same chart says 82, and a note on the 3F plan says 87. The value 84 written on the zone itself is used here; the number actually offered may differ by event."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    }
+  ],
+  "evacuation": [
+    {
+      "zoneId": "wc_main",
+      "exitPlaceId": "gate_2_2",
+      "via": [
+        "inner_2f_nw",
+        "ramp_2f_nw",
+        "conc_2f_n_w",
+        "conc_2f_n"
+      ],
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도만으로는 무계단 여부를 확인할 수 없음. 2-2문 로비 중앙 통로는 계단 기호가 있어 제외하고, 장애인화장실 옆 통로(경사로 추정)를 지나는 경로임. 2-1문 방향 통로 이용.",
+        "en": "Whether the route is step-free cannot be confirmed from the plan alone. The central passage to the Gate 2-2 lobby has a stair symbol and is excluded; this route uses the passage beside the accessible restroom (assumed ramp). Uses the passage on the Gate 2-1 side."
+      }
+    },
+    {
+      "zoneId": "wc_main",
+      "exitPlaceId": "gate_2_2",
+      "via": [
+        "inner_2f_ne",
+        "ramp_2f_ne",
+        "conc_2f_n_e",
+        "conc_2f_n"
+      ],
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도만으로는 무계단 여부를 확인할 수 없음. 2-2문 로비 중앙 통로는 계단 기호가 있어 제외하고, 장애인화장실 옆 통로(경사로 추정)를 지나는 경로임. 2-3문 방향 통로 이용.",
+        "en": "Whether the route is step-free cannot be confirmed from the plan alone. The central passage to the Gate 2-2 lobby has a stair symbol and is excluded; this route uses the passage beside the accessible restroom (assumed ramp). Uses the passage on the Gate 2-3 side."
+      }
+    },
+    {
+      "zoneId": "wc_main",
+      "exitPlaceId": "gate_2_1",
+      "via": [
+        "inner_2f_nw",
+        "ramp_2f_nw",
+        "conc_2f_n_w",
+        "conc_2f_nnw",
+        "conc_2f_nw",
+        "conc_2f_w"
+      ],
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도만으로는 무계단 여부를 확인할 수 없음. 2-2문을 쓸 수 없을 때의 대안. 바깥쪽 원형 통로를 따라 2-1문으로 이동.",
+        "en": "Whether the route is step-free cannot be confirmed from the plan alone. Alternative when Gate 2-2 is unavailable: along the outer ring corridor to Gate 2-1."
+      }
+    },
+    {
+      "zoneId": "wc_main",
+      "exitPlaceId": "gate_2_3",
+      "via": [
+        "inner_2f_ne",
+        "ramp_2f_ne",
+        "conc_2f_n_e",
+        "conc_2f_nne",
+        "conc_2f_ne",
+        "conc_2f_e"
+      ],
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "평면도만으로는 무계단 여부를 확인할 수 없음. 2-2문을 쓸 수 없을 때의 대안. 바깥쪽 원형 통로를 따라 2-3문으로 이동.",
+        "en": "Whether the route is step-free cannot be confirmed from the plan alone. Alternative when Gate 2-2 is unavailable: along the outer ring corridor to Gate 2-3."
+      }
+    }
+  ],
+  "meta": {
+    "plan2fMetersPerUnitX": 291.0,
+    "plan2fMetersPerUnitY": 205.74,
+    "scaleBasis": "2F plan dimension 6022 (mm) measured between its end ticks",
+    "idDirectionNote": "id의 n/e/s/w는 평면도 화면 방향(위/오른쪽/아래/왼쪽)이며 실제 방위가 아님"
+  }
+}

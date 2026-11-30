@@ -1,0 +1,121 @@
+{
+ "meta": {
+  "dataset": "한국체육산업개발주식회사_올림픽공원 공연장 실감형 콘텐츠",
+  "identifier": "15127487",
+  "fileDate": "2025-03-24"
+ },
+ "items": [
+  {
+   "seq": 1,
+   "type": "실내",
+   "venue": "KSPO DOME",
+   "format": "SKP",
+   "file": "kspodome_skp.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050100"
+  },
+  {
+   "seq": 2,
+   "type": "실내",
+   "venue": "KSPO DOME",
+   "format": "DAE",
+   "file": "kspodome_dae.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050100"
+  },
+  {
+   "seq": 3,
+   "type": "실내",
+   "venue": "SK핸드볼경기장",
+   "format": "SKP",
+   "file": "skhandball_skp.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050200"
+  },
+  {
+   "seq": 4,
+   "type": "실내",
+   "venue": "SK핸드볼경기장",
+   "format": "GLB",
+   "file": "skhandball_glb.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050200"
+  },
+  {
+   "seq": 5,
+   "type": "실내",
+   "venue": "SK핸드볼경기장",
+   "format": "E57",
+   "file": "skhandball_e57.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050200"
+  },
+  {
+   "seq": 6,
+   "type": "실내",
+   "venue": "우리금융아트홀",
+   "format": "SKP",
+   "file": "woori_skp.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050500"
+  },
+  {
+   "seq": 7,
+   "type": "실내",
+   "venue": "우리금융아트홀",
+   "format": "GLB",
+   "file": "woori_glb.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050500"
+  },
+  {
+   "seq": 8,
+   "type": "실내",
+   "venue": "우리금융아트홀",
+   "format": "E57",
+   "file": "woori_e57.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050500"
+  },
+  {
+   "seq": 9,
+   "type": "실외",
+   "venue": "88잔디마당",
+   "format": "SKP",
+   "file": "88_skp.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600"
+  },
+  {
+   "seq": 10,
+   "type": "실외",
+   "venue": "88잔디마당",
+   "format": "GLB",
+   "file": "88_glb.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600"
+  },
+  {
+   "seq": 11,
+   "type": "실외",
+   "venue": "88잔디마당",
+   "format": "E57",
+   "file": "88_e57.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600"
+  },
+  {
+   "seq": 12,
+   "type": "실외",
+   "venue": "수변무대",
+   "format": "SKP",
+   "file": "lake_skp.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600"
+  },
+  {
+   "seq": 13,
+   "type": "실외",
+   "venue": "수변무대",
+   "format": "GLB",
+   "file": "lake_glb.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600"
+  },
+  {
+   "seq": 14,
+   "type": "실외",
+   "venue": "수변무대",
+   "format": "E57",
+   "file": "lake_e57.zip",
+   "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050600"
+  }
+ ]
+}

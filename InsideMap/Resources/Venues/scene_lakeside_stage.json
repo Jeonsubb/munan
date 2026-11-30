@@ -1,0 +1,18 @@
+{
+ "venueId": "lakeside_stage",
+ "modelFile": "lakeside_stage",
+ "modelNote": null,
+ "hiddenNodes": [
+  "roof"
+ ],
+ "stage": null,
+ "viewpoints": [],
+ "planWidthMeters": null,
+ "planWidthNote": null,
+ "topView": {
+  "image": "top_lakeside_stage",
+  "pixelsPerMeter": 19,
+  "widthPx": 1671,
+  "heightPx": 1454
+ }
+}

@@ -1,0 +1,1962 @@
+{
+  "id": "sk_handball",
+  "name": {
+    "ko": "SK핸드볼경기장",
+    "en": "SK Handball Stadium"
+  },
+  "aliases": [
+    "SK핸드볼경기장",
+    "핸드볼경기장",
+    "펜싱경기장",
+    "티켓링크 라이브 아레나",
+    "티켓링크 라이브 아레나(핸드볼경기장)",
+    "SK올림픽핸드볼경기장"
+  ],
+  "summary": {
+    "ko": "기관 대관 안내 페이지의 현재 표기는 '티켓링크 라이브 아레나(핸드볼경기장)'이다. 좌석 배치도 표 기준 합계 5,003석(고정석 2,714, 회전석 155, 장애인석 20, 이동식좌석 116, 수납식 관람석 1,998). 무대보강구간 도면의 무대설치구간은 30m x 18m이다. 장애인석과 엘리베이터의 위치는 공식 도면에 글자로 표시되어 있지 않아 현장 확인이 필요하다.",
+    "en": "The operator's rental page currently names it 'Ticketlink Live Arena (Handball Stadium)'. The seat-map table totals 5,003 seats (fixed 2,714, swivel 155, accessible 20, movable 116, retractable 1,998). The stage-zone drawing shows a 30 m x 18 m stage installation zone. Locations of accessible seats and elevators are not labelled on the official plans and need on-site check."
+  },
+  "sources": [
+    {
+      "id": "plan1f",
+      "title": "티켓링크 라이브 아레나(핸드볼경기장) 지상 1층 평면도 (popimg_fencing_1f.jpg)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_fencing_1f.jpg",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "plan2f",
+      "title": "티켓링크 라이브 아레나(핸드볼경기장) 지상 2층 평면도 (popimg_fencing_2f.jpg)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_fencing_2f.jpg",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "seatmap",
+      "title": "티켓링크 라이브 아레나(핸드볼경기장) 좌석 배치도: 지상3층 및 좌석배치도 (popimg_fencing_4f.jpg)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_fencing_4f.jpg",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "stage",
+      "title": "티켓링크 라이브 아레나(핸드볼경기장) 무대보강구간 (popimg_fencing_5f.jpg)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_fencing_5f.jpg",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "aux",
+      "title": "티켓링크 라이브 아레나(핸드볼경기장) 지하 1층 평면도: 도면 제목은 보조경기장 평면도 (popimg_fencing_3f.jpg)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/popimg_fencing_3f.jpg",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "page",
+      "title": "한국체육산업개발 대관&시설자료: 티켓링크 라이브 아레나",
+      "url": "https://www.ksponco.or.kr/menu.es?mid=a10405050200",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "floors": [
+    {
+      "id": "1F",
+      "name": {
+        "ko": "1층",
+        "en": "1F"
+      },
+      "planImage": "plan_sk_handball_1f",
+      "planAspect": 1.25,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "경기장 바닥과 수납식 관람석, 대관사무실이 있는 층. 출입문 1-1문부터 1-5문까지 표기됨. 실 이름은 번호로만 표기되어 화장실과 엘리베이터 명칭은 확인할 수 없음.",
+        "en": "Arena floor level with retractable seating and rental offices. Gates 1-1 to 1-5 are labelled. Rooms carry numbers only, so restroom and elevator names cannot be read."
+      }
+    },
+    {
+      "id": "2F",
+      "name": {
+        "ko": "2층",
+        "en": "2F"
+      },
+      "planImage": "plan_sk_handball_2f",
+      "planAspect": 1.25,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "출입문 2-1문부터 2-5문까지 표기된 관객 진입 층으로 보임. 화장실은 위생기구 기호로만 확인됨.",
+        "en": "Appears to be the audience entry level with gates 2-1 to 2-5 labelled. Restrooms are identifiable only by fixture symbols."
+      }
+    },
+    {
+      "id": "3F",
+      "name": {
+        "ko": "3층(좌석 배치도)",
+        "en": "3F (seat map)"
+      },
+      "planImage": "plan_sk_handball_3f",
+      "planAspect": 1.25,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면 제목은 '지상3층 및 좌석배치도'. 고정석과 수납식 관람석이 함께 그려져 있고 좌석 수 표가 있음.",
+        "en": "Drawing title: '3F and seat map'. Shows fixed and retractable seating with a seat-count table."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "gate_1_1",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-1문",
+        "en": "Gate 1-1"
+      },
+      "plan": {
+        "x": 0.2844,
+        "y": 0.7719
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_1_2",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-2문",
+        "en": "Gate 1-2"
+      },
+      "plan": {
+        "x": 0.1269,
+        "y": 0.6766
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_1_3",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-3문",
+        "en": "Gate 1-3"
+      },
+      "plan": {
+        "x": 0.4456,
+        "y": 0.6813
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_1_4",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-4문",
+        "en": "Gate 1-4"
+      },
+      "plan": {
+        "x": 0.1075,
+        "y": 0.5813
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_1_5",
+      "kind": "gate",
+      "floor": "1F",
+      "name": {
+        "ko": "1-5문",
+        "en": "Gate 1-5"
+      },
+      "plan": {
+        "x": 0.5356,
+        "y": 0.5375
+      },
+      "verified": true,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "conc_1f_s",
+      "kind": "concourse",
+      "floor": "1F",
+      "name": {
+        "ko": "1층 남쪽 복도",
+        "en": "1F south corridor"
+      },
+      "plan": {
+        "x": 0.2875,
+        "y": 0.65
+      },
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_1f_sw",
+      "kind": "concourse",
+      "floor": "1F",
+      "name": {
+        "ko": "1층 남서쪽 복도",
+        "en": "1F south-west corridor"
+      },
+      "plan": {
+        "x": 0.1594,
+        "y": 0.6406
+      },
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_1f_se",
+      "kind": "concourse",
+      "floor": "1F",
+      "name": {
+        "ko": "1층 남동쪽 복도",
+        "en": "1F south-east corridor"
+      },
+      "plan": {
+        "x": 0.4313,
+        "y": 0.6406
+      },
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_1f_e",
+      "kind": "concourse",
+      "floor": "1F",
+      "name": {
+        "ko": "1층 동쪽 연결 복도",
+        "en": "1F east link corridor"
+      },
+      "plan": {
+        "x": 0.4938,
+        "y": 0.5117
+      },
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "elev_e_1f",
+      "kind": "elevator",
+      "floor": "1F",
+      "name": {
+        "ko": "동쪽 엘리베이터(추정)",
+        "en": "East elevator (assumed)"
+      },
+      "plan": {
+        "x": 0.4619,
+        "y": 0.4922
+      },
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "도면에 명칭이 없고 X 표시 사각형 기호만 있어 엘리베이터로 추정함. 1층, 2층, 3층 도면의 같은 위치(동쪽 코어, 계단 옆)에 같은 기호가 있음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be an elevator from the crossed-box symbol. The same symbol appears at the same spot (east core, next to stairs) on the 1F, 2F and 3F plans. Needs on-site check."
+      }
+    },
+    {
+      "id": "stairs_e_1f",
+      "kind": "stairs",
+      "floor": "1F",
+      "name": {
+        "ko": "동쪽 계단",
+        "en": "East stairs"
+      },
+      "plan": {
+        "x": 0.4637,
+        "y": 0.4734
+      },
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "seat_floor",
+      "kind": "seatZone",
+      "floor": "1F",
+      "name": {
+        "ko": "1층 수납식 관람석",
+        "en": "1F retractable seating"
+      },
+      "plan": {
+        "x": 0.2938,
+        "y": 0.4375
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석 배치도 표에 '수납식 관람석 1,998석'으로 표기됨. 좌표는 경기장 바닥 중앙 북쪽의 대표점임.",
+        "en": "Listed as 'retractable seating 1,998 seats' in the seat-map table. The coordinate is a representative point north of the arena centre."
+      }
+    },
+    {
+      "id": "gate_2_1",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-1문",
+        "en": "Gate 2-1"
+      },
+      "plan": {
+        "x": 0.1731,
+        "y": 0.5312
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_2_2",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-2문",
+        "en": "Gate 2-2"
+      },
+      "plan": {
+        "x": 0.2219,
+        "y": 0.3375
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_2_3",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-3문",
+        "en": "Gate 2-3"
+      },
+      "plan": {
+        "x": 0.4406,
+        "y": 0.1719
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_2_4",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-4문",
+        "en": "Gate 2-4"
+      },
+      "plan": {
+        "x": 0.67,
+        "y": 0.3375
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "gate_2_5",
+      "kind": "gate",
+      "floor": "2F",
+      "name": {
+        "ko": "2-5문",
+        "en": "Gate 2-5"
+      },
+      "plan": {
+        "x": 0.7169,
+        "y": 0.5312
+      },
+      "verified": true,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 문 이름과 화살표가 표기되어 있음. 좌표는 화살표가 가리키는 출입문 기호 위치로 잡았음.",
+        "en": "The gate name and an arrow are printed on the plan. The coordinate is the door symbol the arrow points to."
+      }
+    },
+    {
+      "id": "conc_2f_w",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 서쪽 복도",
+        "en": "2F west concourse"
+      },
+      "plan": {
+        "x": 0.2062,
+        "y": 0.5312
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_2f_nw",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 북서쪽 복도",
+        "en": "2F north-west concourse"
+      },
+      "plan": {
+        "x": 0.275,
+        "y": 0.3375
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_2f_n",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 북쪽 복도",
+        "en": "2F north concourse"
+      },
+      "plan": {
+        "x": 0.4406,
+        "y": 0.2266
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_2f_ne",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 북동쪽 복도",
+        "en": "2F north-east concourse"
+      },
+      "plan": {
+        "x": 0.61,
+        "y": 0.3359
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_2f_e",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 동쪽 복도",
+        "en": "2F east concourse"
+      },
+      "plan": {
+        "x": 0.6813,
+        "y": 0.5312
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_2f_se",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 남동쪽 복도",
+        "en": "2F south-east concourse"
+      },
+      "plan": {
+        "x": 0.6494,
+        "y": 0.6617
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_2f_s",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 남쪽 복도",
+        "en": "2F south concourse"
+      },
+      "plan": {
+        "x": 0.4406,
+        "y": 0.8187
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_2f_sw",
+      "kind": "concourse",
+      "floor": "2F",
+      "name": {
+        "ko": "2층 남서쪽 복도",
+        "en": "2F south-west concourse"
+      },
+      "plan": {
+        "x": 0.2419,
+        "y": 0.6617
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "elev_e_2f",
+      "kind": "elevator",
+      "floor": "2F",
+      "name": {
+        "ko": "동쪽 엘리베이터(추정)",
+        "en": "East elevator (assumed)"
+      },
+      "plan": {
+        "x": 0.6519,
+        "y": 0.5477
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 X 표시 사각형 기호만 있어 엘리베이터로 추정함. 1층, 2층, 3층 도면의 같은 위치(동쪽 코어, 계단 옆)에 같은 기호가 있음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be an elevator from the crossed-box symbol. The same symbol appears at the same spot (east core, next to stairs) on the 1F, 2F and 3F plans. Needs on-site check."
+      }
+    },
+    {
+      "id": "stairs_e_2f",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "동쪽 계단",
+        "en": "East stairs"
+      },
+      "plan": {
+        "x": 0.6519,
+        "y": 0.5195
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_nw_2f",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "북서쪽 계단실",
+        "en": "North-west stairs"
+      },
+      "plan": {
+        "x": 0.2988,
+        "y": 0.2516
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_ne_2f",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "북동쪽 계단실",
+        "en": "North-east stairs"
+      },
+      "plan": {
+        "x": 0.5887,
+        "y": 0.25
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_sw_2f",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "남서쪽 계단실",
+        "en": "South-west stairs"
+      },
+      "plan": {
+        "x": 0.2988,
+        "y": 0.8086
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_se_2f",
+      "kind": "stairs",
+      "floor": "2F",
+      "name": {
+        "ko": "남동쪽 계단실",
+        "en": "South-east stairs"
+      },
+      "plan": {
+        "x": 0.5887,
+        "y": 0.8086
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "rr_2f_w_n",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "화장실(서쪽 북측, 추정)",
+        "en": "Restroom (west, north side, assumed)"
+      },
+      "plan": {
+        "x": 0.245,
+        "y": 0.4781
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 도면으로 확인할 수 없음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be a restroom from fixture symbols. Whether an accessible restroom exists cannot be confirmed from the plan. Needs on-site check."
+      }
+    },
+    {
+      "id": "rr_2f_w_s",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "화장실(서쪽 남측, 추정)",
+        "en": "Restroom (west, south side, assumed)"
+      },
+      "plan": {
+        "x": 0.245,
+        "y": 0.5758
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 도면으로 확인할 수 없음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be a restroom from fixture symbols. Whether an accessible restroom exists cannot be confirmed from the plan. Needs on-site check."
+      }
+    },
+    {
+      "id": "rr_2f_ne",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "화장실(북동쪽, 추정)",
+        "en": "Restroom (north-east, assumed)"
+      },
+      "plan": {
+        "x": 0.5637,
+        "y": 0.3289
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 도면으로 확인할 수 없음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be a restroom from fixture symbols. Whether an accessible restroom exists cannot be confirmed from the plan. Needs on-site check."
+      }
+    },
+    {
+      "id": "rr_2f_e_n",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "화장실(동쪽 북측, 추정)",
+        "en": "Restroom (east, north side, assumed)"
+      },
+      "plan": {
+        "x": 0.6388,
+        "y": 0.4781
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 도면으로 확인할 수 없음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be a restroom from fixture symbols. Whether an accessible restroom exists cannot be confirmed from the plan. Needs on-site check."
+      }
+    },
+    {
+      "id": "rr_2f_e_s",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "화장실(동쪽 남측, 추정)",
+        "en": "Restroom (east, south side, assumed)"
+      },
+      "plan": {
+        "x": 0.6425,
+        "y": 0.582
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 도면으로 확인할 수 없음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be a restroom from fixture symbols. Whether an accessible restroom exists cannot be confirmed from the plan. Needs on-site check."
+      }
+    },
+    {
+      "id": "rr_2f_sw",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "화장실(남서쪽, 추정)",
+        "en": "Restroom (south-west, assumed)"
+      },
+      "plan": {
+        "x": 0.2844,
+        "y": 0.6734
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 도면으로 확인할 수 없음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be a restroom from fixture symbols. Whether an accessible restroom exists cannot be confirmed from the plan. Needs on-site check."
+      }
+    },
+    {
+      "id": "rr_2f_se",
+      "kind": "restroom",
+      "floor": "2F",
+      "name": {
+        "ko": "화장실(남동쪽, 추정)",
+        "en": "Restroom (south-east, assumed)"
+      },
+      "plan": {
+        "x": 0.6156,
+        "y": 0.6656
+      },
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에 명칭이 없고 위생기구 기호로 화장실로 추정함. 장애인 화장실 여부는 도면으로 확인할 수 없음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be a restroom from fixture symbols. Whether an accessible restroom exists cannot be confirmed from the plan. Needs on-site check."
+      }
+    },
+    {
+      "id": "conc_3f_n",
+      "kind": "concourse",
+      "floor": "3F",
+      "name": {
+        "ko": "3층 북쪽 복도",
+        "en": "3F north concourse"
+      },
+      "plan": {
+        "x": 0.4406,
+        "y": 0.1734
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_3f_e",
+      "kind": "concourse",
+      "floor": "3F",
+      "name": {
+        "ko": "3층 동쪽 복도",
+        "en": "3F east concourse"
+      },
+      "plan": {
+        "x": 0.6613,
+        "y": 0.4492
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "conc_3f_s",
+      "kind": "concourse",
+      "floor": "3F",
+      "name": {
+        "ko": "3층 남쪽 복도",
+        "en": "3F south corridor"
+      },
+      "plan": {
+        "x": 0.4375,
+        "y": 0.6797
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "경로 탐색용 분기점. 도면의 복도 위치에 임의로 둔 점이며 실제 시설물이 아님.",
+        "en": "Routing junction placed on the corridor in the plan; not a physical facility."
+      }
+    },
+    {
+      "id": "elev_e_3f",
+      "kind": "elevator",
+      "floor": "3F",
+      "name": {
+        "ko": "동쪽 엘리베이터(추정)",
+        "en": "East elevator (assumed)"
+      },
+      "plan": {
+        "x": 0.6356,
+        "y": 0.4508
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에 명칭이 없고 X 표시 사각형 기호만 있어 엘리베이터로 추정함. 1층, 2층, 3층 도면의 같은 위치(동쪽 코어, 계단 옆)에 같은 기호가 있음. 현장 확인 필요.",
+        "en": "No name on the plan; assumed to be an elevator from the crossed-box symbol. The same symbol appears at the same spot (east core, next to stairs) on the 1F, 2F and 3F plans. Needs on-site check."
+      }
+    },
+    {
+      "id": "stairs_e_3f",
+      "kind": "stairs",
+      "floor": "3F",
+      "name": {
+        "ko": "동쪽 계단",
+        "en": "East stairs"
+      },
+      "plan": {
+        "x": 0.6362,
+        "y": 0.432
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_nw_3f",
+      "kind": "stairs",
+      "floor": "3F",
+      "name": {
+        "ko": "북서쪽 계단실",
+        "en": "North-west stairs"
+      },
+      "plan": {
+        "x": 0.3031,
+        "y": 0.1734
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_ne_3f",
+      "kind": "stairs",
+      "floor": "3F",
+      "name": {
+        "ko": "북동쪽 계단실",
+        "en": "North-east stairs"
+      },
+      "plan": {
+        "x": 0.5813,
+        "y": 0.1734
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_sw_3f",
+      "kind": "stairs",
+      "floor": "3F",
+      "name": {
+        "ko": "남서쪽 계단실",
+        "en": "South-west stairs"
+      },
+      "plan": {
+        "x": 0.3025,
+        "y": 0.6914
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "stairs_se_3f",
+      "kind": "stairs",
+      "floor": "3F",
+      "name": {
+        "ko": "남동쪽 계단실",
+        "en": "South-east stairs"
+      },
+      "plan": {
+        "x": 0.5813,
+        "y": 0.6914
+      },
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에 명칭이 없고 계단 기호로 판단함.",
+        "en": "No name on the plan; identified from the stair symbol."
+      }
+    },
+    {
+      "id": "seat_upper",
+      "kind": "seatZone",
+      "floor": "3F",
+      "name": {
+        "ko": "3층 고정석",
+        "en": "3F fixed seating"
+      },
+      "plan": {
+        "x": 0.4406,
+        "y": 0.2578
+      },
+      "verified": true,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "좌석 배치도 표에 '고정석 합계 2,714석'(특별석 46, 기자석 20, 일반석 2,632, 인테넷석 16)으로 표기됨. 좌표는 북쪽 객석의 대표점임.",
+        "en": "Listed as 'fixed seats total 2,714' (special 46, press 20, general 2,632, internet 16) in the seat-map table. The coordinate is a representative point in the north stand."
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "from": "gate_1_1",
+      "to": "conc_1f_s",
+      "kind": "door",
+      "distanceM": 20,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l2",
+      "from": "gate_1_2",
+      "to": "conc_1f_sw",
+      "kind": "door",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l3",
+      "from": "gate_1_4",
+      "to": "conc_1f_sw",
+      "kind": "door",
+      "distanceM": 15,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l4",
+      "from": "gate_1_3",
+      "to": "conc_1f_se",
+      "kind": "door",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l5",
+      "from": "gate_1_5",
+      "to": "conc_1f_e",
+      "kind": "door",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l6",
+      "from": "conc_1f_sw",
+      "to": "conc_1f_s",
+      "kind": "walk",
+      "distanceM": 30,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l7",
+      "from": "conc_1f_s",
+      "to": "conc_1f_se",
+      "kind": "walk",
+      "distanceM": 30,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l8",
+      "from": "conc_1f_se",
+      "to": "conc_1f_e",
+      "kind": "walk",
+      "distanceM": 25,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l9",
+      "from": "conc_1f_e",
+      "to": "elev_e_1f",
+      "kind": "walk",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l10",
+      "from": "conc_1f_e",
+      "to": "stairs_e_1f",
+      "kind": "walk",
+      "distanceM": 10,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "거리는 '무대보강구간' 도면의 30,000mm 치수로 환산한 직선거리 근사값(오차 약 20%)이며, 단차 유무는 확인하지 못함.",
+        "en": "Distance is a straight-line approximation (about 20% error) scaled from the 30,000 mm dimension on the stage-zone drawing; step-free status is not confirmed."
+      }
+    },
+    {
+      "id": "l11",
+      "from": "conc_1f_s",
+      "to": "seat_floor",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "복도에서 경기장 바닥 관람석으로 들어가는 출입구 위치는 도면에서 확인하지 못함.",
+        "en": "The doorway from the corridor to the arena-floor seating could not be identified on the plan."
+      }
+    },
+    {
+      "id": "l12",
+      "from": "gate_2_1",
+      "to": "conc_2f_w",
+      "kind": "door",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l13",
+      "from": "gate_2_2",
+      "to": "conc_2f_nw",
+      "kind": "door",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l14",
+      "from": "gate_2_3",
+      "to": "conc_2f_n",
+      "kind": "door",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l15",
+      "from": "gate_2_4",
+      "to": "conc_2f_ne",
+      "kind": "door",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l16",
+      "from": "gate_2_5",
+      "to": "conc_2f_e",
+      "kind": "door",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l17",
+      "from": "conc_2f_w",
+      "to": "conc_2f_nw",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l18",
+      "from": "conc_2f_nw",
+      "to": "conc_2f_n",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l19",
+      "from": "conc_2f_n",
+      "to": "conc_2f_ne",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l20",
+      "from": "conc_2f_ne",
+      "to": "conc_2f_e",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l21",
+      "from": "conc_2f_e",
+      "to": "conc_2f_se",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l22",
+      "from": "conc_2f_se",
+      "to": "conc_2f_s",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l23",
+      "from": "conc_2f_s",
+      "to": "conc_2f_sw",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l24",
+      "from": "conc_2f_sw",
+      "to": "conc_2f_w",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l25",
+      "from": "conc_2f_e",
+      "to": "elev_e_2f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l26",
+      "from": "conc_2f_e",
+      "to": "stairs_e_2f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l27",
+      "from": "conc_2f_nw",
+      "to": "stairs_nw_2f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l28",
+      "from": "conc_2f_ne",
+      "to": "stairs_ne_2f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l29",
+      "from": "conc_2f_sw",
+      "to": "stairs_sw_2f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l30",
+      "from": "conc_2f_se",
+      "to": "stairs_se_2f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l31",
+      "from": "conc_2f_w",
+      "to": "rr_2f_w_n",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l32",
+      "from": "conc_2f_w",
+      "to": "rr_2f_w_s",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l33",
+      "from": "conc_2f_ne",
+      "to": "rr_2f_ne",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l34",
+      "from": "conc_2f_e",
+      "to": "rr_2f_e_n",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l35",
+      "from": "conc_2f_e",
+      "to": "rr_2f_e_s",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l36",
+      "from": "conc_2f_sw",
+      "to": "rr_2f_sw",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l37",
+      "from": "conc_2f_se",
+      "to": "rr_2f_se",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l38",
+      "from": "conc_3f_n",
+      "to": "stairs_nw_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l39",
+      "from": "conc_3f_n",
+      "to": "stairs_ne_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l40",
+      "from": "conc_3f_e",
+      "to": "stairs_ne_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l41",
+      "from": "conc_3f_e",
+      "to": "stairs_se_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l42",
+      "from": "conc_3f_s",
+      "to": "stairs_sw_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l43",
+      "from": "conc_3f_s",
+      "to": "stairs_se_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l44",
+      "from": "conc_3f_e",
+      "to": "elev_e_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l45",
+      "from": "conc_3f_e",
+      "to": "stairs_e_3f",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "도면에서 복도로 이어진 것으로 보이나, 개방 여부와 단차 유무는 확인하지 못함.",
+        "en": "Appears connected by a corridor on the plan; whether it is open to the public or step-free is not confirmed."
+      }
+    },
+    {
+      "id": "l46",
+      "from": "conc_3f_n",
+      "to": "seat_upper",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "객석 입구의 위치와 단차 유무는 도면에서 확인하지 못함.",
+        "en": "The seating entrances and step-free status could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l47",
+      "from": "conc_3f_e",
+      "to": "seat_upper",
+      "kind": "walk",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "객석 입구의 위치와 단차 유무는 도면에서 확인하지 못함.",
+        "en": "The seating entrances and step-free status could not be confirmed from the plan."
+      }
+    },
+    {
+      "id": "l48",
+      "from": "elev_e_1f",
+      "to": "elev_e_2f",
+      "kind": "elevator",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": true,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "엘리베이터로 추정한 기호를 층 사이에 연결한 것임. 명칭 표기가 없어 운행 층과 운행 여부는 현장 확인 필요.",
+        "en": "Connects the assumed elevator symbols between floors. No name is printed, so served floors and operation need on-site check."
+      }
+    },
+    {
+      "id": "l49",
+      "from": "elev_e_2f",
+      "to": "elev_e_3f",
+      "kind": "elevator",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": true,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "엘리베이터로 추정한 기호를 층 사이에 연결한 것임. 명칭 표기가 없어 운행 층과 운행 여부는 현장 확인 필요.",
+        "en": "Connects the assumed elevator symbols between floors. No name is printed, so served floors and operation need on-site check."
+      }
+    },
+    {
+      "id": "l50",
+      "from": "stairs_e_1f",
+      "to": "stairs_e_2f",
+      "kind": "stairs",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "plan2f",
+      "note": {
+        "ko": "계단 기호를 층 사이에 연결한 것임. 계단이므로 휠체어와 유아차는 이용할 수 없음.",
+        "en": "Connects stair symbols between floors. Stairs are not usable with wheelchairs or strollers."
+      }
+    },
+    {
+      "id": "l51",
+      "from": "stairs_e_2f",
+      "to": "stairs_e_3f",
+      "kind": "stairs",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "계단 기호를 층 사이에 연결한 것임. 계단이므로 휠체어와 유아차는 이용할 수 없음.",
+        "en": "Connects stair symbols between floors. Stairs are not usable with wheelchairs or strollers."
+      }
+    },
+    {
+      "id": "l52",
+      "from": "stairs_nw_2f",
+      "to": "stairs_nw_3f",
+      "kind": "stairs",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "계단 기호를 층 사이에 연결한 것임. 계단이므로 휠체어와 유아차는 이용할 수 없음.",
+        "en": "Connects stair symbols between floors. Stairs are not usable with wheelchairs or strollers."
+      }
+    },
+    {
+      "id": "l53",
+      "from": "stairs_ne_2f",
+      "to": "stairs_ne_3f",
+      "kind": "stairs",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "계단 기호를 층 사이에 연결한 것임. 계단이므로 휠체어와 유아차는 이용할 수 없음.",
+        "en": "Connects stair symbols between floors. Stairs are not usable with wheelchairs or strollers."
+      }
+    },
+    {
+      "id": "l54",
+      "from": "stairs_sw_2f",
+      "to": "stairs_sw_3f",
+      "kind": "stairs",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "계단 기호를 층 사이에 연결한 것임. 계단이므로 휠체어와 유아차는 이용할 수 없음.",
+        "en": "Connects stair symbols between floors. Stairs are not usable with wheelchairs or strollers."
+      }
+    },
+    {
+      "id": "l55",
+      "from": "stairs_se_2f",
+      "to": "stairs_se_3f",
+      "kind": "stairs",
+      "distanceM": null,
+      "slopePercent": null,
+      "doorWidthCm": null,
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "계단 기호를 층 사이에 연결한 것임. 계단이므로 휠체어와 유아차는 이용할 수 없음.",
+        "en": "Connects stair symbols between floors. Stairs are not usable with wheelchairs or strollers."
+      }
+    }
+  ],
+  "seatZones": [
+    {
+      "id": "floor_retractable",
+      "placeId": "seat_floor",
+      "name": {
+        "ko": "1층 수납식 관람석",
+        "en": "1F retractable seating"
+      },
+      "capacity": 1998,
+      "capacityNote": {
+        "ko": "좌석 배치도 표에 '장애인석 20석'이 있으나 위치는 글자로 표시되어 있지 않음(공식 평면도에 휠체어석 위치가 표시되어 있지 않음). 도면 남쪽의 노란색 강조 구역 2곳은 의미가 표기되어 있지 않아 휠체어석으로 단정하지 않았음.",
+        "en": "The seat-map table lists 'accessible seats: 20' but their location is not labelled (wheelchair positions are not shown on the official plan). The two yellow-highlighted blocks on the south side carry no caption, so they are not treated as wheelchair seating."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    },
+    {
+      "id": "upper_fixed",
+      "placeId": "seat_upper",
+      "name": {
+        "ko": "3층 고정석",
+        "en": "3F fixed seating"
+      },
+      "capacity": 2714,
+      "capacityNote": {
+        "ko": "좌석 배치도 표에 '장애인석 20석'이 있으나 위치는 글자로 표시되어 있지 않음(공식 평면도에 휠체어석 위치가 표시되어 있지 않음). 도면 남쪽의 노란색 강조 구역 2곳은 의미가 표기되어 있지 않아 휠체어석으로 단정하지 않았음.",
+        "en": "The seat-map table lists 'accessible seats: 20' but their location is not labelled (wheelchair positions are not shown on the official plan). The two yellow-highlighted blocks on the south side carry no caption, so they are not treated as wheelchair seating."
+      },
+      "verified": true,
+      "sourceId": "seatmap"
+    }
+  ],
+  "evacuation": [
+    {
+      "zoneId": "floor_retractable",
+      "exitPlaceId": "gate_1_1",
+      "via": [
+        "conc_1f_s"
+      ],
+      "stepFree": null,
+      "verified": false,
+      "sourceId": "plan1f",
+      "note": {
+        "ko": "평면도만으로는 무계단 여부를 확인할 수 없음. 1-1문 바깥에 계단으로 보이는 기호가 있음. 기관 페이지에 비상대피 동영상이 있으나 이 데이터에는 반영하지 못함.",
+        "en": "Step-free status cannot be confirmed from the plan alone. A stair-like symbol is drawn outside Gate 1-1. The operator's page offers an evacuation video that is not reflected in this data."
+      }
+    },
+    {
+      "zoneId": "upper_fixed",
+      "exitPlaceId": "gate_2_4",
+      "via": [
+        "conc_3f_n",
+        "stairs_ne_3f",
+        "stairs_ne_2f",
+        "conc_2f_ne"
+      ],
+      "stepFree": false,
+      "verified": false,
+      "sourceId": "seatmap",
+      "note": {
+        "ko": "계단을 이용하는 경로임. 휠체어 이용자의 무계단 대피 경로는 평면도만으로는 확인할 수 없음(화재 시 엘리베이터는 대피 경로로 안내하지 않음).",
+        "en": "This route uses stairs. A step-free evacuation route for wheelchair users cannot be confirmed from the plans (elevators are not offered as fire evacuation routes)."
+      }
+    }
+  ]
+}

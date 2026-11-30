@@ -1,0 +1,84 @@
+{
+  "id": "lawn_88",
+  "name": {
+    "ko": "88잔디마당",
+    "en": "88 Lawn Field"
+  },
+  "aliases": [
+    "88잔디마당",
+    "88 잔디마당",
+    "올림픽공원 88잔디마당",
+    "88 Lawn Field"
+  ],
+  "summary": {
+    "ko": "기관 대관 안내 페이지(옥외시설)에는 88잔디마당의 평면도, 좌석 배치도, 편의시설 위치가 게시되어 있지 않고 실감형 콘텐츠(3D 모델) 파일만 제공된다. 출입구, 화장실, 휠체어 관람 구역, 대피 경로는 공식 자료로 확인하지 못해 현장 확인이 필요하다.",
+    "en": "The operator's rental page (outdoor facilities) publishes no floor plan, seat map or amenity locations for 88 Lawn Field; only immersive-content (3D model) files are provided. Entrances, restrooms, wheelchair viewing areas and evacuation routes could not be confirmed from official material and need on-site check."
+  },
+  "sources": [
+    {
+      "id": "page",
+      "title": "한국체육산업개발 대관&시설자료: 옥외시설",
+      "url": "https://www.ksponco.or.kr/menu.es?mid=a10405050600",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "id": "model",
+      "title": "88잔디마당 실감형 콘텐츠 GLB (88_glb.zip)",
+      "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/88_glb.zip",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "floors": [
+    {
+      "id": "G",
+      "name": {
+        "ko": "지상(야외)",
+        "en": "Ground (outdoor)"
+      },
+      "planImage": null,
+      "planAspect": 1.0,
+      "sourceId": "page",
+      "note": {
+        "ko": "공식 평면도가 없음. 3D 모델의 평면 렌더링 이미지를 연결할 자리.",
+        "en": "No official plan. Placeholder for a top-view render of the 3D model."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "seat_general",
+      "kind": "seatZone",
+      "floor": "G",
+      "name": {
+        "ko": "잔디마당 관람 구역(구역 구분 자료 없음)",
+        "en": "Lawn viewing area (no zoning data)"
+      },
+      "plan": null,
+      "verified": false,
+      "sourceId": "model",
+      "note": {
+        "ko": "고정 객석에 관한 공식 자료가 없음. 3D 모델의 노드 이름에서도 객석이나 무대에 해당하는 이름을 찾지 못함. 위치 좌표는 비워 둠.",
+        "en": "No official material on fixed seating. No node name for seating or a stage was found in the 3D model either. Coordinates are left empty."
+      }
+    }
+  ],
+  "links": [],
+  "seatZones": [
+    {
+      "id": "general",
+      "placeId": "seat_general",
+      "name": {
+        "ko": "잔디마당 관람 구역(구역 구분 자료 없음)",
+        "en": "Lawn viewing area (no zoning data)"
+      },
+      "capacity": null,
+      "capacityNote": {
+        "ko": "공식 평면도에 휠체어석 위치가 표시되어 있지 않음. 공식 평면도와 좌석 배치도 자체가 게시되어 있지 않아 수용 인원도 기재하지 않음.",
+        "en": "Wheelchair positions are not shown on any official plan. No official plan or seat map is published, so no capacity is given."
+      },
+      "verified": false,
+      "sourceId": "model"
+    }
+  ],
+  "evacuation": []
+}

@@ -1,0 +1,13 @@
+# 비밀 값
+Config/Secrets.xcconfig
+# Xcode
+*.xcodeproj
+!*.xcodeproj/.gitkeep
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+# 도구 산출물
+tools/**/__pycache__/
+.venv/

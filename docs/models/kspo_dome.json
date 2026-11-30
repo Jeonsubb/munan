@@ -1,0 +1,305 @@
+{
+ "id": "kspo_dome",
+ "scnFile": "InsideMap/Resources/Models/kspo_dome.scn",
+ "scnBytes": 14375280,
+ "source": {
+  "file": "kspodome_dae.zip / temp_export.dae",
+  "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/kspodome_dae.zip",
+  "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050100",
+  "dataset": "공공데이터포털 15127487"
+ },
+ "sourceTriangles": 2635561,
+ "triangles": 294588,
+ "coordinateSystem": "미터, Y-up, 오른손 좌표계. XZ 경계 상자 중심이 원점, 기준 바닥이 y=0.",
+ "transform": {
+  "unitScale": 0.0254,
+  "axis": "(x,y,z)->(x,z,-y)",
+  "translation": [
+   -105.4431,
+   -0.0,
+   71.5067
+  ],
+  "note": "최종 좌표 = (원본 좌표 x 단위 스케일, 축 변환 적용) + translation. 미터, Y-up."
+ },
+ "floorReference": "원본 좌표의 y = 0.0 m 를 y = 0 으로 옮겼다 (수평면 면적 분포에서 고른 기준 바닥).",
+ "bbox": {
+  "min": [
+   -65.731,
+   -0.712,
+   -65.731
+  ],
+  "max": [
+   65.731,
+   29.202,
+   65.731
+  ]
+ },
+ "bboxWithoutRoof": {
+  "min": [
+   -62.576,
+   -0.6,
+   -62.551
+  ],
+  "max": [
+   62.576,
+   14.01,
+   62.601
+  ]
+ },
+ "nodes": [
+  {
+   "name": "seats",
+   "triangles": 165034,
+   "vertices": 187947,
+   "bbox": [
+    [
+     -58.192,
+     0.197,
+     -57.608
+    ],
+    [
+     58.098,
+     11.383,
+     57.259
+    ]
+   ]
+  },
+  {
+   "name": "aisles",
+   "triangles": 8,
+   "vertices": 16,
+   "bbox": [
+    [
+     -39.557,
+     3.906,
+     -48.3
+    ],
+    [
+     39.561,
+     4.76,
+     -29.423
+    ]
+   ]
+  },
+  {
+   "name": "roof",
+   "triangles": 27533,
+   "vertices": 22232,
+   "bbox": [
+    [
+     -65.731,
+     -0.712,
+     -65.731
+    ],
+    [
+     65.731,
+     29.202,
+     65.731
+    ]
+   ]
+  },
+  {
+   "name": "floor",
+   "triangles": 1612,
+   "vertices": 2961,
+   "bbox": [
+    [
+     -44.842,
+     -0.0,
+     -59.563
+    ],
+    [
+     45.106,
+     13.11,
+     44.542
+    ]
+   ]
+  },
+  {
+   "name": "other",
+   "triangles": 100401,
+   "vertices": 87485,
+   "bbox": [
+    [
+     -62.576,
+     -0.6,
+     -62.551
+    ],
+    [
+     62.576,
+     14.01,
+     62.601
+    ]
+   ]
+  }
+ ],
+ "nodeTree": "rootNode > venue > (seats, aisles, roof, floor, other)",
+ "material": "노드마다 재질 1개(lightingModel = constant, 양면). 색과 음영은 정점 색(color 소스)에 구워 넣었다. 법선 소스도 들어 있다.",
+ "simplification": {
+  "method": "재질별 정점 클러스터링(격자 스냅 후 병합, 퇴화·중복 삼각형 제거)",
+  "grid": {
+   "base": 0.1083,
+   "factors": {
+    "seats": 1.0,
+    "aisles": 1.0,
+    "roof": 2.0,
+    "floor": 1.0,
+    "other": 1.0
+   }
+  },
+  "seatBoxes": {
+   "count": 14403,
+   "replacedTriangles": 1112796,
+   "limits": {
+    "max_xz": 1.1,
+    "max_y": 1.4
+   },
+   "note": "노드 계층에서 좌석 재질을 포함하고 크기가 한도 이내인 가장 큰 상위 노드를 좌석 1개로 간주하고, 그 하위 삼각형 전체를 방향 맞춘 상자 1개(윗면과 옆면 4개, 삼각형 10개)로 치환했다. 원본의 좌석 형상(등받이 등)은 남지 않는다."
+  },
+  "croppedTriangles": 392,
+  "droppedTriangles": 191705
+ },
+ "classificationRules": [
+  {
+   "group": "drop",
+   "materials": [
+    "sign_text_white",
+    "text_white"
+   ],
+   "nodes": null,
+   "triangles": 191705
+  },
+  {
+   "group": "roof",
+   "materials": [
+    "dome_",
+    "roof",
+    "외부"
+   ],
+   "nodes": null,
+   "triangles": 276700
+  },
+  {
+   "group": "seats",
+   "materials": [
+    "chair",
+    "charir",
+    "arm__1"
+   ],
+   "nodes": null,
+   "triangles": 971778
+  },
+  {
+   "group": "aisles",
+   "materials": [
+    "slope"
+   ],
+   "nodes": null,
+   "triangles": 8
+  },
+  {
+   "group": "floor",
+   "materials": [
+    "floor",
+    "Basic_Tile"
+   ],
+   "nodes": null,
+   "triangles": 1774
+  },
+  {
+   "group": "roof",
+   "rule": "min y >= 13.9 (원본 좌표) 인 삼각형",
+   "triangles": 6462
+  }
+ ],
+ "contains": {
+  "seats": {
+   "value": true,
+   "evidence": "재질 이름 chair_orange, chair_1, red_charir, yellow_chair__1 등으로 좌석을 식별했고, 노드 계층에서 좌석 크기의 단위 14,403개를 찾아 상자로 치환했다. 평면 뷰와 내부 뷰에서 상단 고정석(주황, 청록, 파랑)과 하단 가변 스탠드석(회색)이 열 단위로 보인다. 상자 수는 좌석 수가 아니다. 상자 14,403개 중 10,154개는 짧은 변이 0.25 m 미만인 얇은 판 형태여서 접힌 좌판이나 등받이가 별도 단위로 잡힌 것으로 추정된다. 하단 스탠드석은 네 방향에 모두 펼쳐진 한 가지 배치로 모델링되어 있으며 실제 공연의 좌석 배치와 같다는 근거는 없다."
+  },
+  "aisles": {
+   "value": true,
+   "evidence": "평면 뷰에서 좌석 블록 사이의 방사형 통로와 스탠드 출입구(노란 표시가 있는 개구부)가 보인다. 다만 통로에는 이름이나 전용 재질이 없어 별도 노드로 분리하지 못했고 other 노드에 포함되어 있다. aisles 노드에는 재질 이름이 slope인 삼각형 8개만 들어 있다."
+  },
+  "stage": {
+   "value": false,
+   "evidence": "중앙 바닥(대략 X ±23.5 m, Z ±23.5 m 범위)이 비어 있다. 무대, 스크린, 콘솔 구조물은 모델에 없다."
+  },
+  "roof": {
+   "value": true,
+   "evidence": "재질 dome_line, dome_rec, dome_black, roof, roof_1, 외부(외피)와 원본 높이 13.9 m 이상의 구조물을 roof 노드로 분리했다. 내부 뷰에서 돔 트러스가 보인다."
+  }
+ },
+ "hints": {
+  "arenaFloor": {
+   "note": "평면 뷰에서 읽은 대략적인 빈 바닥 범위(±0.5 m 오차 가능)",
+   "xRange": [
+    -23.5,
+    23.5
+   ],
+   "zRange": [
+    -24.0,
+    23.5
+   ],
+   "y": 0.0
+  }
+ },
+ "notes": [
+  "SceneKit으로 DAE를 여는 방법은 시도하지 않았다. 정점 병합을 직접 해야 했기 때문에 처음부터 XML 스트리밍 파서(dae_extract.py)를 사용했고 추출에 약 6초가 걸렸다.",
+  "건물에서 멀리 떨어진 평면 조각(삼각형 392개)을 잘라냈고 표지판 글자 재질(sign_text_white, text_white, 삼각형 191,705개)을 제거했다.",
+  "휠체어석, 엘리베이터, 화장실, 대피로를 가리키는 노드 이름이나 재질 이름은 찾지 못했다. 이 모델만으로는 해당 시설의 위치를 알 수 없다.",
+  "iOS 26.5 시뮬레이터에서 SCNScene(url:) 로딩과 hitTestWithSegment 동작을 확인했다. 실제 기기에서는 확인하지 않았다.",
+  "법선 소스가 들어 있으나 원본의 면 방향이 일정하지 않아 조명 기반 셰이딩으로 바꾸면 얼룩이 생길 수 있다. 기본 재질은 constant 조명 모델과 정점 색을 쓴다."
+ ],
+ "topImage": {
+  "right": "+X",
+  "width": 1646,
+  "height": 1647,
+  "file": "kspo_dome_top.png",
+  "gridSpacingMeters": 10,
+  "hiddenNodes": [
+   "roof"
+  ],
+  "centerWorldXZ": [
+   0,
+   0
+  ],
+  "down": "+Z",
+  "formula": "X = (u - width/2) / pixelsPerMeter, Z = (v - height/2) / pixelsPerMeter (u: 왼쪽에서, v: 위에서 센 픽셀)",
+  "pixelsPerMeter": 12,
+  "centerPixel": [
+   823,
+   823.5
+  ]
+ },
+ "perspImage": {
+  "file": "kspo_dome_persp.png",
+  "hiddenNodes": [
+   "roof"
+  ],
+  "eye": [
+   78.25125,
+   71.99114999999999,
+   90.77145
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "interiorImage": {
+  "file": "kspo_dome_interior.png",
+  "target": [
+   0,
+   1,
+   0
+  ],
+  "eye": [
+   31,
+   6.9,
+   31
+  ],
+  "fovDeg": 65
+ }
+}

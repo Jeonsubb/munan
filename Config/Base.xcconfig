@@ -1,0 +1,8 @@
+// 기본값은 모두 비어 있다. 값이 비어 있으면 앱은 번들 샘플 데이터로 동작하고 화면에 "샘플 데이터"를 표시한다.
+// 실제 값은 Config/Secrets.xcconfig 에 적는다(저장소에 커밋하지 않는다). Config/Secrets.example.xcconfig 참고.
+KSPO_PARKING_API_KEY =
+KCISA_SERVICE_KEY =
+DATA_GO_KR_SERVICE_KEY =
+CLOUDKIT_CONTAINER_ID =
+APP_GROUP_ID = group.com.jeonsubb.InsideMap
+#include? "Secrets.xcconfig"

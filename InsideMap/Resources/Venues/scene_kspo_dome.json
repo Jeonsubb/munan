@@ -1,0 +1,142 @@
+{
+ "venueId": "kspo_dome",
+ "modelFile": "kspo_dome",
+ "modelNote": {
+  "ko": "3D 모델은 하단 스탠드가 네 방향 모두 펼쳐진 한 가지 배치입니다. 공연마다 실제 좌석 배치는 다릅니다.",
+  "en": "The 3D model shows one layout with lower stands deployed on all four sides. Actual layouts differ per show."
+ },
+ "hiddenNodes": [
+  "roof"
+ ],
+ "stage": {
+  "center": [
+   0,
+   0,
+   14
+  ],
+  "widthM": 26,
+  "depthM": 14,
+  "heightM": 1.8,
+  "yawDeg": 180,
+  "verified": false,
+  "note": {
+   "ko": "3D 모델에는 무대가 없습니다. 무대 위치와 크기는 공연마다 달라서, 장애인석 맞은편에 폭 26m, 깊이 14m, 높이 1.8m의 무대를 둔 가정값을 기본으로 씁니다. 기획사 모드에서 바꿀 수 있습니다.",
+   "en": "The 3D model has no stage. Stage position and size differ per show, so the default assumes a 26 m wide, 14 m deep, 1.8 m high stage opposite the wheelchair seats. You can change it in planner mode."
+  }
+ },
+ "viewpoints": [
+  {
+   "id": "wc_3",
+   "zoneId": "wc_main",
+   "name": {
+    "ko": "장애인석 중앙(8구역 뒤)",
+    "en": "Wheelchair seats, centre (behind section 8)"
+   },
+   "floor": [
+    0.0,
+    4.74,
+    -43.6
+   ],
+   "isWheelchair": true,
+   "frontRowDistanceM": 1.6,
+   "frontRowDropM": 0.35,
+   "verified": false,
+   "note": {
+    "ko": "공식 좌석 배치도의 장애인석 띠(5~11구역 뒤)와 3D 모델의 단을 대조해 추정한 위치입니다. 앞줄 거리와 높이 차는 단순화한 3D 모델에서 측정했습니다(오차 약 0.2m).",
+    "en": "Estimated by matching the wheelchair band on the official seat map (behind sections 5-11) to the platform in the 3D model. Front-row distance and drop were measured on the simplified model (about 0.2 m error)."
+   }
+  },
+  {
+   "id": "wc_1",
+   "zoneId": "wc_main",
+   "name": {
+    "ko": "장애인석 5구역 쪽 끝",
+    "en": "Wheelchair seats, section 5 end"
+   },
+   "floor": [
+    -28.03,
+    4.74,
+    -33.4
+   ],
+   "isWheelchair": true,
+   "frontRowDistanceM": 1.6,
+   "frontRowDropM": 0.35,
+   "verified": false,
+   "note": {
+    "ko": "공식 좌석 배치도의 장애인석 띠(5~11구역 뒤)와 3D 모델의 단을 대조해 추정한 위치입니다. 앞줄 거리와 높이 차는 단순화한 3D 모델에서 측정했습니다(오차 약 0.2m).",
+    "en": "Estimated by matching the wheelchair band on the official seat map (behind sections 5-11) to the platform in the 3D model. Front-row distance and drop were measured on the simplified model (about 0.2 m error)."
+   }
+  },
+  {
+   "id": "wc_2",
+   "zoneId": "wc_main",
+   "name": {
+    "ko": "장애인석 6~7구역 뒤",
+    "en": "Wheelchair seats, behind sections 6-7"
+   },
+   "floor": [
+    -14.91,
+    4.74,
+    -40.97
+   ],
+   "isWheelchair": true,
+   "frontRowDistanceM": 1.6,
+   "frontRowDropM": 0.35,
+   "verified": false,
+   "note": {
+    "ko": "공식 좌석 배치도의 장애인석 띠(5~11구역 뒤)와 3D 모델의 단을 대조해 추정한 위치입니다. 앞줄 거리와 높이 차는 단순화한 3D 모델에서 측정했습니다(오차 약 0.2m).",
+    "en": "Estimated by matching the wheelchair band on the official seat map (behind sections 5-11) to the platform in the 3D model. Front-row distance and drop were measured on the simplified model (about 0.2 m error)."
+   }
+  },
+  {
+   "id": "wc_4",
+   "zoneId": "wc_main",
+   "name": {
+    "ko": "장애인석 9~10구역 뒤",
+    "en": "Wheelchair seats, behind sections 9-10"
+   },
+   "floor": [
+    14.91,
+    4.74,
+    -40.97
+   ],
+   "isWheelchair": true,
+   "frontRowDistanceM": 1.6,
+   "frontRowDropM": 0.35,
+   "verified": false,
+   "note": {
+    "ko": "공식 좌석 배치도의 장애인석 띠(5~11구역 뒤)와 3D 모델의 단을 대조해 추정한 위치입니다. 앞줄 거리와 높이 차는 단순화한 3D 모델에서 측정했습니다(오차 약 0.2m).",
+    "en": "Estimated by matching the wheelchair band on the official seat map (behind sections 5-11) to the platform in the 3D model. Front-row distance and drop were measured on the simplified model (about 0.2 m error)."
+   }
+  },
+  {
+   "id": "wc_5",
+   "zoneId": "wc_main",
+   "name": {
+    "ko": "장애인석 11구역 쪽 끝",
+    "en": "Wheelchair seats, section 11 end"
+   },
+   "floor": [
+    28.03,
+    4.74,
+    -33.4
+   ],
+   "isWheelchair": true,
+   "frontRowDistanceM": 1.6,
+   "frontRowDropM": 0.35,
+   "verified": false,
+   "note": {
+    "ko": "공식 좌석 배치도의 장애인석 띠(5~11구역 뒤)와 3D 모델의 단을 대조해 추정한 위치입니다. 앞줄 거리와 높이 차는 단순화한 3D 모델에서 측정했습니다(오차 약 0.2m).",
+    "en": "Estimated by matching the wheelchair band on the official seat map (behind sections 5-11) to the platform in the 3D model. Front-row distance and drop were measured on the simplified model (about 0.2 m error)."
+   }
+  }
+ ],
+ "planWidthMeters": null,
+ "planWidthNote": null,
+ "topView": {
+  "image": "top_kspo_dome",
+  "pixelsPerMeter": 12,
+  "widthPx": 1646,
+  "heightPx": 1647
+ }
+}

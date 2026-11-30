@@ -1,0 +1,246 @@
+{
+ "id": "woori_art_hall",
+ "scnFile": "InsideMap/Resources/Models/woori_art_hall.scn",
+ "scnBytes": 9471672,
+ "source": {
+  "file": "woori_glb.zip / WooriArtHall.glb",
+  "url": "https://www.ksponco.or.kr/attachFiles/download/kspo/woori_glb.zip",
+  "page": "https://www.ksponco.or.kr/menu.es?mid=a10405050500",
+  "dataset": "공공데이터포털 15127487"
+ },
+ "sourceTriangles": 5388751,
+ "triangles": 298528,
+ "coordinateSystem": "미터, Y-up, 오른손 좌표계. XZ 경계 상자 중심이 원점, 기준 바닥이 y=0.",
+ "transform": {
+  "unitScale": 1.0,
+  "axis": "none",
+  "translation": [
+   21.9708,
+   2.5,
+   3.7672
+  ],
+  "note": "최종 좌표 = (원본 좌표 x 단위 스케일, 축 변환 적용) + translation. 미터, Y-up."
+ },
+ "floorReference": "원본 좌표의 y = -2.5 m 를 y = 0 으로 옮겼다 (수평면 면적 분포에서 고른 기준 바닥).",
+ "bbox": {
+  "min": [
+   -25.309,
+   0.05,
+   -24.14
+  ],
+  "max": [
+   25.309,
+   23.271,
+   24.14
+  ]
+ },
+ "bboxWithoutRoof": {
+  "min": [
+   -25.309,
+   0.05,
+   -24.14
+  ],
+  "max": [
+   25.309,
+   22.371,
+   24.14
+  ]
+ },
+ "nodes": [
+  {
+   "name": "seats",
+   "triangles": 224789,
+   "vertices": 126176,
+   "bbox": [
+    [
+     -23.35,
+     0.183,
+     -12.686
+    ],
+    [
+     1.237,
+     14.808,
+     13.002
+    ]
+   ]
+  },
+  {
+   "name": "stage",
+   "triangles": 225,
+   "vertices": 185,
+   "bbox": [
+    [
+     5.555,
+     1.238,
+     -12.993
+    ],
+    [
+     19.729,
+     1.597,
+     12.408
+    ]
+   ]
+  },
+  {
+   "name": "roof",
+   "triangles": 16936,
+   "vertices": 8946,
+   "bbox": [
+    [
+     -25.309,
+     15.546,
+     -14.74
+    ],
+    [
+     19.709,
+     23.271,
+     14.998
+    ]
+   ]
+  },
+  {
+   "name": "other",
+   "triangles": 56578,
+   "vertices": 27839,
+   "bbox": [
+    [
+     -25.309,
+     0.05,
+     -24.14
+    ],
+    [
+     25.309,
+     22.371,
+     24.14
+    ]
+   ]
+  }
+ ],
+ "nodeTree": "rootNode > venue > (seats, stage, roof, other)",
+ "material": "노드마다 재질 1개(lightingModel = constant, 양면). 색과 음영은 정점 색(color 소스)에 구워 넣었다. 법선 소스도 들어 있다.",
+ "simplification": {
+  "method": "재질별 정점 클러스터링(격자 스냅 후 병합, 퇴화·중복 삼각형 제거)",
+  "grid": {
+   "base": 0.0768,
+   "factors": {
+    "seats": 1.0,
+    "stage": 1.0,
+    "roof": 1.0,
+    "other": 1.0
+   }
+  },
+  "seatBoxes": null,
+  "croppedTriangles": null,
+  "droppedTriangles": 0
+ },
+ "classificationRules": [
+  {
+   "group": "seats",
+   "materials": [
+    "PDM_TheaterSeat",
+    "Color B06"
+   ],
+   "nodes": null,
+   "triangles": 4517524
+  },
+  {
+   "group": "roof",
+   "rule": "min y >= 13.0 (원본 좌표) 인 삼각형",
+   "triangles": 72191
+  },
+  {
+   "group": "stage",
+   "rule": "변환 후 좌표의 상자 [5.5, 1.0, -13.0, 20.0, 1.6, 13.0] 안에 완전히 포함되는 삼각형",
+   "triangles": 10033
+  }
+ ],
+ "contains": {
+  "seats": {
+   "value": true,
+   "evidence": "재질 이름 PDM_TheaterSeat_01_*와 좌석 천으로 보이는 Color B06(빨강)을 seats로 분류했다. 평면 뷰와 내부 뷰에서 1층 객석과 뒤쪽 상층 객석이 열 단위로 보인다. 원본이 단일 메시여서 좌석 단위 분리는 하지 못했다."
+  },
+  "aisles": {
+   "value": true,
+   "evidence": "평면 뷰에서 객석이 세로 통로 2개로 3블록으로 나뉘고 가로 통로가 있는 것이 보인다. 이름이 없어 별도 노드로 분리하지 못했고 other 노드에 포함되어 있다."
+  },
+  "stage": {
+   "value": true,
+   "evidence": "내부 뷰에서 객석 정면(+X 방향)에 프로시니엄 개구부와 어두운 색의 평평한 바닥이 보인다. 이름으로 확인한 것이 아니라 위치로 판단했으며, 변환 후 좌표의 상자(X 5.5~20, Y 1.0~1.6, Z -13~13) 안에 들어가는 삼각형을 stage 노드로 분리했다."
+  },
+  "roof": {
+   "value": "unclear",
+   "evidence": "원본이 단일 메시이고 지붕을 가리키는 이름이 없다. 원본 높이 13.0 m(변환 후 15.5 m) 이상에 있는 삼각형을 높이 기준으로 roof 노드에 넣었을 뿐이어서, 천장과 무대 상부 벽이 섞여 있고 그 아래 높이의 벽은 other에 남아 있다."
+  }
+ },
+ "hints": {
+  "stageFloor": {
+   "note": "평면 뷰에서 읽은 대략적인 무대 바닥 범위(±0.5 m 오차 가능). 객석은 -X 쪽에 있고 +X 방향을 바라본다.",
+   "xRange": [
+    6.6,
+    19.1
+   ],
+   "zRange": [
+    -12.2,
+    12.2
+   ],
+   "y": 1.3
+  }
+ },
+ "notes": [
+  "무대 높이 부근의 MTL_Chrome_mtl_2, Black_Chair_Material_mtl_0, OFS BRANDS * 재질 물체는 정체를 확인하지 못해 other에 두었다.",
+  "휠체어석, 엘리베이터, 화장실, 대피로를 가리키는 노드 이름이나 재질 이름은 찾지 못했다. 이 모델만으로는 해당 시설의 위치를 알 수 없다.",
+  "iOS 26.5 시뮬레이터에서 SCNScene(url:) 로딩과 hitTestWithSegment 동작을 확인했다. 실제 기기에서는 확인하지 않았다.",
+  "법선 소스가 들어 있으나 원본의 면 방향이 일정하지 않아 조명 기반 셰이딩으로 바꾸면 얼룩이 생길 수 있다. 기본 재질은 constant 조명 모델과 정점 색을 쓴다."
+ ],
+ "topImage": {
+  "formula": "X = (u - width/2) / pixelsPerMeter, Z = (v - height/2) / pixelsPerMeter (u: 왼쪽에서, v: 위에서 센 픽셀)",
+  "centerWorldXZ": [
+   0,
+   0
+  ],
+  "right": "+X",
+  "hiddenNodes": [
+   "roof"
+  ],
+  "gridSpacingMeters": 10,
+  "width": 1629,
+  "centerPixel": [
+   814.5,
+   784
+  ],
+  "down": "+Z",
+  "pixelsPerMeter": 26,
+  "height": 1568,
+  "file": "woori_art_hall_top.png"
+ },
+ "perspImage": {
+  "hiddenNodes": [
+   "roof"
+  ],
+  "eye": [
+   -36,
+   36,
+   28
+  ],
+  "target": [
+   -4,
+   2,
+   0
+  ],
+  "file": "woori_art_hall_persp.png"
+ },
+ "interiorImage": {
+  "file": "woori_art_hall_interior.png",
+  "fovDeg": 65,
+  "eye": [
+   -10,
+   3.5,
+   0
+  ],
+  "target": [
+   10,
+   3,
+   0
+  ]
+ }
+}
