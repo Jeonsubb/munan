@@ -147,9 +147,9 @@ struct ParkingView: View {
     private var realtimeCard: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: 10) {
-                HStack {
+                AdaptiveStack(spacing: 8) {
                     Text("지금 주차된 차량").font(.subheadline.weight(.semibold)).foregroundStyle(Color.subtleText)
-                    Spacer()
+                    Spacer(minLength: 0)
                     if let origin = model.realtime?.origin { InfoBadge(kind: origin.badgeKind) }
                 }
                 if let realtime = model.realtime {
@@ -212,22 +212,20 @@ struct ParkingView: View {
             SectionTitle(title: "요일·시간대별 혼잡 경향", subtitle: "주차장 혼잡도 정보에 기록된 등급의 횟수입니다.")
             SolidCard {
                 VStack(alignment: .leading, spacing: 14) {
-                    PickerRow(title: "요일", systemImage: "calendar") {
+                    PickerRow(title: "요일", systemImage: "calendar", value: Self.weekdayName(model.weekday), identifier: "parking.weekdayPicker") {
                         Picker("요일", selection: $model.weekday) {
                             ForEach(1...7, id: \.self) { day in
                                 Text(verbatim: Self.weekdayName(day)).tag(day)
                             }
                         }
-                        .accessibilityIdentifier("parking.weekdayPicker")
                     }
-                    PickerRow(title: "주차구역", systemImage: "parkingsign") {
+                    PickerRow(title: "주차구역", systemImage: "parkingsign", value: model.lotFilter ?? String(localized: "전체 주차구역"), identifier: "parking.lotPicker") {
                         Picker("주차구역", selection: $model.lotFilter) {
                             Text("전체 주차구역").tag(String?.none)
                             ForEach(model.lots, id: \.self) { lot in
                                 Text(verbatim: lot).tag(String?.some(lot))
                             }
                         }
-                        .accessibilityIdentifier("parking.lotPicker")
                     }
 
                     if model.dayBuckets.isEmpty {

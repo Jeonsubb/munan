@@ -32,6 +32,15 @@ enum StatusTone: Sendable {
 extension Color {
     /// 보조 설명 글자색. 시스템의 secondaryLabel은 작은 글씨에서 대비가 4.5:1에 못 미칠 수 있어,
     /// 라이트(흰 배경 대비 약 9:1)와 다크(검은 배경 대비 약 11:1) 모두 WCAG AA를 넘는 값을 쓴다.
+    /// 주요 행동 버튼의 바탕색. 흰 글자와의 대비가 라이트·다크 모두 5:1 이상이다.
+    static let actionFill = Color(UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(red: 0.10, green: 0.30, blue: 0.62, alpha: 1) : UIColor(red: 0.14, green: 0.38, blue: 0.74, alpha: 1)
+        }
+        return highContrast ? UIColor(red: 0.03, green: 0.20, blue: 0.42, alpha: 1) : UIColor(red: 0.04, green: 0.31, blue: 0.61, alpha: 1)
+    })
+
     static let subtleText = Color(UIColor { traits in
         let highContrast = traits.accessibilityContrast == .high
         if traits.userInterfaceStyle == .dark {
@@ -140,16 +149,9 @@ struct PrimaryActionButton: View {
 }
 
 private struct ProminentStyle: ViewModifier {
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-    @Environment(\.colorSchemeContrast) private var contrast
-    @Environment(\.forceOpaqueSurfaces) private var forceOpaque
-
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, *), !reduceTransparency, !forceOpaque, contrast != .increased {
-            content.buttonStyle(.glassProminent)
-        } else {
-            content.buttonStyle(.borderedProminent)
-        }
+        // 주요 행동 버튼은 글자 대비를 보장하기 위해 불투명한 강조 버튼으로 그린다.
+        content.buttonStyle(.borderedProminent)
     }
 }
 
@@ -177,6 +179,9 @@ struct BottomActionBar<Content: View>: View {
 
     var body: some View {
         VStack(spacing: 10) { content }
+            .tint(Color.actionFill)
+            // 고정 영역이 화면을 가리지 않도록 이 버튼의 글자 크기는 접근성 크기 3단계까지만 커진다. 본문은 최대 크기까지 커진다.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .padding(.horizontal, 20)
             .padding(.top, 12)
             .padding(.bottom, 8)
@@ -348,10 +353,13 @@ struct FlowLayout: Layout {
     }
 }
 
-/// 이름표와 메뉴형 선택기를 한 줄(큰 글씨에서는 두 줄)에 놓는다.
+/// 이름표와 메뉴형 선택기. 현재 값은 글자가 커지면 여러 줄로 늘어난다(기본 Picker의 이름표는 한 줄 높이에서 잘린다).
 struct PickerRow<Content: View>: View {
     var title: LocalizedStringKey
     var systemImage: String
+    /// 지금 선택된 값의 이름
+    var value: String
+    var identifier: String
     @ViewBuilder var picker: Content
 
     var body: some View {
@@ -361,9 +369,23 @@ struct PickerRow<Content: View>: View {
                 .foregroundStyle(Color.subtleText)
                 .accessibilityHidden(true)
             Spacer(minLength: 0)
-            picker
-                .pickerStyle(.menu)
-                .labelsHidden()
+            Menu {
+                picker
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+            } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(verbatim: value)
+                        .font(.body.weight(.semibold))
+                        .multilineTextAlignment(.trailing)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.bold))
+                }
+                .frame(minHeight: 44)
+            }
+            .accessibilityLabel(Text(title))
+            .accessibilityValue(Text(verbatim: value))
+            .accessibilityIdentifier(identifier)
         }
         .frame(minHeight: 44)
     }

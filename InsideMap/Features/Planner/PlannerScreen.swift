@@ -232,13 +232,12 @@ struct PlannerScreen: View {
         @Bindable var model = model
         return SolidCard {
             VStack(alignment: .leading, spacing: 10) {
-                PickerRow(title: "편집할 물체", systemImage: "hand.tap") {
+                PickerRow(title: "편집할 물체", systemImage: "hand.tap", value: model.selected.map { model.name(of: $0) } ?? "", identifier: "planner.objectPicker") {
                     Picker("편집할 물체", selection: $model.selectedID) {
                         ForEach(model.objects) { object in
                             Text(verbatim: model.name(of: object)).tag(String?.some(object.id))
                         }
                     }
-                    .accessibilityIdentifier("planner.objectPicker")
                 }
                 AdaptiveStack(spacing: 10) {
                     Button { model.add(.screen) } label: {
@@ -297,7 +296,7 @@ private struct ScoreRow: View {
         let passes = score.passes(threshold: threshold)
         SolidCard(padding: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline) {
+                AdaptiveStack(spacing: 8, verticalAlignment: .firstTextBaseline) {
                     Text(verbatim: score.viewpoint.name.text()).font(.headline)
                     Spacer(minLength: 8)
                     Label {

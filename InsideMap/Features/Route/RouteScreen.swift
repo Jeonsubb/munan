@@ -133,33 +133,30 @@ struct RouteScreen: View {
     private var selectors: some View {
         SolidCard {
             VStack(alignment: .leading, spacing: 4) {
-                PickerRow(title: "출발지", systemImage: "location") {
+                PickerRow(title: "출발지", systemImage: "location", value: origin?.name.text() ?? String(localized: "선택 안 함"), identifier: "route.originPicker") {
                     Picker("출발지", selection: $originID) {
                         Text("선택 안 함").tag(String?.none)
                         ForEach(park.points) { point in
                             Text(verbatim: point.name.text()).tag(String?.some(point.id))
                         }
                     }
-                    .accessibilityIdentifier("route.originPicker")
                 }
                 Divider()
-                PickerRow(title: "출입문", systemImage: "door.left.hand.open") {
+                PickerRow(title: "출입문", systemImage: "door.left.hand.open", value: gates.first { $0.id == gateID }?.name.text() ?? String(localized: "가장 적합한 문 자동 선택"), identifier: "route.gatePicker") {
                     Picker("출입문", selection: $gateID) {
                         Text("가장 적합한 문 자동 선택").tag(String?.none)
                         ForEach(gates) { gate in
                             Text(verbatim: "\(venue.floor(gate.floor)?.name.text() ?? "") \(gate.name.text())").tag(String?.some(gate.id))
                         }
                     }
-                    .accessibilityIdentifier("route.gatePicker")
                 }
                 Divider()
-                PickerRow(title: "좌석 구역", systemImage: "figure.roll") {
+                PickerRow(title: "좌석 구역", systemImage: "figure.roll", value: zone?.name.text() ?? "", identifier: "route.zonePicker") {
                     Picker("좌석 구역", selection: Binding(get: { zone?.id }, set: { zoneID = $0 })) {
                         ForEach(venue.seatZones) { zone in
                             Text(verbatim: zone.name.text()).tag(String?.some(zone.id))
                         }
                     }
-                    .accessibilityIdentifier("route.zonePicker")
                 }
                 if let zone {
                     Divider()

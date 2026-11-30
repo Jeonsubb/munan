@@ -113,7 +113,7 @@ private struct ReportCard: View {
     var body: some View {
         SolidCard {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline) {
+                AdaptiveStack(spacing: 8, verticalAlignment: .firstTextBaseline) {
                     Label { Text(report.category.title).font(.headline) } icon: { Image(systemName: report.category.symbolName) }
                     Spacer(minLength: 8)
                     if report.isConfirmed {

@@ -137,13 +137,12 @@ struct SeatViewScreen: View {
                         .accessibilityHint("앞줄에 키 1.7미터의 관객이 서 있는 상황을 3D 화면에 표시합니다.")
                         .accessibilityIdentifier("seatView.standingToggle")
                         Divider()
-                        PickerRow(title: "관람 위치", systemImage: "figure.roll") {
+                        PickerRow(title: "관람 위치", systemImage: "figure.roll", value: model.viewpoint?.name.text() ?? "", identifier: "seatView.viewpointPicker") {
                             Picker("관람 위치", selection: $model.viewpointID) {
                                 ForEach(model.viewpoints) { viewpoint in
                                     Text(verbatim: viewpoint.name.text()).tag(String?.some(viewpoint.id))
                                 }
                             }
-                            .accessibilityIdentifier("seatView.viewpointPicker")
                         }
                         if let viewpoint = model.viewpoint {
                             if let note = viewpoint.note?.text(), !note.isEmpty {
@@ -208,6 +207,7 @@ struct SeatViewScreen: View {
         }
         .font(.headline)
         .foregroundStyle(.primary)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(6)
         .background(Color(.systemBackground), in: Capsule())
         .overlay(Capsule().strokeBorder(Color.primary.opacity(0.3), lineWidth: 1))
