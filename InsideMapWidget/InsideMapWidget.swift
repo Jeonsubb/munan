@@ -15,7 +15,8 @@ struct ParkingProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping @Sendable (ParkingEntry) -> Void) {
         if context.isPreview {
-            completion(ParkingEntry(date: .now, parkedCount: nil, booked: nil))
+            // 위젯 고르기 화면의 미리보기. 실제 API에서 받아 둔 표본 값(2026-11-30, 1,054대)을 보여 준다.
+            completion(ParkingEntry(date: .now, parkedCount: 1054, booked: nil))
             return
         }
         Task { completion(await Self.loadEntry()) }
