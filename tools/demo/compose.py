@@ -17,32 +17,53 @@ for line in open(os.path.join(work, "log.txt"), encoding="utf-8", errors="replac
         scenes.append((when - start, int(m.group(2)), m.group(3).strip()))
 scenes.sort()
 
-def sync_scale():
-    """기록 시각을 영상 시간축으로 옮기는 배율을 구한다.
-    simctl로 녹화한 영상은 실제 경과 시간보다 조금 짧게 기록되어(측정값 약 5%), 뒤로 갈수록 자막이 늦어진다.
-    시험이 다크 모드로 바꾸기 직전에 남긴 DEMOSYNC 로그 시각과 영상에서 화면이 어두워지는 시각을 맞춰 배율을 정한다."""
-    mark = None
+def log_time(marker):
+    found = None
     for line in open(os.path.join(work, "log.txt"), encoding="utf-8", errors="replace"):
-        m = re.match(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+).*DEMOSYNC\|dark", line)
+        m = re.match(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+).*DEMOSYNC\|" + marker, line)
         if m:
-            mark = datetime.datetime.strptime(m.group(1)[:26], "%Y-%m-%d %H:%M:%S.%f").timestamp() - start
-    if mark is None or mark <= 0:
-        return 1.0
+            found = datetime.datetime.strptime(m.group(1)[:26], "%Y-%m-%d %H:%M:%S.%f").timestamp() - start
+    return found
+
+def time_mapping():
+    """기록 시각(녹화 시작 기준)을 영상 시간축으로 옮기는 일차식을 구한다.
+    simctl로 녹화한 영상은 시작이 조금 늦고 실제 경과 시간보다 짧게 기록되어, 기록 시각을 그대로 쓰면 자막이 어긋난다.
+    그래서 영상에서 알아볼 수 있는 두 순간을 기준점으로 삼는다.
+    - appear: 앱 화면이 처음 나타난 순간(홈 화면 배경에서 밝은 앱 화면으로 바뀜)
+    - dark: 다크 모드로 바뀐 순간(밝은 화면에서 어두운 화면으로 바뀜)"""
+    appear, dark = log_time("appear"), log_time("dark")
     fps = 10
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(work, "raw.mov"), "-vf", f"fps={fps},scale=16:32,format=gray",
                           "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
     size = 16 * 32
     means = [sum(raw[i:i + size]) / size for i in range(0, len(raw) - size + 1, size)]
-    # 로그 시각 앞 25초부터 뒤 5초 사이에서 밝은 화면(평균 150 이상)이 어두운 화면(평균 80 이하)으로 바뀌는 첫 프레임을 찾는다.
-    lo, hi = max(int((mark - 25) * fps), 1), min(int((mark + 5) * fps), len(means) - 1)
-    for i in range(lo, hi):
-        if means[i] < 80 and max(means[max(i - 8, 0):i]) > 150:
-            return (i / fps - 0.3) / mark   # 화면 전환에는 0.3초쯤 걸린다.
-    return 1.0
+    v_appear = v_dark = None
+    if appear is not None:
+        # 홈 화면 배경(평균 200 미만)이 보인 뒤 처음으로 밝은 앱 화면(평균 215 초과)이 1초 동안 유지되는 프레임.
+        # 녹화 시작 때 이전에 열어 둔 앱 화면이 남아 있을 수 있으므로, 어두운 프레임이 먼저 나온 뒤의 전환만 인정한다.
+        seen_wallpaper = False
+        for i in range(0, len(means) - fps):
+            if means[i] < 200:
+                seen_wallpaper = True
+            elif seen_wallpaper and all(m > 215 for m in means[i:i + fps]):
+                v_appear = i / fps
+                break
+    if dark is not None:
+        lo = int(max(dark - 40, 0) * fps)
+        for i in range(max(lo, 8), len(means)):
+            if means[i] < 80 and max(means[max(i - 8, 0):i]) > 150:
+                v_dark = i / fps - 0.3
+                break
+    print(f"sync points: appear log {appear} video {v_appear}, dark log {dark} video {v_dark}")
+    if None not in (appear, dark, v_appear, v_dark) and dark > appear:
+        k = (v_dark - v_appear) / (dark - appear)
+        return lambda t: v_appear + (t - appear) * k
+    if None not in (appear, v_appear):
+        return lambda t: t + (v_appear - appear)
+    return lambda t: t
 
-scale = sync_scale()
-print(f"time scale {scale:.4f} (영상 시각 / 기록 시각)")
-scenes = [(t * scale, number, caption) for t, number, caption in scenes]
+mapping = time_mapping()
+scenes = [(mapping(t), number, caption) for t, number, caption in scenes]
 probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
                         "-of", "json", os.path.join(work, "raw.mov")], capture_output=True, text=True, check=True)
 info = json.loads(probe.stdout)

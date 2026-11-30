@@ -172,16 +172,16 @@
     },
     "%@: %@": {
       "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@: %2$@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%@: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@: %2$@"
           }
         }
       }
@@ -204,16 +204,16 @@
     },
     "%@: %lld시 이전 도착 추천": {
       "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@: %2$lld시 이전 도착 추천"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%@: arrive before %lld:00"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@: %2$lld시 이전 도착 추천"
           }
         }
       }
@@ -303,16 +303,16 @@
     },
     "%lld. %@": {
       "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld. %2$@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld. %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld. %2$@"
           }
         }
       }
@@ -395,16 +395,16 @@
     },
     "%lld쪽 가운데 %lld쪽": {
       "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld쪽 가운데 %2$lld쪽"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Page %2$lld of %1$lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld쪽 가운데 %2$lld쪽"
           }
         }
       }
@@ -1042,6 +1042,7 @@
       }
     },
     "공연 상세에서 \"예매한 공연으로 표시\"를 누르면 당일 알림을 받을 수 있습니다.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1521,6 +1522,16 @@
         }
       }
     },
+    "데이터와 한계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data and limits"
+          }
+        }
+      }
+    },
     "도면에 엘리베이터라는 글자가 없어 기호로 추정한 위치가 포함되어 있습니다. 관람객이 쓸 수 있는지는 현장 확인이 필요합니다.": {
       "localizations": {
         "en": {
@@ -1582,6 +1593,7 @@
       }
     },
     "동선 화면에서 좌석 구역을 즐겨찾기에 저장할 수 있습니다.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -2258,6 +2270,7 @@
       }
     },
     "시스템 설정에서 앱 언어 바꾸기": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -2377,6 +2390,16 @@
         }
       }
     },
+    "아직 없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None yet"
+          }
+        }
+      }
+    },
     "아직 제보가 없습니다": {
       "localizations": {
         "en": {
@@ -2418,11 +2441,22 @@
       }
     },
     "알림 문구 미리 받아 보기": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Get a preview notification"
+          }
+        }
+      }
+    },
+    "알림 미리 받아 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a test reminder"
           }
         }
       }
@@ -2553,6 +2587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show the intro again"
+          }
+        }
+      }
+    },
+    "앱 언어 바꾸기 (한국어 · English)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change app language (한국어 · English)"
           }
         }
       }
@@ -3124,6 +3168,7 @@
       }
     },
     "이 앱의 한계": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -3837,16 +3882,16 @@
     },
     "직선거리 %@ · 최소 %@": {
       "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "new",
-            "value": "직선거리 %1$@ · 최소 %2$@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Straight line %@ · at least %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "직선거리 %1$@ · 최소 %2$@"
           }
         }
       }
@@ -4214,6 +4259,7 @@
       }
     },
     "한국어와 영어를 지원합니다. 영어에서는 영문 공연정보 데이터를 사용합니다.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {

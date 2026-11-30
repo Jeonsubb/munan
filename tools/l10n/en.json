@@ -557,5 +557,9 @@
  "휠체어석 위치": "Wheelchair seat location",
  "휠체어석 위치 데이터 없음": "No wheelchair seat location data",
  "휠체어석 위치는 공식 좌석 배치도와 3D 모델을 대조해 추정한 값이며 현장 확인이 필요합니다.": "Wheelchair seat positions are estimates from matching the official seating chart to the 3D model; check on site.",
- "휠체어석별 시야": "View by wheelchair seat"
+ "휠체어석별 시야": "View by wheelchair seat",
+ "아직 없음": "None yet",
+ "알림 미리 받아 보기": "Send a test reminder",
+ "앱 언어 바꾸기 (한국어 · English)": "Change app language (한국어 · English)",
+ "데이터와 한계": "Data and limits"
 }

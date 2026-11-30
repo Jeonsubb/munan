@@ -59,6 +59,9 @@ final class DataTests: XCTestCase {
         XCTAssertEqual(records[0].weekday(), 7)
         XCTAssertEqual(CongestionAnalysis.recommendedArrivalHour(records, weekday: 7), 11)
         XCTAssertNil(CongestionAnalysis.recommendedArrivalHour(records, weekday: 2), "기록이 없는 요일은 추천하지 않는다")
+        // 0시로 찍힌 기록(시각 누락으로 보이는 일괄 등록)은 추천 계산에서 뺀다. 그대로 쓰면 "0시 이전 도착"이 나온다.
+        let midnight = [record(0, .full, 10), record(0, .full, 11), record(0, .full, 12)]
+        XCTAssertEqual(CongestionAnalysis.recommendedArrivalHour(records + midnight, weekday: 7), 11)
         let buckets = CongestionAnalysis.buckets(records)
         XCTAssertEqual(buckets.first { $0.hour == 14 }?.dominant, .full)
     }

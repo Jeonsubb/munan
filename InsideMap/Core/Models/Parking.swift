@@ -71,9 +71,15 @@ enum CongestionAnalysis {
 
     /// 해당 요일에 "혼잡" 이상 기록이 절반을 넘기 시작하는 가장 이른 시각의 한 시간 전을 추천 도착 시각으로 본다.
     /// 근거가 되는 기록이 부족하면 nil을 돌려준다.
+    ///
+    /// 등록시간이 0~5시인 기록은 계산에서 뺀다. 원본에 0시로 찍힌 기록(2026-06-06 00:06:06, 여러 주차구역이 동시에 만차)이 있는데,
+    /// 시각이 빠진 채 한꺼번에 등록된 것으로 보이며 그대로 쓰면 "0시 이전 도착"이라는 쓸모없는 추천이 나온다.
+    static let earliestPlausibleHour = 6
+
     static func recommendedArrivalHour(_ records: [CongestionRecord], weekday: Int, before latestHour: Int? = nil,
                                        calendar: Calendar = .seoul) -> Int? {
-        let day = buckets(records, calendar: calendar).filter { $0.weekday == weekday && $0.total >= minimumSamples }
+        let day = buckets(records, calendar: calendar)
+            .filter { $0.weekday == weekday && $0.total >= minimumSamples && $0.hour >= earliestPlausibleHour }
         guard !day.isEmpty else { return nil }
         let crowded = day.filter { $0.share(.busy) + $0.share(.full) > 0.5 }.map(\.hour).min()
         guard let crowded else { return nil }

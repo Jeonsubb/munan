@@ -113,6 +113,7 @@ struct GuideView: View {
                     }
                     .padding(.horizontal, 28)
                     .accessibilityElement(children: .combine)
+                    .accessibilityValue(Text("\(lastPage + 1)쪽 가운데 \(item.id + 1)쪽"))
                     .accessibilityIdentifier("guide.page.\(item.id)")
                 }
                 .frame(maxWidth: .infinity, minHeight: proxy.size.height)
@@ -150,6 +151,7 @@ struct GuideView: View {
         }
     }
 
+    /// 쪽 표시 점. 장식이므로 접근성 요소에서 빼고, 쪽 정보는 각 장의 접근성 값으로 전달한다.
     private var pageDots: some View {
         HStack(spacing: 8) {
             ForEach(0...lastPage, id: \.self) { index in
@@ -158,8 +160,6 @@ struct GuideView: View {
                     .frame(width: index == page ? 22 : 8, height: 8)
             }
         }
-        .frame(minWidth: 88, minHeight: 44)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(lastPage + 1)쪽 가운데 \(page + 1)쪽"))
+        .accessibilityHidden(true)
     }
 }

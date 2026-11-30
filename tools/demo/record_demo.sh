@@ -13,6 +13,7 @@ echo "work: $WORK"
 
 xcrun simctl boot "$DEVICE" 2>/dev/null
 xcrun simctl bootstatus "$DEVICE" -b >/dev/null
+xcrun simctl terminate "$DEVICE" com.jeonsubb.InsideMap 2>/dev/null   # 녹화가 홈 화면에서 시작되게 한다
 xcrun simctl ui "$DEVICE" appearance light
 xcrun simctl ui "$DEVICE" content_size large
 xcrun simctl ui "$DEVICE" increase_contrast disabled

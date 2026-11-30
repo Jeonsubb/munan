@@ -25,7 +25,7 @@ final class DemoScenarioTests: XCTestCase {
 
     /// 장면 사이에 화면을 읽을 시간을 둔다. 영상 길이를 3분 안에 맞추기 위해 한꺼번에 조절할 수 있게 배율을 둔다.
     private func pause(_ seconds: Double) {
-        Thread.sleep(forTimeInterval: seconds * 0.32)
+        Thread.sleep(forTimeInterval: seconds * 0.28)
     }
 
     private func element(_ identifier: String) -> XCUIElement {
@@ -73,8 +73,10 @@ final class DemoScenarioTests: XCTestCase {
         app.launch()
 
         // 0. 앱 소개 가이드와 이동 유형 선택
-        scene(0, "앱 소개: 문 안쪽 지도는 출입문에서 좌석까지의 길과 그 자리의 시야를 예매 전에 보여 줍니다")
         XCTAssertTrue(element("guide.next").waitForExistence(timeout: 30))
+        // 앱 화면이 처음 나타난 시각. 녹화 영상의 시간축을 맞추는 첫 번째 기준점으로 쓴다.
+        NSLog("DEMOSYNC|appear")
+        scene(0, "앱 소개: 문 안쪽 지도는 출입문에서 좌석까지의 길과 그 자리의 시야를 예매 전에 보여 줍니다")
         pause(6.0)
         for _ in 0..<3 {
             tap("guide.next")
@@ -162,9 +164,9 @@ final class DemoScenarioTests: XCTestCase {
         tap("feature.evacuation")
         scene(8, "비상 대피: 좌석 구역별 대피 경로, 오프라인에서도 열람 · 공식 평면도")
         XCTAssertTrue(element("evacuation.caution").waitForExistence(timeout: 10))
-        pause(3.0)
-        scrollDown(2)
-        pause(3.0)
+        pause(4.0)
+        scrollDown(1)
+        pause(4.0)
         back()
 
         // 9. 기획사 모드
@@ -186,7 +188,7 @@ final class DemoScenarioTests: XCTestCase {
         dragScreen(on: map, to: (x: 0, z: -26))
         XCTAssertTrue(element("planner.summary").label.contains("못 미칩니다"), "스크린이 시야를 가려 경고가 나와야 한다: \(element("planner.summary").label)")
         pause(3.0)
-        scrollDown(2, velocity: 900)
+        scrollDown(1, velocity: 900)
         pause(4.0)
         tap("planner.export")
         XCTAssertTrue(app.buttons["pdf.close"].waitForExistence(timeout: 15))
@@ -203,7 +205,7 @@ final class DemoScenarioTests: XCTestCase {
         let field = element("composer.text")
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         field.tap()
-        field.typeText("통로에 장비 상자가 있어 휠체어 통행이 어렵습니다.")
+        field.typeText("통로에 장비 상자가 있습니다.")
         pause(1.0)
         app.swipeUp(velocity: 800)
         attachPhotoIfPossible()
@@ -266,7 +268,9 @@ final class DemoScenarioTests: XCTestCase {
         for _ in 1...3 {
             guard let now = screenPosition(on: map) else { return }
             let dx = target.x - now.x, dz = target.z - now.z
-            if abs(dx) <= 3 && abs(dz) <= 4 { return }
+            // 휠체어석 중앙 바로 앞이면 경고가 나오므로, 이 범위에 들어오면 더 옮기지 않는다.
+            if abs(dx) <= 3 && abs(dz) <= 5 { return }
+            if element("planner.summary").label.contains("못 미칩니다") { return }
             map.coordinate(withNormalizedOffset: point(now.x, now.z))
                 .press(forDuration: 0.3, thenDragTo: map.coordinate(withNormalizedOffset: point(now.x + dx * gain, now.z + dz * gain)),
                        withVelocity: 150, thenHoldForDuration: 0.4)

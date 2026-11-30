@@ -93,14 +93,13 @@ struct SettingsView: View {
                     .frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("settings.mobility")
-                Text(environment.mobility.guidance).font(.footnote).foregroundStyle(Color.subtleText)
             } header: {
                 FormHeader(title: "이동 유형")
             }
 
             Section {
                 if favorites.isEmpty {
-                    Text("동선 화면에서 좌석 구역을 즐겨찾기에 저장할 수 있습니다.").font(.subheadline).foregroundStyle(Color.subtleText)
+                    Text("아직 없음").font(.subheadline).foregroundStyle(Color.subtleText)
                 }
                 ForEach(favorites) { favorite in
                     let venue = environment.venue(favorite.venueID)
@@ -122,7 +121,7 @@ struct SettingsView: View {
 
             Section {
                 if booked.isEmpty {
-                    Text("공연 상세에서 \"예매한 공연으로 표시\"를 누르면 당일 알림을 받을 수 있습니다.").font(.subheadline).foregroundStyle(Color.subtleText)
+                    Text("아직 없음").font(.subheadline).foregroundStyle(Color.subtleText)
                 }
                 ForEach(booked) { item in
                     VStack(alignment: .leading, spacing: 2) {
@@ -137,7 +136,7 @@ struct SettingsView: View {
                 Button {
                     Task { await sendPreview() }
                 } label: {
-                    Label("알림 문구 미리 받아 보기", systemImage: "bell.badge").frame(minHeight: 44)
+                    Label("알림 미리 받아 보기", systemImage: "bell.badge").frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("settings.previewNotification")
                 if let previewMessage {
@@ -154,6 +153,16 @@ struct SettingsView: View {
                     Label("앱 소개 다시 보기", systemImage: "questionmark.circle").frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("settings.guide")
+                HStack {
+                    Label("데이터와 한계", systemImage: "exclamationmark.shield")
+                    Spacer()
+                    InfoButton(title: "데이터와 한계", lines: [
+                        String(localized: "휠체어석, 엘리베이터, 화장실, 대피로의 위치는 공개 데이터에 없어 공식 평면도에서 읽어 옮겼습니다. 공식 자료에 글자로 명시되지 않은 항목은 \"현장 확인 필요\"로 표시합니다."),
+                        String(localized: "경사와 문 폭은 공개된 자료가 없어 표시하지 않습니다. 소요 시간은 가정한 이동 속도로 계산한 추정값입니다."),
+                        String(localized: "인증키가 없는 데이터는 앱에 들어 있는 샘플(공공데이터포털에서 내려받은 실제 파일)로 표시하고 화면에 \"샘플 데이터\"라고 적습니다."),
+                    ])
+                }
+                .frame(minHeight: 44)
             } header: {
                 FormHeader(title: "앱 소개")
             }
@@ -162,9 +171,8 @@ struct SettingsView: View {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 } label: {
-                    Label("시스템 설정에서 앱 언어 바꾸기", systemImage: "globe").frame(minHeight: 44)
+                    Label("앱 언어 바꾸기 (한국어 · English)", systemImage: "globe").frame(minHeight: 44)
                 }
-                Text("한국어와 영어를 지원합니다. 영어에서는 영문 공연정보 데이터를 사용합니다.").font(.footnote).foregroundStyle(Color.subtleText)
             } header: {
                 FormHeader(title: "언어")
             }
@@ -173,21 +181,10 @@ struct SettingsView: View {
                 dataRow("실시간 주차현황 (15168686)", ok: environment.config.parkingAPIKey != nil && !environment.launch.forceSampleData)
                 dataRow("공연·혼잡도 파일데이터 API (공공데이터포털)", ok: environment.config.dataGoKrServiceKey != nil && !environment.launch.forceSampleData)
                 dataRow("올림픽공원 공연정보 API (3037877)", ok: environment.config.kcisaServiceKey != nil && !environment.launch.forceSampleData)
-                Text("인증키가 없는 데이터는 앱에 들어 있는 샘플(공공데이터포털에서 내려받은 실제 파일)로 표시하고 화면에 \"샘플 데이터\"라고 적습니다.")
-                    .font(.footnote)
-                    .foregroundStyle(Color.subtleText)
             } header: {
                 FormHeader(title: "데이터 상태")
             }
 
-            Section {
-                Text("휠체어석, 엘리베이터, 화장실, 대피로의 위치는 공개 데이터에 없어 공식 평면도에서 읽어 옮겼습니다. 공식 자료에 글자로 명시되지 않은 항목은 \"현장 확인 필요\"로 표시합니다.")
-                    .font(.footnote)
-                Text("경사와 문 폭은 공개된 자료가 없어 표시하지 않습니다. 소요 시간은 가정한 이동 속도로 계산한 추정값입니다.")
-                    .font(.footnote)
-            } header: {
-                FormHeader(title: "이 앱의 한계")
-            }
         }
         .navigationTitle("설정")
         .sheet(isPresented: $showMobility) { MobilityOnboardingView() }

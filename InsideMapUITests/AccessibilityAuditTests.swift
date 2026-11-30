@@ -54,7 +54,7 @@ final class AccessibilityAuditTests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["guide.next"].waitForExistence(timeout: 20))
         try app.performAccessibilityAudit(for: [.dynamicType, .hitRegion, .sufficientElementDescription, .contrast, .elementDetection]) { issue in
-            print("AUDIT|guide|\(issue.compactDescription)|label=\((issue.element?.label ?? "").prefix(60))")
+            print("AUDIT|guide|\(issue.compactDescription)|label=\((issue.element?.label ?? "").prefix(60))|type=\(issue.element?.elementType.rawValue ?? 0)|frame=\(issue.element?.frame ?? .zero)")
             return issue.auditType == .contrast && issue.element == nil
         }
     }
