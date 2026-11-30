@@ -1,6 +1,96 @@
 {
-  "sourceLanguage" : "ko",
-  "strings" : {
+  "sourceLanguage": "ko",
+  "strings": {
+    "%lld대": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vehicles"
+          }
+        }
+      }
+    },
+    "공연 당일 주차": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking on show day"
+          }
+        }
+      }
+    },
+    "동2·남2·북2문 합산": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "East, South & North Gate 2 combined"
+          }
+        }
+      }
+    },
+    "예매한 공연을 표시하면 추천 도착 시각이 나옵니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark a show as booked to see a recommended arrival time"
+          }
+        }
+      }
+    },
+    "올림픽공원 주차": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olympic Park parking"
+          }
+        }
+      }
+    },
+    "올림픽공원의 실시간 주차 대수와 예매한 공연의 추천 도착 시각을 보여 줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the live count of parked vehicles at Olympic Park and the recommended arrival time for your booked show."
+          }
+        }
+      }
+    },
+    "주차 현황을 불러오지 못했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load parking status"
+          }
+        }
+      }
+    },
+    "추천 도착 %lld시 이전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended arrival: before %lld:00"
+          }
+        }
+      }
+    },
+    "추천 도착 시각 기록 부족": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended arrival time: not enough records"
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

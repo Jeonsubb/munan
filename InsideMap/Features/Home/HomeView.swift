@@ -107,14 +107,14 @@ struct HomeView: View {
                         .frame(minWidth: 44, minHeight: 44)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("내 이동 유형").font(.subheadline).foregroundStyle(.secondary)
+                        Text("내 이동 유형").font(.subheadline).foregroundStyle(Color.subtleText)
                         Text(environment.mobility.title).font(.title3.weight(.bold))
                         Text("좌석까지 어떻게 가고, 그 자리에서 무엇이 보이는지 예매 전에 확인하세요.")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subtleText)
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
+                    Image(systemName: "chevron.right").foregroundStyle(Color.subtleText).accessibilityHidden(true)
                 }
             }
         }
@@ -254,7 +254,7 @@ struct PerformanceRow: View {
                     if !performance.dateText.isEmpty {
                         Label { Text(verbatim: performance.dateText) } icon: { Image(systemName: "calendar") }
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subtleText)
                     }
                     Label {
                         if let venueName { Text(verbatim: venueName) }
@@ -264,7 +264,7 @@ struct PerformanceRow: View {
                         Image(systemName: "mappin.and.ellipse")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subtleText)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary).accessibilityHidden(true)
@@ -286,7 +286,7 @@ struct PosterThumbnail: View {
             default:
                 ZStack {
                     Color(.tertiarySystemFill)
-                    Image(systemName: "music.mic").font(.title2).foregroundStyle(.secondary)
+                    Image(systemName: "music.mic").font(.title2).foregroundStyle(Color.subtleText)
                 }
             }
         }
@@ -317,7 +317,7 @@ struct PerformanceDetailView: View {
                     PosterThumbnail(url: performance.imageURL, width: 110)
                     VStack(alignment: .leading, spacing: 8) {
                         Text(verbatim: performance.title).font(.title2.weight(.bold))
-                        if let artist = performance.artist { Text(verbatim: artist).font(.body).foregroundStyle(.secondary) }
+                        if let artist = performance.artist { Text(verbatim: artist).font(.body).foregroundStyle(Color.subtleText) }
                         if !performance.dateText.isEmpty {
                             Label { Text(verbatim: performance.dateText) } icon: { Image(systemName: "calendar") }
                         }

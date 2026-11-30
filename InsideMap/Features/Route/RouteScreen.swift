@@ -165,7 +165,7 @@ struct RouteScreen: View {
                     Divider()
                     favoriteButton(zone)
                     if let note = zone.capacityNote?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(.secondary).padding(.top, 4)
+                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText).padding(.top, 4)
                     }
                     if !zone.verified { InfoBadge(kind: .needsCheck).padding(.top, 4) }
                 }
@@ -209,9 +209,8 @@ struct RouteScreen: View {
                     Label { Text("\(plan.steps.count)단계") } icon: { Image(systemName: "list.number") }
                 }
                 .font(.subheadline.weight(.semibold))
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { summaryBadges(plan) }
-                    VStack(alignment: .leading, spacing: 6) { summaryBadges(plan) }
+                FlowLayout(spacing: 8) {
+                    summaryBadges(plan)
                 }
                 if plan.unverifiedStepCount > 0 {
                     Text("\(plan.unverifiedStepCount)개 단계는 공식 자료만으로 무계단 여부나 위치를 확인하지 못했습니다. 현장에서 확인해 주세요.")
@@ -247,9 +246,9 @@ struct RouteScreen: View {
                     } else {
                         Text("좌표 데이터가 없어 야외 구간의 거리를 계산하지 못했습니다.").font(.subheadline)
                     }
-                    Text("공원 안 야외 보행로의 경사와 턱 정보는 공개 데이터에 없습니다.").font(.footnote).foregroundStyle(.secondary)
+                    Text("공원 안 야외 보행로의 경사와 턱 정보는 공개 데이터에 없습니다.").font(.footnote).foregroundStyle(Color.subtleText)
                     if let note = origin.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                     }
                     InfoBadge(kind: .needsCheck)
                 }
@@ -331,13 +330,13 @@ struct RouteStepCard: View {
                         .font(.headline.monospacedDigit())
                         .frame(minWidth: 36, minHeight: 36)
                         .background(Color(.tertiarySystemFill), in: Circle())
-                        .accessibilityLabel(Text("\(order)단계"))
+                        .accessibilityLabel(Text("\(order)번째 단계"))
                     VStack(alignment: .leading, spacing: 4) {
                         Label { Text(step.link.kind.title) } icon: { Image(systemName: step.link.kind.symbolName) }
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subtleText)
                         Text(verbatim: "\(step.from.name.text()) → \(step.to.name.text())").font(.headline)
-                        if let floorName { Text(verbatim: floorName).font(.subheadline).foregroundStyle(.secondary) }
+                        if let floorName { Text(verbatim: floorName).font(.subheadline).foregroundStyle(Color.subtleText) }
                     }
                 }
                 Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 6) {
@@ -347,15 +346,14 @@ struct RouteStepCard: View {
                     row("소요 시간", value: step.seconds.map { String(localized: "\(RouteFormat.duration($0)) (추정)") })
                 }
                 .font(.subheadline)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { badges }
-                    VStack(alignment: .leading, spacing: 6) { badges }
+                FlowLayout(spacing: 8) {
+                    badges
                 }
                 if let note = step.link.note?.text(), !note.isEmpty {
-                    Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                    Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                 }
                 if let note = step.to.note?.text(), !note.isEmpty {
-                    Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                    Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                 }
             }
         }
@@ -364,7 +362,7 @@ struct RouteStepCard: View {
 
     private func row(_ title: LocalizedStringKey, value: String?) -> some View {
         GridRow {
-            Text(title).foregroundStyle(.secondary)
+            Text(title).foregroundStyle(Color.subtleText)
             if let value {
                 Text(verbatim: value).fontWeight(.semibold)
             } else {

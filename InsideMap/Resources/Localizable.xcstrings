@@ -1,6 +1,3566 @@
 {
-  "sourceLanguage" : "ko",
-  "strings" : {
+  "sourceLanguage": "ko",
+  "strings": {
+    "": {},
+    " (평면도 기준 추정)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " (estimated from floor plan)"
+          }
+        }
+      }
+    },
+    "%@ %lld곳": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ %2$lld곳"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%lld places)"
+          }
+        }
+      }
+    },
+    "%@ (추정)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (estimated)"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@ 경로: %@ 순서로 이동합니다. 단계별 안내와 같은 내용입니다.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ 경로: %2$@ 순서로 이동합니다. 단계별 안내와 같은 내용입니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ route: go in this order: %@. This is the same as the step-by-step directions."
+          }
+        }
+      }
+    },
+    "%@ 대피 경로: %@ 순서입니다.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ 대피 경로: %2$@ 순서입니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ evacuation route, in this order: %@."
+          }
+        }
+      }
+    },
+    "%@ 위치 X %lld미터, Z %lld미터": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ 위치 X %2$lld미터, Z %3$lld미터"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ position X %lld meters, Z %lld meters"
+          }
+        }
+      }
+    },
+    "%@ 평면도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ floor plan"
+          }
+        }
+      }
+    },
+    "%@에 표시된 시설: %@. 자세한 내용은 아래 목록과 같습니다.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@에 표시된 시설: %2$@. 자세한 내용은 아래 목록과 같습니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facilities shown on %@: %@. Details are in the list below."
+          }
+        }
+      }
+    },
+    "%@에 표시할 시설이 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No facilities to show on %@."
+          }
+        }
+      }
+    },
+    "%@에서 본 3D 화면": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D view from %@"
+          }
+        }
+      }
+    },
+    "%@은 %lld시부터 혼잡 이상 기록이 절반을 넘습니다. %lld시 이전 도착을 추천합니다.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@은 %2$lld시부터 혼잡 이상 기록이 절반을 넘습니다. %3$lld시 이전 도착을 추천합니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %@, more than half of the records from %lld:00 are Busy or worse. We recommend arriving before %lld:00."
+          }
+        }
+      }
+    },
+    "%@은 기록이 적어 추천 도착 시각을 계산하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %@, there are too few records to calculate a recommended arrival time."
+          }
+        }
+      }
+    },
+    "%lld": {},
+    "%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
+    "%lldcm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldcm"
+          }
+        }
+      }
+    },
+    "%lld개 단계는 공식 자료만으로 무계단 여부나 위치를 확인하지 못했습니다. 현장에서 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For %lld route steps, step-free access or location couldn't be confirmed from official sources alone. Please check on site."
+          }
+        }
+      }
+    },
+    "%lld건": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld records"
+          }
+        }
+      }
+    },
+    "%lld단계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld steps"
+          }
+        }
+      }
+    },
+    "%lld대": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vehicles"
+          }
+        }
+      }
+    },
+    "%lld시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld:00"
+          }
+        }
+      }
+    },
+    "%lld시 %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld시 %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld:00 %@"
+          }
+        }
+      }
+    },
+    "3D 모델 출처: 한국체육산업개발(주) 올림픽공원 공연장 실감형 콘텐츠(공공데이터포털 15127487)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D model source: Korea Sports Industry Development (KSPO&CO), Olympic Park venue immersive content (Public Data Portal 15127487)"
+          }
+        }
+      }
+    },
+    "3D 모델 출처: 한국체육산업개발(주) 올림픽공원 공연장 실감형 콘텐츠(공공데이터포털 15127487). 앱에 넣기 위해 형상을 단순화했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D model source: Korea Sports Industry Development (KSPO&CO), Olympic Park venue immersive content (Public Data Portal 15127487). The geometry was simplified for use in the app."
+          }
+        }
+      }
+    },
+    "3D 모델과 휠체어석 위치 데이터가 모두 있어야 시야 점수를 계산할 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sightline scores can be calculated only when both a 3D model and wheelchair seat location data are available."
+          }
+        }
+      }
+    },
+    "3D 모델에서 측정한 초기값": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial value measured from 3D model"
+          }
+        }
+      }
+    },
+    "3D 모델을 여는 중입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening the 3D model."
+          }
+        }
+      }
+    },
+    "3D 시야 제공": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D view available"
+          }
+        }
+      }
+    },
+    "3D 시야 준비 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D view not yet available"
+          }
+        }
+      }
+    },
+    "3D 좌석 시야": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D seat view"
+          }
+        }
+      }
+    },
+    "3D 준비 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D not yet available"
+          }
+        }
+      }
+    },
+    "PDF 미리보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF preview"
+          }
+        }
+      }
+    },
+    "· %@: 무대 약 %lld%% 보임, 앞줄 관객 기립 시 약 %lld%% [%@]": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "· %1$@: 무대 약 %2$lld%% 보임, 앞줄 관객 기립 시 약 %3$lld%% [%4$@]"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@: about %lld%% of stage visible, about %lld%% with front row standing [%@]"
+          }
+        }
+      }
+    },
+    "· %@: 위치 X %@m, Z %@m, 방향 %@°, 크기 %@×%@×%@m (가로×깊이×높이)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "· %1$@: 위치 X %2$@m, Z %3$@m, 방향 %4$@°, 크기 %5$@×%6$@×%7$@m (가로×깊이×높이)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@: position X %@m, Z %@m, direction %@°, size %@×%@×%@m (width×depth×height)"
+          }
+        }
+      }
+    },
+    "가까운 순서 %lld번째": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rank %lld by distance"
+          }
+        }
+      }
+    },
+    "가까운 주차장: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearest parking lot: %@"
+          }
+        }
+      }
+    },
+    "가로 위치(X)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horizontal position (X)"
+          }
+        }
+      }
+    },
+    "가로 폭": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Width"
+          }
+        }
+      }
+    },
+    "가시 비율을 계산하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't calculate visibility."
+          }
+        }
+      }
+    },
+    "가장 적합한 문 자동 선택": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose best gate automatically"
+          }
+        }
+      }
+    },
+    "같은 문제를 현장에서 확인했다고 표시합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marks that you confirmed the same problem on site."
+          }
+        }
+      }
+    },
+    "객석 안으로 유아차를 가지고 들어갈 수 있는지와 보관 장소는 공연마다 다를 수 있으니 주최 측 안내를 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whether you can bring a stroller into the seating area, and where to store it, may differ by show. Check the organizer's guidance."
+          }
+        }
+      }
+    },
+    "거리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance"
+          }
+        }
+      }
+    },
+    "거리 일부 미확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some distances unconfirmed"
+          }
+        }
+      }
+    },
+    "거리는 평면도 기준 추정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distances estimated from floor plan"
+          }
+        }
+      }
+    },
+    "결과를 PDF로 내보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export results as PDF"
+          }
+        }
+      }
+    },
+    "경고 기준: 가시 비율 %lld%% 미만": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning threshold: visibility below %lld%%"
+          }
+        }
+      }
+    },
+    "경사": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slope"
+          }
+        }
+      }
+    },
+    "경사 정보가 확인되지 않은 구간은 동행인의 도움을 받을 수 있도록 준비하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For sections where slope information is unconfirmed, arrange for a companion who can help you."
+          }
+        }
+      }
+    },
+    "경사로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramp"
+          }
+        }
+      }
+    },
+    "경사와 문 폭은 공개된 자료가 없어 표시하지 않습니다. 소요 시간은 가정한 이동 속도로 계산한 추정값입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slope and door width aren't shown because no public data is available. Travel time is an estimate calculated from an assumed travel speed."
+          }
+        }
+      }
+    },
+    "계단": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stairs"
+          }
+        }
+      }
+    },
+    "계단 있음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has stairs"
+          }
+        }
+      }
+    },
+    "계단만 확인되는 구간은 휠체어와 유아차 경로에서 제외합니다. 다른 출입문이나 좌석 구역을 선택하거나 공연장에 문의해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sections where only stairs are confirmed are excluded from wheelchair and stroller routes. Choose a different gate or seating zone, or contact the venue."
+          }
+        }
+      }
+    },
+    "계단이 포함된 경로는 마지막 대안으로만 안내합니다. 난간 유무는 현장에서 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routes that include stairs are offered only as a last resort. Check on site whether there are handrails."
+          }
+        }
+      }
+    },
+    "계산 방법과 한계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculation method and limitations"
+          }
+        }
+      }
+    },
+    "계산 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating"
+          }
+        }
+      }
+    },
+    "계산에 쓴 값과 가정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Values and assumptions used in the calculation"
+          }
+        }
+      }
+    },
+    "공개된 자료로 대피 경로를 확인할 수 없는 공연장입니다. 입장할 때 안내 요원에게 가장 가까운 무계단 대피로를 물어 두세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation routes for this venue can't be confirmed from public sources. When you enter, ask the staff where the nearest step-free evacuation route is."
+          }
+        }
+      }
+    },
+    "공식 안내: 가장 가까운 주차장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Official guide: nearest parking lot"
+          }
+        }
+      }
+    },
+    "공식 안내: 이 공연장 이용 구역": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Official guide: zone for this venue"
+          }
+        }
+      }
+    },
+    "공식 자료 확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed in official source"
+          }
+        }
+      }
+    },
+    "공식 주차 안내에 적힌 주차장을 먼저 보여 줍니다. 주차구역의 좌표는 공개 자료에 없어 거리순 정렬은 하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking lots listed in the official parking guide are shown first. Parking zone coordinates aren't in public sources, so lots aren't sorted by distance."
+          }
+        }
+      }
+    },
+    "공식 주차 안내에서 이 공연장과 함께 적힌 주차장을 먼저 보여 줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking lots listed with this venue in the official parking guide are shown first."
+          }
+        }
+      }
+    },
+    "공식 평면도에서 찾지 못한 시설": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facilities not found on official floor plans"
+          }
+        }
+      }
+    },
+    "공연": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows"
+          }
+        }
+      }
+    },
+    "공연 당일에 주차 상황과 추천 도착 시각을 알려 드립니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On show day, we'll notify you of parking conditions and a recommended arrival time."
+          }
+        }
+      }
+    },
+    "공연 데이터를 불러오지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load show data."
+          }
+        }
+      }
+    },
+    "공연 상세": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show details"
+          }
+        }
+      }
+    },
+    "공연 상세로 이동합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goes to show details."
+          }
+        }
+      }
+    },
+    "공연 상세에서 \"예매한 공연으로 표시\"를 누르면 당일 알림을 받을 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap \"Mark as booked\" in show details to get notifications on show day."
+          }
+        }
+      }
+    },
+    "공연 정보를 불러오는 중입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading show information."
+          }
+        }
+      }
+    },
+    "공연·혼잡도 파일데이터 API (공공데이터포털)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance and congestion file data API (Public Data Portal)"
+          }
+        }
+      }
+    },
+    "공연이 있는 가장 가까운 주 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View nearest week with shows"
+          }
+        }
+      }
+    },
+    "공연일이 지났거나 날짜를 알 수 없어 당일 알림은 예약하지 않았습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The show date has passed or is unknown, so no show-day notification was scheduled."
+          }
+        }
+      }
+    },
+    "공연장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venues"
+          }
+        }
+      }
+    },
+    "공연장 구조물에 의한 가림 반영": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include obstruction by venue structures"
+          }
+        }
+      }
+    },
+    "공연장 데이터가 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No venue data"
+          }
+        }
+      }
+    },
+    "공연장 목록에서 다시 선택해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please select again from the venue list."
+          }
+        }
+      }
+    },
+    "공연장 안내로 이동합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goes to the venue guide."
+          }
+        }
+      }
+    },
+    "공연장 정보 없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No venue information"
+          }
+        }
+      }
+    },
+    "공연장 정보를 찾을 수 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venue information not found"
+          }
+        }
+      }
+    },
+    "공연장별로 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View by venue"
+          }
+        }
+      }
+    },
+    "공연장을 선택하면 공식 주차 안내 기준으로 정렬합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a venue to sort by the official parking guide."
+          }
+        }
+      }
+    },
+    "공원 안 야외 보행로의 경사와 턱 정보는 공개 데이터에 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slope and curb information for outdoor walkways in the park isn't in the public data."
+          }
+        }
+      }
+    },
+    "공유": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "관람 위치": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viewing position"
+          }
+        }
+      }
+    },
+    "기록 수": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records"
+          }
+        }
+      }
+    },
+    "기록 수(건)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number of records"
+          }
+        }
+      }
+    },
+    "기준 미달": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below threshold"
+          }
+        }
+      }
+    },
+    "기준 시각: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As of %@"
+          }
+        }
+      }
+    },
+    "기준 충족": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meets threshold"
+          }
+        }
+      }
+    },
+    "기타": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "기획사 모드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planner mode"
+          }
+        }
+      }
+    },
+    "깊이": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depth"
+          }
+        }
+      }
+    },
+    "나도 확인함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I confirm this too"
+          }
+        }
+      }
+    },
+    "내 이동 유형": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My mobility type"
+          }
+        }
+      }
+    },
+    "내가 올린 제보는 직접 확인할 수 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can't confirm your own report."
+          }
+        }
+      }
+    },
+    "내가 확인함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed by me"
+          }
+        }
+      }
+    },
+    "내용": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Description"
+          }
+        }
+      }
+    },
+    "높이": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height"
+          }
+        }
+      }
+    },
+    "눈높이 1.2m(휠체어 사용자)에서 무대 위 출연자 영역의 점들이 가려지지 않고 보이는 비율입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The share of points in the performer area on stage that are visible without obstruction from an eye height of 1.2m (wheelchair user)."
+          }
+        }
+      }
+    },
+    "눈높이 1.2m에서 무대 위 출연자 영역(무대 단 위 2m)의 표본 점 180개가 가려지지 않고 보이는 비율입니다. 가림 요소는 배치한 스크린과 콘솔 부스, 무대 단, 앞줄에 기립한 키 1.7m의 관객입니다. 조명·음향 장비와 공연장 구조물은 반영하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The share of 180 sample points in the performer area on stage (2m above the stage platform) that are visible without obstruction from an eye height of 1.2m. The obstructions considered are the placed screens and console booths, the stage platform, and a 1.7m-tall audience standing in the front row. Lighting and sound equipment and venue structures are not included."
+          }
+        }
+      }
+    },
+    "다른 층이나 다른 종류를 선택해 보세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try selecting a different floor or type."
+          }
+        }
+      }
+    },
+    "다음 주": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next week"
+          }
+        }
+      }
+    },
+    "단계별 안내": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step-by-step directions"
+          }
+        }
+      }
+    },
+    "닫기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "대피 경로 %lld: %@ 방향": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "대피 경로 %1$lld: %2$@ 방향"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation route %lld: toward %@"
+          }
+        }
+      }
+    },
+    "데이터 상태": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data status"
+          }
+        }
+      }
+    },
+    "동2문·남2문·북2문 주차구역을 합친 값입니다. 이 데이터는 문별 대수와 전체 주차면 수를 제공하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combined value for the East Gate 2, South Gate 2, and North Gate 2 parking zones. This data doesn't provide per-gate vehicle counts or the total number of parking spaces."
+          }
+        }
+      }
+    },
+    "동선 장애물": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route obstacle"
+          }
+        }
+      }
+    },
+    "동선 장애물과 고장 신고": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report route obstacles and breakdowns"
+          }
+        }
+      }
+    },
+    "동선 화면에서 좌석 구역을 즐겨찾기에 저장할 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can save seating zones to favorites on the route screen."
+          }
+        }
+      }
+    },
+    "동선의 장애물이나 고장 난 엘리베이터를 발견하면 사진과 함께 알려 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you find an obstacle on a route or a broken elevator, let us know with a photo."
+          }
+        }
+      }
+    },
+    "등급": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level"
+          }
+        }
+      }
+    },
+    "만차": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full"
+          }
+        }
+      }
+    },
+    "매점": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concession stand"
+          }
+        }
+      }
+    },
+    "먼저 공연 상세에서 예매한 공연을 표시해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First, mark a show as booked in show details."
+          }
+        }
+      }
+    },
+    "몇 초 뒤에 알림이 도착합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The notification will arrive in a few seconds."
+          }
+        }
+      }
+    },
+    "목적 공연장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination venue"
+          }
+        }
+      }
+    },
+    "무계단": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step-free"
+          }
+        }
+      }
+    },
+    "무계단 여부 미확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step-free access unconfirmed"
+          }
+        }
+      }
+    },
+    "무계단 여부 현장 확인 필요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check step-free access on site"
+          }
+        }
+      }
+    },
+    "무계단 확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step-free confirmed"
+          }
+        }
+      }
+    },
+    "무대": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage"
+          }
+        }
+      }
+    },
+    "무대 가시 비율": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage visibility"
+          }
+        }
+      }
+    },
+    "무대 배치에 따른 휠체어석 시야 점수": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelchair seat sightline scores by stage layout"
+          }
+        }
+      }
+    },
+    "무대 약 %lld%% 보임 · 앞줄 기립 시 약 %lld%%": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "무대 약 %1$lld%% 보임 · 앞줄 기립 시 약 %2$lld%%"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld%% of stage visible · about %lld%% with front row standing"
+          }
+        }
+      }
+    },
+    "무대 위치는 가정값": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage position is an assumed value"
+          }
+        }
+      }
+    },
+    "무대 정면 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look straight at the stage"
+          }
+        }
+      }
+    },
+    "무대, 스크린, 콘솔 부스를 옮기면 휠체어석별 시야 점수를 다시 계산합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you move the stage, a screen, or a console booth, the sightline score for each wheelchair seat is recalculated."
+          }
+        }
+      }
+    },
+    "무대가 약 %lld%% 보임, 앞줄 관객 기립 시 약 %lld%%": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "무대가 약 %1$lld%% 보임, 앞줄 관객 기립 시 약 %2$lld%%"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld%% of the stage visible, about %lld%% with front row standing"
+          }
+        }
+      }
+    },
+    "무엇이 어떻게 막혀 있는지 적어 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Describe what is blocked and how."
+          }
+        }
+      }
+    },
+    "문 안쪽 동선": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route inside the venue"
+          }
+        }
+      }
+    },
+    "문 안쪽 지도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside the Door"
+          }
+        }
+      }
+    },
+    "문 폭": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Door width"
+          }
+        }
+      }
+    },
+    "바꾸기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        }
+      }
+    },
+    "방향": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direction"
+          }
+        }
+      }
+    },
+    "배치 화면을 준비하는 중입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing the layout screen."
+          }
+        }
+      }
+    },
+    "배치도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layout map"
+          }
+        }
+      }
+    },
+    "배치와 휠체어석별 시야 점수를 PDF 문서로 만듭니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creates a PDF document of the layout and the sightline scores by wheelchair seat."
+          }
+        }
+      }
+    },
+    "배치한 물체": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placed objects"
+          }
+        }
+      }
+    },
+    "보행 보조": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking aid"
+          }
+        }
+      }
+    },
+    "비상 대피": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency evacuation"
+          }
+        }
+      }
+    },
+    "사용자 제보": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User reports"
+          }
+        }
+      }
+    },
+    "사진": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "사진 바꾸기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change photo"
+          }
+        }
+      }
+    },
+    "사진 선택": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose photo"
+          }
+        }
+      }
+    },
+    "사진에 다른 사람의 얼굴이 나오지 않게 해 주세요. 이름과 연락처는 수집하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make sure other people's faces don't appear in the photo. Names and contact details are not collected."
+          }
+        }
+      }
+    },
+    "삭제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "샘플 데이터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample data"
+          }
+        }
+      }
+    },
+    "선택 안 함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "선택에 따라 경로와 안내 문구가 달라집니다. 나중에 설정에서 바꿀 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routes and guidance text change depending on your choice. You can change it later in Settings."
+          }
+        }
+      }
+    },
+    "선택한 사진": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected photo"
+          }
+        }
+      }
+    },
+    "선택한 요일에는 혼잡도 기록이 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No congestion records for the selected day of the week."
+          }
+        }
+      }
+    },
+    "선택한 이동 유형으로 갈 수 있는 경로를 데이터에서 찾지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No route usable with the selected mobility type was found in the data."
+          }
+        }
+      }
+    },
+    "선택한 자리에서 본 모습": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View from the selected seat"
+          }
+        }
+      }
+    },
+    "설정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "세로 위치(Z)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depth position (Z)"
+          }
+        }
+      }
+    },
+    "소요 시간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel time"
+          }
+        }
+      }
+    },
+    "소요 시간 산정 불가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel time can't be estimated"
+          }
+        }
+      }
+    },
+    "수동 휠체어": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual wheelchair"
+          }
+        }
+      }
+    },
+    "수유실": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nursing room"
+          }
+        }
+      }
+    },
+    "스크린": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen"
+          }
+        }
+      }
+    },
+    "스크린 추가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add screen"
+          }
+        }
+      }
+    },
+    "시각": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "시각(시)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time (hour)"
+          }
+        }
+      }
+    },
+    "시설 목록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facility list"
+          }
+        }
+      }
+    },
+    "시설 이름으로 검색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by facility name"
+          }
+        }
+      }
+    },
+    "시설 종류": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facility type"
+          }
+        }
+      }
+    },
+    "시스템 설정에서 앱 언어 바꾸기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change app language in system Settings"
+          }
+        }
+      }
+    },
+    "시야 점수를 계산할 휠체어석 데이터가 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No wheelchair seat data to calculate sightline scores."
+          }
+        }
+      }
+    },
+    "실시간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live"
+          }
+        }
+      }
+    },
+    "실시간 주차 대수를 다시 불러옵니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reloads the live count of parked vehicles."
+          }
+        }
+      }
+    },
+    "실시간 주차 현황과 혼잡 경향": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live parking status and congestion trends"
+          }
+        }
+      }
+    },
+    "실시간 주차현황 (15168686)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live parking status (15168686)"
+          }
+        }
+      }
+    },
+    "실시간 주차현황을 불러오지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load live parking status."
+          }
+        }
+      }
+    },
+    "실시간 호출": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live API call"
+          }
+        }
+      }
+    },
+    "실제 비상 상황에서는 안내 요원과 유도등을 먼저 따르세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a real emergency, follow the staff and exit signs first."
+          }
+        }
+      }
+    },
+    "아래 경로는 공개된 평면도에서 읽은 참고 정보입니다. 무계단 여부가 확인되지 않은 경로에는 \"현장 확인 필요\"라고 표시했습니다. 비상시에는 엘리베이터를 쓸 수 없는 경우가 많습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The routes below are reference information read from public floor plans. Routes whose step-free access isn't confirmed are marked \"Check on site\". Elevators often can't be used in an emergency."
+          }
+        }
+      }
+    },
+    "아직 제보가 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reports yet"
+          }
+        }
+      }
+    },
+    "안내 데스크": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Information desk"
+          }
+        }
+      }
+    },
+    "앉은 관객 기준": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With audience seated"
+          }
+        }
+      }
+    },
+    "알림 권한이 없어 당일 알림은 예약하지 못했습니다. 설정에서 알림을 허용해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications aren't allowed, so the show-day notification couldn't be scheduled. Allow notifications in Settings."
+          }
+        }
+      }
+    },
+    "알림 권한이 없어 보내지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't send because notifications aren't allowed."
+          }
+        }
+      }
+    },
+    "알림 문구 미리 받아 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a preview notification"
+          }
+        }
+      }
+    },
+    "알림 예약: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification scheduled: %@"
+          }
+        }
+      }
+    },
+    "앞줄 관객 기립": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front row standing"
+          }
+        }
+      }
+    },
+    "앞줄 관객 기립 시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With front row standing"
+          }
+        }
+      }
+    },
+    "앞줄 바닥이 낮은 정도 %@m": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front row floor lower by %@m"
+          }
+        }
+      }
+    },
+    "앞줄 배치는 가정값": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front row placement is an assumed value"
+          }
+        }
+      }
+    },
+    "앞줄까지 거리 %@m": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance to front row %@m"
+          }
+        }
+      }
+    },
+    "앞줄에 키 1.7미터의 관객이 서 있는 상황을 3D 화면에 표시합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows a 1.7-meter-tall audience standing in the front row in the 3D view."
+          }
+        }
+      }
+    },
+    "앱 번들에 공연장 JSON이 포함되어 있는지 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that the venue JSON is included in the app bundle."
+          }
+        }
+      }
+    },
+    "약 %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld%%"
+          }
+        }
+      }
+    },
+    "약 %lldm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lldm"
+          }
+        }
+      }
+    },
+    "약 %lld분": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld min"
+          }
+        }
+      }
+    },
+    "약 %lld초": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld sec"
+          }
+        }
+      }
+    },
+    "어떻게 이동하시나요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do you get around?"
+          }
+        }
+      }
+    },
+    "언어": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "엘리베이터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevator"
+          }
+        }
+      }
+    },
+    "엘리베이터 고장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevator out of order"
+          }
+        }
+      }
+    },
+    "엘리베이터 탑승 전 문 폭과 내부 크기를 현장에서 확인하세요. 문 폭 정보는 공개 데이터에 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before boarding an elevator, check the door width and interior size on site. Door width information isn't in the public data."
+          }
+        }
+      }
+    },
+    "예매 전에 좌석 시야와 동선을 먼저 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the seat view and route before booking."
+          }
+        }
+      }
+    },
+    "예매 페이지 열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open booking page"
+          }
+        }
+      }
+    },
+    "예매 표시 해제": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unmark as booked"
+          }
+        }
+      }
+    },
+    "예매 표시를 해제했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unmarked as booked."
+          }
+        }
+      }
+    },
+    "예매한 공연과 알림": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Booked shows and notifications"
+          }
+        }
+      }
+    },
+    "예매한 공연으로 표시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as booked"
+          }
+        }
+      }
+    },
+    "예매한 공연으로 표시했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marked as booked."
+          }
+        }
+      }
+    },
+    "오늘 공연": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's shows"
+          }
+        }
+      }
+    },
+    "오늘 공연: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's show: %@"
+          }
+        }
+      }
+    },
+    "오늘 날짜에 해당하는 공연이 현재 데이터에 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current data has no shows for today's date."
+          }
+        }
+      }
+    },
+    "오른쪽으로 둘러보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look right"
+          }
+        }
+      }
+    },
+    "오프라인에서 열람 가능": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available offline"
+          }
+        }
+      }
+    },
+    "올림픽공원 공연정보 API (3037877)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olympic Park performance information API (3037877)"
+          }
+        }
+      }
+    },
+    "왼쪽으로 둘러보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look left"
+          }
+        }
+      }
+    },
+    "요일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day of week"
+          }
+        }
+      }
+    },
+    "요일·시간대별 혼잡 경향": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Congestion trends by day of week and hour"
+          }
+        }
+      }
+    },
+    "원본 데이터의 등록시간은 분과 초 자리에 날짜가 들어 있어 시(時) 단위로만 집계했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the source data, the registration time has the date in the minute and second fields, so records are counted by hour only."
+          }
+        }
+      }
+    },
+    "원활": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smooth"
+          }
+        }
+      }
+    },
+    "원활 %lld · 혼잡 %lld · 만차 %lld": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "원활 %1$lld · 혼잡 %2$lld · 만차 %3$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smooth %lld · Busy %lld · Full %lld"
+          }
+        }
+      }
+    },
+    "위 시설은 공개된 평면도에 표시되어 있지 않아 위치를 안내하지 않습니다. 방문 전에 공연장에 문의해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The facilities above aren't shown on public floor plans, so their locations aren't provided. Please contact the venue before your visit."
+          }
+        }
+      }
+    },
+    "위치": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
+          }
+        }
+      }
+    },
+    "위치 선택 안 함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No location"
+          }
+        }
+      }
+    },
+    "위치 현장 확인 필요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check location on site"
+          }
+        }
+      }
+    },
+    "유아차": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stroller"
+          }
+        }
+      }
+    },
+    "유아차 보관": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stroller storage"
+          }
+        }
+      }
+    },
+    "의무실": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First aid room"
+          }
+        }
+      }
+    },
+    "이 공연 데이터에는 공연장 이름이 없어 공연장을 자동으로 연결하지 못했습니다. 공연장 탭에서 직접 선택해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This show's data has no venue name, so the venue couldn't be linked automatically. Select it yourself in the Venues tab."
+          }
+        }
+      }
+    },
+    "이 공연장 안내의 근거 자료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources for this venue's guide"
+          }
+        }
+      }
+    },
+    "이 공연장에서 확인할 것": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things to check at this venue"
+          }
+        }
+      }
+    },
+    "이 공연장은 3D 모델이나 관람 위치 데이터가 아직 없어 평면도 기반 안내만 제공합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This venue doesn't have a 3D model or viewing position data yet, so only floor plan-based guidance is provided."
+          }
+        }
+      }
+    },
+    "이 공연장은 공개된 평면도가 없어 실내 동선을 안내하지 못합니다. 현장 안내를 이용해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This venue has no public floor plan, so indoor routes can't be provided. Please use on-site guidance."
+          }
+        }
+      }
+    },
+    "이 공연장은 기획사 모드를 쓸 수 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planner mode isn't available for this venue"
+          }
+        }
+      }
+    },
+    "이 구역의 대피 경로 데이터가 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No evacuation route data for this zone."
+          }
+        }
+      }
+    },
+    "이 기준은 법정 기준이 아니라 기획자가 정하는 내부 기준입니다. 계산은 배치한 물체와 앞줄 관객만 가림 요소로 보며, 조명·음향 장비와 공연장 구조물은 반영하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This threshold is not a legal standard; it is an internal threshold set by the planner. The calculation treats only the placed objects and the front row audience as obstructions, and does not include lighting and sound equipment or venue structures."
+          }
+        }
+      }
+    },
+    "이 앱의 한계": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limitations of this app"
+          }
+        }
+      }
+    },
+    "이 요일 이 시간대 기록: %@ 경향 (%lld건)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "이 요일 이 시간대 기록: %1$@ 경향 (%2$lld건)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records for this day of week and hour: tends to be %@ (%lld records)"
+          }
+        }
+      }
+    },
+    "이 요일 이 시간대의 혼잡 기록 부족": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough congestion records for this day of week and hour"
+          }
+        }
+      }
+    },
+    "이 요일의 주차 혼잡 기록이 부족해 추천 도착 시각은 계산하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There aren't enough parking congestion records for this day of the week, so a recommended arrival time couldn't be calculated."
+          }
+        }
+      }
+    },
+    "이 요일의 주차 혼잡 기록이 부족해 추천 도착 시각을 계산하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There aren't enough parking congestion records for this day of the week, so a recommended arrival time couldn't be calculated."
+          }
+        }
+      }
+    },
+    "이 유형으로 시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with this type"
+          }
+        }
+      }
+    },
+    "이 자리에서 본 3D 화면을 보여 줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the 3D view from this seat."
+          }
+        }
+      }
+    },
+    "이 좌석까지 가는 길 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View route to this seat"
+          }
+        }
+      }
+    },
+    "이 좌석에서 보이는 무대 확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the stage view from this seat"
+          }
+        }
+      }
+    },
+    "이 주에 해당하는 공연이 현재 데이터에 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current data has no shows for this week."
+          }
+        }
+      }
+    },
+    "이 층의 평면도 이미지가 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No floor plan image for this floor."
+          }
+        }
+      }
+    },
+    "이동": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel"
+          }
+        }
+      }
+    },
+    "이동 유형": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobility type"
+          }
+        }
+      }
+    },
+    "이동 유형을 바꿉니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the mobility type."
+          }
+        }
+      }
+    },
+    "이번 주 공연": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week's shows"
+          }
+        }
+      }
+    },
+    "이번 주로 돌아가기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to this week"
+          }
+        }
+      }
+    },
+    "이전 주": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous week"
+          }
+        }
+      }
+    },
+    "인증키가 설정되지 않았습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No API key is set."
+          }
+        }
+      }
+    },
+    "인증키가 없는 데이터는 앱에 들어 있는 샘플(공공데이터포털에서 내려받은 실제 파일)로 표시하고 화면에 \"샘플 데이터\"라고 적습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data without an API key is shown using samples bundled in the app (real files downloaded from the Public Data Portal) and is labeled \"Sample data\" on screen."
+          }
+        }
+      }
+    },
+    "장기 주차 차량은 출차 기록이 없어 실제보다 많게 집계될 수 있습니다(제공기관 안내).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-term parked vehicles have no exit record, so the count may be higher than the actual number (per the data provider)."
+          }
+        }
+      }
+    },
+    "장애물이나 고장을 사진과 함께 신고합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report an obstacle or breakdown with a photo."
+          }
+        }
+      }
+    },
+    "장애인 주차면 %lld면": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessible parking: %lld spaces"
+          }
+        }
+      }
+    },
+    "장애인 주차면 수: 공개 데이터 없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessible parking spaces: no public data"
+          }
+        }
+      }
+    },
+    "장애인 화장실": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessible restroom"
+          }
+        }
+      }
+    },
+    "장애인 화장실 이용 불가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessible restroom unavailable"
+          }
+        }
+      }
+    },
+    "장애인 화장실, 엘리베이터, 수유실 위치": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locations of accessible restrooms, elevators, and nursing rooms"
+          }
+        }
+      }
+    },
+    "저장된 데이터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved data"
+          }
+        }
+      }
+    },
+    "전동 휠체어": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power wheelchair"
+          }
+        }
+      }
+    },
+    "전체": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "전체 주차구역": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All parking zones"
+          }
+        }
+      }
+    },
+    "제보": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports"
+          }
+        }
+      }
+    },
+    "제보 보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send report"
+          }
+        }
+      }
+    },
+    "제보는 iCloud 공개 데이터베이스에 저장되어 다른 사용자와 공유됩니다. 이름이나 연락처는 수집하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports are saved to the iCloud public database and shared with other users. Names and contact details are not collected."
+          }
+        }
+      }
+    },
+    "제보를 불러오지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load reports."
+          }
+        }
+      }
+    },
+    "제보를 저장하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the report. Please try again in a moment."
+          }
+        }
+      }
+    },
+    "제보에 첨부된 사진": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo attached to the report"
+          }
+        }
+      }
+    },
+    "제보하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Submit a report"
+          }
+        }
+      }
+    },
+    "조건에 맞는 시설이 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching facilities"
+          }
+        }
+      }
+    },
+    "종류": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
+    "좌석 구역": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seating zone"
+          }
+        }
+      }
+    },
+    "좌석 구역별 대피 경로, 오프라인 열람": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation routes by seating zone, available offline"
+          }
+        }
+      }
+    },
+    "좌석까지 가는 길 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View route to seat"
+          }
+        }
+      }
+    },
+    "좌석까지 어떻게 가고, 그 자리에서 무엇이 보이는지 예매 전에 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before booking, check how to get to your seat and what you can see from it."
+          }
+        }
+      }
+    },
+    "좌표 데이터가 없어 야외 구간의 거리를 계산하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no coordinate data, so the distance of the outdoor section couldn't be calculated."
+          }
+        }
+      }
+    },
+    "주간 공연": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly shows"
+          }
+        }
+      }
+    },
+    "주차": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking"
+          }
+        }
+      }
+    },
+    "주차 현황 새로 고침": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh parking status"
+          }
+        }
+      }
+    },
+    "주차 현황을 불러오는 중입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading parking status."
+          }
+        }
+      }
+    },
+    "주차 혼잡 이력 기준 추천 도착 시각: %lld시 이전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended arrival time based on parking congestion history: before %lld:00"
+          }
+        }
+      }
+    },
+    "주차 혼잡 이력 기준 추천 도착 시각은 %lld시 이전입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on parking congestion history, the recommended arrival time is before %lld:00."
+          }
+        }
+      }
+    },
+    "주차구역": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking zone"
+          }
+        }
+      }
+    },
+    "주차장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking lot"
+          }
+        }
+      }
+    },
+    "주차장 위치 데이터가 아직 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking lot location data isn't available yet."
+          }
+        }
+      }
+    },
+    "주차장 혼잡도 정보에 기록된 등급의 횟수입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The number of times each level was recorded in the parking lot congestion data."
+          }
+        }
+      }
+    },
+    "즐겨찾는 좌석 구역": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite seating zones"
+          }
+        }
+      }
+    },
+    "즐겨찾는 좌석 구역에서 빼기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from favorite seating zones"
+          }
+        }
+      }
+    },
+    "즐겨찾는 좌석 구역으로 저장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as favorite seating zone"
+          }
+        }
+      }
+    },
+    "지금 주차 상황은 앱에서 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check current parking conditions in the app."
+          }
+        }
+      }
+    },
+    "지금 주차된 차량": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vehicles parked now"
+          }
+        }
+      }
+    },
+    "지금은 이 기기에만 저장됩니다. iCloud 설정이 없는 환경이어서 다른 사용자와 공유되지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For now, this is saved only on this device. iCloud isn't set up in this environment, so it isn't shared with other users."
+          }
+        }
+      }
+    },
+    "직선거리 %@. 실제 보행로는 이보다 깁니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Straight-line distance: %@. The actual walking path is longer."
+          }
+        }
+      }
+    },
+    "직선거리 약 %lldm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Straight-line distance about %lldm"
+          }
+        }
+      }
+    },
+    "진입: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entry: %@"
+          }
+        }
+      }
+    },
+    "최소 %@ (추정)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum: %@ (estimated)"
+          }
+        }
+      }
+    },
+    "추정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated"
+          }
+        }
+      }
+    },
+    "출발지": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting point"
+          }
+        }
+      }
+    },
+    "출입문": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gate"
+          }
+        }
+      }
+    },
+    "출입문 닫힘 또는 좁음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gate closed or narrow"
+          }
+        }
+      }
+    },
+    "출입문 통과": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go through gate"
+          }
+        }
+      }
+    },
+    "출입문에서 좌석 구역까지 단계별 안내": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step-by-step directions from the gate to the seating zone"
+          }
+        }
+      }
+    },
+    "출처: 한국체육산업개발(주) %@ (공공데이터포털 %@)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "출처: 한국체육산업개발(주) %1$@ (공공데이터포털 %2$@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source: Korea Sports Industry Development (KSPO&CO), %@ (Public Data Portal %@)"
+          }
+        }
+      }
+    },
+    "취소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "층": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor"
+          }
+        }
+      }
+    },
+    "층 정보 없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No floor information"
+          }
+        }
+      }
+    },
+    "콘솔 부스": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Console booth"
+          }
+        }
+      }
+    },
+    "콘솔 부스 추가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add console booth"
+          }
+        }
+      }
+    },
+    "통로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concourse"
+          }
+        }
+      }
+    },
+    "편의시설": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amenities"
+          }
+        }
+      }
+    },
+    "편집할 물체": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object to edit"
+          }
+        }
+      }
+    },
+    "평면도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor plan"
+          }
+        }
+      }
+    },
+    "평면도 동선 제공": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floor plan route available"
+          }
+        }
+      }
+    },
+    "평면도 위 경로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route on floor plan"
+          }
+        }
+      }
+    },
+    "평면도 축소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom out floor plan"
+          }
+        }
+      }
+    },
+    "평면도 확대": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom in floor plan"
+          }
+        }
+      }
+    },
+    "평면도에서 이 시설의 위치를 강조합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlights this facility's location on the floor plan."
+          }
+        }
+      }
+    },
+    "표로 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View as table"
+          }
+        }
+      }
+    },
+    "피난 출입구": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency exit"
+          }
+        }
+      }
+    },
+    "한국어와 영어를 지원합니다. 영어에서는 영문 공연정보 데이터를 사용합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korean and English are supported. In English, the English performance information data is used."
+          }
+        }
+      }
+    },
+    "항목을 누르면 그 자리에서 본 3D 화면을 아래에 보여 줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap an item to show the 3D view from that seat below."
+          }
+        }
+      }
+    },
+    "항목을 누르면 평면도에서 위치를 강조합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap an item to highlight its location on the floor plan."
+          }
+        }
+      }
+    },
+    "해당 없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applicable"
+          }
+        }
+      }
+    },
+    "현장 확인 필요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check on site"
+          }
+        }
+      }
+    },
+    "혼잡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busy"
+          }
+        }
+      }
+    },
+    "혼잡도 데이터를 불러오지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load congestion data."
+          }
+        }
+      }
+    },
+    "혼잡도 데이터를 해석하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't interpret congestion data."
+          }
+        }
+      }
+    },
+    "화장실": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restroom"
+          }
+        }
+      }
+    },
+    "확인됨": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed"
+          }
+        }
+      }
+    },
+    "확인됨 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed %lld"
+          }
+        }
+      }
+    },
+    "확인을 저장하지 못했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the confirmation."
+          }
+        }
+      }
+    },
+    "확인일: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date checked: %@"
+          }
+        }
+      }
+    },
+    "휠체어 대여": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelchair rental"
+          }
+        }
+      }
+    },
+    "휠체어석 %lld곳 가운데 %lld곳이 기준 %lld%%에 못 미칩니다.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "휠체어석 %1$lld곳 가운데 %2$lld곳이 기준 %3$lld%%에 못 미칩니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Of %lld wheelchair seat locations, %lld are below the %lld%% threshold."
+          }
+        }
+      }
+    },
+    "휠체어석 %lld곳 모두 기준 %lld%% 이상입니다.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "휠체어석 %1$lld곳 모두 기준 %2$lld%% 이상입니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All %lld wheelchair seat locations are at or above the %lld%% threshold."
+          }
+        }
+      }
+    },
+    "휠체어석 눈높이에서 무대가 얼마나 보이는지": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much of the stage is visible from wheelchair seat eye level"
+          }
+        }
+      }
+    },
+    "휠체어석 시야 점수 보고서": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelchair seat sightline score report"
+          }
+        }
+      }
+    },
+    "휠체어석 위치는 공식 좌석 배치도와 3D 모델을 대조해 추정한 값이며 현장 확인이 필요합니다. 경고 기준은 법정 기준이 아닙니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelchair seat locations are estimated by comparing the official seating layout map with the 3D model and need to be checked on site. The warning threshold is not a legal standard."
+          }
+        }
+      }
+    },
+    "휠체어석, 엘리베이터, 화장실, 대피로의 위치는 공개 데이터에 없어 공식 평면도에서 읽어 옮겼습니다. 공식 자료에 글자로 명시되지 않은 항목은 \"현장 확인 필요\"로 표시합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The locations of wheelchair seats, elevators, restrooms, and evacuation routes aren't in the public data, so they were read from official floor plans. Items not stated in writing in official sources are marked \"Check on site\"."
+          }
+        }
+      }
+    },
+    "휠체어석별 시야 점수": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sightline scores by wheelchair seat"
+          }
+        }
+      }
+    },
+    "휠체어석별 시야 점수 (경고 기준 %lld%% 미만)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sightline scores by wheelchair seat (warning threshold: below %lld%%)"
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

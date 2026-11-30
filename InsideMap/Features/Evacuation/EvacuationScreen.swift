@@ -78,10 +78,8 @@ struct EvacuationScreen: View {
                 }
                 Text("아래 경로는 공개된 평면도에서 읽은 참고 정보입니다. 무계단 여부가 확인되지 않은 경로에는 \"현장 확인 필요\"라고 표시했습니다. 비상시에는 엘리베이터를 쓸 수 없는 경우가 많습니다.")
                     .font(.subheadline)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) {
-                        InfoBadge(kind: .verified, title: "오프라인에서 열람 가능")
-                    }
+                FlowLayout(spacing: 8) {
+                    InfoBadge(kind: .verified, title: "오프라인에서 열람 가능")
                 }
             }
         }
@@ -118,9 +116,8 @@ private struct EvacuationCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("대피 경로 \(order): \(venue.place(route.exitPlaceId)?.name.text() ?? route.exitPlaceId) 방향")
                         .font(.headline)
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 8) { badges }
-                        VStack(alignment: .leading, spacing: 6) { badges }
+                    FlowLayout(spacing: 8) {
+                        badges
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         ForEach(Array(places.enumerated()), id: \.offset) { index, place in
@@ -133,7 +130,7 @@ private struct EvacuationCard: View {
                         }
                     }
                     if let note = route.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.subheadline).foregroundStyle(.secondary)
+                        Text(verbatim: note).font(.subheadline).foregroundStyle(Color.subtleText)
                     }
                 }
             }

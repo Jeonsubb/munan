@@ -148,7 +148,7 @@ struct ParkingView: View {
         GlassCard {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("지금 주차된 차량").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    Text("지금 주차된 차량").font(.subheadline.weight(.semibold)).foregroundStyle(Color.subtleText)
                     Spacer()
                     if let origin = model.realtime?.origin { InfoBadge(kind: origin.badgeKind) }
                 }
@@ -161,7 +161,7 @@ struct ParkingView: View {
                         .font(.subheadline)
                     Text("장기 주차 차량은 출차 기록이 없어 실제보다 많게 집계될 수 있습니다(제공기관 안내).")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subtleText)
                 } else {
                     ProgressView("주차 현황을 불러오는 중입니다.")
                 }
@@ -231,7 +231,7 @@ struct ParkingView: View {
                     }
 
                     if model.dayBuckets.isEmpty {
-                        Text("선택한 요일에는 혼잡도 기록이 없습니다.").font(.subheadline).foregroundStyle(.secondary)
+                        Text("선택한 요일에는 혼잡도 기록이 없습니다.").font(.subheadline).foregroundStyle(Color.subtleText)
                     } else {
                         CongestionChart(buckets: model.dayBuckets)
                         Text(verbatim: trendSummary).font(.subheadline)
@@ -243,7 +243,7 @@ struct ParkingView: View {
                     }
                     Text("원본 데이터의 등록시간은 분과 초 자리에 날짜가 들어 있어 시(時) 단위로만 집계했습니다.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subtleText)
                 }
             }
         }
@@ -304,9 +304,9 @@ private struct LotRow: View {
                     else { Text("장애인 주차면 수: 공개 데이터 없음") }
                 } icon: { Image(systemName: "figure.roll") }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subtleText)
                 if let note = suggestion.lot.note?.text(), !note.isEmpty {
-                    Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                    Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                 }
                 if !suggestion.lot.verified { InfoBadge(kind: .needsCheck) }
             }
@@ -326,7 +326,7 @@ private struct LotRow: View {
         } else {
             Label { Text("이 요일 이 시간대의 혼잡 기록 부족") } icon: { Image(systemName: "questionmark.circle") }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subtleText)
         }
     }
 }

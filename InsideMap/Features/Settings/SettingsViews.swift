@@ -15,7 +15,7 @@ struct MobilityOnboardingView: View {
                     Text("어떻게 이동하시나요?").font(.title.weight(.bold))
                     Text("선택에 따라 경로와 안내 문구가 달라집니다. 나중에 설정에서 바꿀 수 있습니다.")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subtleText)
                     ForEach(MobilityType.allCases) { type in
                         Button {
                             choice = type
@@ -59,12 +59,12 @@ private struct MobilityRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(type.title).font(.headline)
-                    Text(type.guidance).font(.subheadline).foregroundStyle(.secondary)
+                    Text(type.guidance).font(.subheadline).foregroundStyle(Color.subtleText)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                    .foregroundStyle(isSelected ? Color.accentColor : Color.subtleText)
                     .accessibilityHidden(true)
             }
         }
@@ -84,31 +84,33 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section("이동 유형") {
+            Section {
                 Button {
                     showMobility = true
                 } label: {
                     HStack {
                         Label { Text(environment.mobility.title) } icon: { Image(systemName: environment.mobility.symbolName) }
                         Spacer()
-                        Text("바꾸기").foregroundStyle(.secondary)
+                        Text("바꾸기").foregroundStyle(Color.subtleText)
                     }
                     .frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("settings.mobility")
-                Text(environment.mobility.guidance).font(.footnote).foregroundStyle(.secondary)
+                Text(environment.mobility.guidance).font(.footnote).foregroundStyle(Color.subtleText)
+            } header: {
+                FormHeader(title: "이동 유형")
             }
 
-            Section("즐겨찾는 좌석 구역") {
+            Section {
                 if favorites.isEmpty {
-                    Text("동선 화면에서 좌석 구역을 즐겨찾기에 저장할 수 있습니다.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("동선 화면에서 좌석 구역을 즐겨찾기에 저장할 수 있습니다.").font(.subheadline).foregroundStyle(Color.subtleText)
                 }
                 ForEach(favorites) { favorite in
                     let venue = environment.venue(favorite.venueID)
                     let zone = venue?.seatZones.first { $0.id == favorite.zoneID }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: zone?.name.text() ?? favorite.zoneID).font(.body)
-                        Text(verbatim: venue?.name.text() ?? favorite.venueID).font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: venue?.name.text() ?? favorite.venueID).font(.footnote).foregroundStyle(Color.subtleText)
                     }
                     .frame(minHeight: 44, alignment: .leading)
                     .accessibilityElement(children: .combine)
@@ -117,17 +119,19 @@ struct SettingsView: View {
                     offsets.map { favorites[$0] }.forEach(modelContext.delete)
                     try? modelContext.save()
                 }
+            } header: {
+                FormHeader(title: "즐겨찾는 좌석 구역")
             }
 
-            Section("예매한 공연과 알림") {
+            Section {
                 if booked.isEmpty {
-                    Text("공연 상세에서 \"예매한 공연으로 표시\"를 누르면 당일 알림을 받을 수 있습니다.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("공연 상세에서 \"예매한 공연으로 표시\"를 누르면 당일 알림을 받을 수 있습니다.").font(.subheadline).foregroundStyle(Color.subtleText)
                 }
                 ForEach(booked) { item in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: item.title).font(.body)
                         if let date = item.date {
-                            Text(date, format: .dateTime.year().month().day().weekday()).font(.footnote).foregroundStyle(.secondary)
+                            Text(date, format: .dateTime.year().month().day().weekday()).font(.footnote).foregroundStyle(Color.subtleText)
                         }
                     }
                     .frame(minHeight: 44, alignment: .leading)
@@ -140,33 +144,41 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings.previewNotification")
                 if let previewMessage {
-                    Text(verbatim: previewMessage).font(.footnote).foregroundStyle(.secondary)
+                    Text(verbatim: previewMessage).font(.footnote).foregroundStyle(Color.subtleText)
                 }
+            } header: {
+                FormHeader(title: "예매한 공연과 알림")
             }
 
-            Section("언어") {
+            Section {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 } label: {
                     Label("시스템 설정에서 앱 언어 바꾸기", systemImage: "globe").frame(minHeight: 44)
                 }
-                Text("한국어와 영어를 지원합니다. 영어에서는 영문 공연정보 데이터를 사용합니다.").font(.footnote).foregroundStyle(.secondary)
+                Text("한국어와 영어를 지원합니다. 영어에서는 영문 공연정보 데이터를 사용합니다.").font(.footnote).foregroundStyle(Color.subtleText)
+            } header: {
+                FormHeader(title: "언어")
             }
 
-            Section("데이터 상태") {
+            Section {
                 dataRow("실시간 주차현황 (15168686)", ok: environment.config.parkingAPIKey != nil && !environment.launch.forceSampleData)
                 dataRow("공연·혼잡도 파일데이터 API (공공데이터포털)", ok: environment.config.dataGoKrServiceKey != nil && !environment.launch.forceSampleData)
                 dataRow("올림픽공원 공연정보 API (3037877)", ok: environment.config.kcisaServiceKey != nil && !environment.launch.forceSampleData)
                 Text("인증키가 없는 데이터는 앱에 들어 있는 샘플(공공데이터포털에서 내려받은 실제 파일)로 표시하고 화면에 \"샘플 데이터\"라고 적습니다.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subtleText)
+            } header: {
+                FormHeader(title: "데이터 상태")
             }
 
-            Section("이 앱의 한계") {
+            Section {
                 Text("휠체어석, 엘리베이터, 화장실, 대피로의 위치는 공개 데이터에 없어 공식 평면도에서 읽어 옮겼습니다. 공식 자료에 글자로 명시되지 않은 항목은 \"현장 확인 필요\"로 표시합니다.")
                     .font(.footnote)
                 Text("경사와 문 폭은 공개된 자료가 없어 표시하지 않습니다. 소요 시간은 가정한 이동 속도로 계산한 추정값입니다.")
                     .font(.footnote)
+            } header: {
+                FormHeader(title: "이 앱의 한계")
             }
         }
         .navigationTitle("설정")

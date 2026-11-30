@@ -51,7 +51,7 @@ struct FacilitiesScreen: View {
                     PlanCanvas(imageName: floor.planImage, aspect: floor.planAspect ?? 1.4,
                                markers: markers(on: floor), summary: planSummary(floor: floor))
                     if let note = floor.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                     }
                 }
                 list
@@ -85,7 +85,7 @@ struct FacilitiesScreen: View {
                     .font(.body.weight(.semibold))
                 Text("위 시설은 공개된 평면도에 표시되어 있지 않아 위치를 안내하지 않습니다. 방문 전에 공연장에 문의해 주세요.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subtleText)
             }
         }
         .accessibilityElement(children: .combine)
@@ -182,9 +182,9 @@ private struct FacilityRow: View {
                     Text(verbatim: place.name.text().isEmpty ? String(localized: place.kind.title) : place.name.text()).font(.headline)
                     Text("\(Text(place.kind.title)) · \(floorName ?? String(localized: "층 정보 없음"))")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subtleText)
                     if let note = place.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                     }
                     VerificationBadge(verified: place.verified)
                 }

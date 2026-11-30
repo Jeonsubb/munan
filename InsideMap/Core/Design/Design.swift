@@ -14,7 +14,7 @@ enum StatusTone: Sendable {
         case .warning: return Self.dynamic(light: 0x8A4B00, dark: 0xFFB84D, lightHC: 0x663600, darkHC: 0xFFD08A)
         case .danger: return Self.dynamic(light: 0xA1151A, dark: 0xFF8F89, lightHC: 0x7A0D11, darkHC: 0xFFB3AE)
         case .info: return Self.dynamic(light: 0x0B4F9C, dark: 0x82BBFF, lightHC: 0x083A73, darkHC: 0xADD2FF)
-        case .neutral: return Color(.secondaryLabel)
+        case .neutral: return Color.subtleText
         }
     }
 
@@ -27,6 +27,18 @@ enum StatusTone: Sendable {
                            blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
         })
     }
+}
+
+extension Color {
+    /// 보조 설명 글자색. 시스템의 secondaryLabel은 작은 글씨에서 대비가 4.5:1에 못 미칠 수 있어,
+    /// 라이트(흰 배경 대비 약 9:1)와 다크(검은 배경 대비 약 11:1) 모두 WCAG AA를 넘는 값을 쓴다.
+    static let subtleText = Color(UIColor { traits in
+        let highContrast = traits.accessibilityContrast == .high
+        if traits.userInterfaceStyle == .dark {
+            return highContrast ? UIColor(white: 0.92, alpha: 1) : UIColor(white: 0.80, alpha: 1)
+        }
+        return highContrast ? UIColor(white: 0.15, alpha: 1) : UIColor(white: 0.27, alpha: 1)
+    })
 }
 
 // MARK: - 접근성 환경
@@ -169,7 +181,8 @@ struct BottomActionBar<Content: View>: View {
             .padding(.top, 12)
             .padding(.bottom, 8)
             .frame(maxWidth: .infinity)
-            .background(.bar)
+            .background(Color(.systemBackground))
+            .overlay(alignment: .top) { Divider() }
     }
 }
 
@@ -224,17 +237,18 @@ struct InfoBadge: View {
     var body: some View {
         Label {
             Text(title ?? kind.defaultTitle)
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: kind.symbol)
-                .font(.caption.weight(.bold))
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(kind.tone.color)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .background(Color(.tertiarySystemFill), in: Capsule())
-        .overlay(Capsule().strokeBorder(kind.tone.color.opacity(0.7), lineWidth: 1))
+        .padding(.vertical, 6)
+        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(kind.tone.color, lineWidth: 1.5))
         .accessibilityElement(children: .combine)
     }
 }
@@ -270,7 +284,7 @@ struct DataSourceFooter: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.subtleText)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
@@ -295,6 +309,45 @@ struct AdaptiveStack<Content: View>: View {
     }
 }
 
+/// 배지처럼 길이가 제각각인 요소를 왼쪽부터 채우고, 넘치면 다음 줄로 넘긴다.
+/// 글자가 커져도 요소가 잘리지 않고 줄 수가 늘어난다.
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? .infinity
+        return arrange(width: width, subviews: subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let result = arrange(width: bounds.width, subviews: subviews)
+        for (index, frame) in result.frames.enumerated() {
+            subviews[index].place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                                  proposal: ProposedViewSize(width: frame.width, height: frame.height))
+        }
+    }
+
+    private func arrange(width: CGFloat, subviews: Subviews) -> (size: CGSize, frames: [CGRect]) {
+        var frames: [CGRect] = []
+        var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, maxWidth: CGFloat = 0
+        for subview in subviews {
+            // 한 줄 전체 폭을 넘는 요소는 그 폭 안에서 줄바꿈하도록 폭을 제한해 크기를 묻는다.
+            var size = subview.sizeThatFits(ProposedViewSize(width: width.isFinite ? width : nil, height: nil))
+            if width.isFinite { size.width = min(size.width, width) }
+            if x > 0, x + size.width > width {
+                x = 0
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
+            x += size.width + spacing
+            rowHeight = max(rowHeight, size.height)
+            maxWidth = max(maxWidth, x - spacing)
+        }
+        return (CGSize(width: width.isFinite ? width : maxWidth, height: y + rowHeight), frames)
+    }
+}
+
 /// 이름표와 메뉴형 선택기를 한 줄(큰 글씨에서는 두 줄)에 놓는다.
 struct PickerRow<Content: View>: View {
     var title: LocalizedStringKey
@@ -305,7 +358,7 @@ struct PickerRow<Content: View>: View {
         AdaptiveStack(spacing: 8) {
             Label(title, systemImage: systemImage)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subtleText)
                 .accessibilityHidden(true)
             Spacer(minLength: 0)
             picker
@@ -316,6 +369,18 @@ struct PickerRow<Content: View>: View {
     }
 }
 
+/// Form 구역 제목. 시스템 기본 회색보다 대비가 높은 색을 쓴다.
+struct FormHeader: View {
+    var title: LocalizedStringKey
+
+    var body: some View {
+        Text(title)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Color.subtleText)
+            .textCase(nil)
+    }
+}
+
 struct SectionTitle: View {
     var title: LocalizedStringKey
     var subtitle: LocalizedStringKey?
@@ -323,7 +388,7 @@ struct SectionTitle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.title3.weight(.bold))
-            if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary) }
+            if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(Color.subtleText) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
@@ -339,9 +404,9 @@ struct EmptyNotice: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: systemImage).font(.largeTitle).foregroundStyle(.secondary).accessibilityHidden(true)
+            Image(systemName: systemImage).font(.largeTitle).foregroundStyle(Color.subtleText).accessibilityHidden(true)
             Text(title).font(.headline)
-            Text(message).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(message).font(.subheadline).foregroundStyle(Color.subtleText).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 28)

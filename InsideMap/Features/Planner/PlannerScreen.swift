@@ -7,6 +7,8 @@ struct ViewpointScore: Identifiable, Hashable {
     var viewpoint: SceneConfig.Viewpoint
     var seated: SightlineResult
     var standing: SightlineResult
+    /// 관람 위치에서 무대 중심까지의 수평 거리(미터)
+    var distanceM: Double
 
     var id: String { viewpoint.id }
 
@@ -61,9 +63,11 @@ final class PlannerViewModel {
             if let distance = viewpoint.frontRowDistanceM { frontRow.distance = distance }
             if let drop = viewpoint.frontRowDropM { frontRow.drop = drop }
             let wall = SightlineCalculator.standingAudience(viewerFloor: floor, stageCenter: target.floorCenter, config: frontRow)
+            let dx = floor.x - target.floorCenter.x, dz = floor.z - target.floorCenter.z
             return ViewpointScore(viewpoint: viewpoint,
                                   seated: SightlineCalculator.visibility(eye: eye, target: target, occluders: boxes),
-                                  standing: SightlineCalculator.visibility(eye: eye, target: target, occluders: boxes + [wall]))
+                                  standing: SightlineCalculator.visibility(eye: eye, target: target, occluders: boxes + [wall]),
+                                  distanceM: (dx * dx + dz * dz).squareRoot())
         }
         refreshScene(animated: false)
     }
@@ -187,7 +191,7 @@ struct PlannerScreen: View {
                         .accessibilityIdentifier("planner.threshold")
                         Text("이 기준은 법정 기준이 아니라 기획자가 정하는 내부 기준입니다. 계산은 배치한 물체와 앞줄 관객만 가림 요소로 보며, 조명·음향 장비와 공연장 구조물은 반영하지 않습니다.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subtleText)
                     }
                 }
             }
@@ -217,7 +221,7 @@ struct PlannerScreen: View {
                 }
                 Text("무대, 스크린, 콘솔 부스를 옮기면 휠체어석별 시야 점수를 다시 계산합니다.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subtleText)
             }
         }
         .accessibilityElement(children: .combine)
@@ -305,6 +309,9 @@ private struct ScoreRow: View {
                 }
                 Text("무대 약 \(score.seated.roundedPercent)% 보임 · 앞줄 기립 시 약 \(score.standing.roundedPercent)%")
                     .font(.subheadline.monospacedDigit())
+                Text("무대 중심까지 약 \(Int(score.distanceM.rounded()))m")
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(Color.subtleText)
             }
         }
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.accentColor, lineWidth: isSelected ? 2.5 : 0))
@@ -331,8 +338,8 @@ private struct ObjectEditor: View {
                         .accessibilityIdentifier("planner.remove")
                     }
                 }
-                stepper("가로 위치(X)", value: object.x, unit: "m", step: 1, id: "x") { $0.x += $1 }
-                stepper("세로 위치(Z)", value: object.z, unit: "m", step: 1, id: "z") { $0.z += $1 }
+                stepper("가로 위치(X)", value: object.x, unit: "m", step: 2, id: "x") { $0.x += $1 }
+                stepper("세로 위치(Z)", value: object.z, unit: "m", step: 2, id: "z") { $0.z += $1 }
                 stepper("방향", value: object.yawDeg, unit: "°", step: 15, id: "yaw") { object, delta in
                     object.yawDeg = (object.yawDeg + delta).truncatingRemainder(dividingBy: 360)
                 }
@@ -538,7 +545,7 @@ enum PlannerReport {
             draw(String(localized: "휠체어석별 시야 점수 (경고 기준 \(percent)% 미만)"), font: heading)
             for score in model.scores {
                 let verdict = score.passes(threshold: model.threshold) ? String(localized: "기준 충족") : String(localized: "기준 미달")
-                draw(String(localized: "· \(score.viewpoint.name.text()): 무대 약 \(score.seated.roundedPercent)% 보임, 앞줄 관객 기립 시 약 \(score.standing.roundedPercent)% [\(verdict)]"),
+                draw(String(localized: "· \(score.viewpoint.name.text()): 무대 약 \(score.seated.roundedPercent)% 보임, 앞줄 관객 기립 시 약 \(score.standing.roundedPercent)%, 무대 중심까지 약 \(Int(score.distanceM.rounded()))m [\(verdict)]"),
                      font: body, spacing: 3)
             }
             y += 10

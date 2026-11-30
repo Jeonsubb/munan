@@ -122,7 +122,7 @@ private struct ReportCard: View {
                 }
                 Text(verbatim: [venueName, placeName].compactMap { $0 }.joined(separator: " · "))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subtleText)
                 if !report.text.isEmpty { Text(verbatim: report.text).font(.body) }
                 if let data = report.photo, let image = UIImage(data: data) {
                     Image(uiImage: image)
@@ -135,7 +135,7 @@ private struct ReportCard: View {
                 }
                 Text(report.createdAt, format: .dateTime.month().day().hour().minute())
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.subtleText)
                 if report.confirmedByMe {
                     Label("내가 확인함", systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold))
                 } else if !(report.isMine && backend == .cloudKit) {
@@ -193,12 +193,14 @@ struct ReportComposer: View {
                     }
                     .accessibilityIdentifier("composer.category")
                 }
-                Section("내용") {
+                Section {
                     TextField("무엇이 어떻게 막혀 있는지 적어 주세요.", text: $text, axis: .vertical)
                         .lineLimit(3...8)
                         .accessibilityIdentifier("composer.text")
-                }
-                Section("사진") {
+                } header: {
+                FormHeader(title: "내용")
+            }
+                Section {
                     PhotosPicker(selection: $photoItem, matching: .images) {
                         Label(photoData == nil ? "사진 선택" : "사진 바꾸기", systemImage: "photo").frame(minHeight: 44)
                     }
@@ -213,8 +215,10 @@ struct ReportComposer: View {
                     }
                     Text("사진에 다른 사람의 얼굴이 나오지 않게 해 주세요. 이름과 연락처는 수집하지 않습니다.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
+                        .foregroundStyle(Color.subtleText)
+                } header: {
+                FormHeader(title: "사진")
+            }
                 if let errorMessage {
                     Section { Text(verbatim: errorMessage).foregroundStyle(StatusTone.danger.color) }
                 }

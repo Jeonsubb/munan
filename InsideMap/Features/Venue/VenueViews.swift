@@ -87,14 +87,13 @@ private struct VenueRow: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(verbatim: venue.name.text()).font(.title3.weight(.bold))
                     Spacer(minLength: 8)
-                    Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
+                    Image(systemName: "chevron.right").foregroundStyle(Color.subtleText).accessibilityHidden(true)
                 }
                 if let summary = venue.summary?.text(), !summary.isEmpty {
-                    Text(verbatim: summary).font(.subheadline).foregroundStyle(.secondary)
+                    Text(verbatim: summary).font(.subheadline).foregroundStyle(Color.subtleText)
                 }
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { badges }
-                    VStack(alignment: .leading, spacing: 6) { badges }
+                FlowLayout(spacing: 8) {
+                    badges
                 }
             }
         }
@@ -189,7 +188,7 @@ struct VenueFeatureGrid: View {
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(item.title).font(.headline)
-                                Text(item.subtitle).font(.subheadline).foregroundStyle(.secondary)
+                                Text(item.subtitle).font(.subheadline).foregroundStyle(Color.subtleText)
                             }
                             Spacer(minLength: 0)
                             Image(systemName: "chevron.right").foregroundStyle(.tertiary).accessibilityHidden(true)
@@ -216,8 +215,8 @@ struct SourceList: View {
                     ForEach(venue.sources) { source in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: source.title).font(.footnote.weight(.semibold))
-                            Text(verbatim: source.url).font(.caption).foregroundStyle(.secondary)
-                            Text("확인일: \(source.retrieved)").font(.caption).foregroundStyle(.secondary)
+                            Text(verbatim: source.url).font(.caption).foregroundStyle(Color.subtleText)
+                            Text("확인일: \(source.retrieved)").font(.caption).foregroundStyle(Color.subtleText)
                         }
                         .accessibilityElement(children: .combine)
                     }

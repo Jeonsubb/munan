@@ -147,7 +147,7 @@ struct SeatViewScreen: View {
                         }
                         if let viewpoint = model.viewpoint {
                             if let note = viewpoint.note?.text(), !note.isEmpty {
-                                Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                                Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                             }
                             VerificationBadge(verified: viewpoint.verified)
                         }
@@ -209,23 +209,21 @@ struct SeatViewScreen: View {
         .font(.headline)
         .foregroundStyle(.primary)
         .padding(6)
-        .glassSurface(cornerRadius: 28, interactive: true)
+        .background(Color(.systemBackground), in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.3), lineWidth: 1))
         .padding(10)
     }
 
     private func resultCard(_ model: SeatViewModel) -> some View {
         GlassCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("무대 가시 비율").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                Text("무대 가시 비율").font(.subheadline.weight(.semibold)).foregroundStyle(Color.subtleText)
                 AdaptiveStack(spacing: 20, verticalAlignment: .top) {
                     ratioColumn(title: "앉은 관객 기준", result: model.seatedResult, symbol: "figure.seated.side.right")
                     ratioColumn(title: "앞줄 관객 기립 시", result: model.standingResult, symbol: "figure.stand")
                 }
                 Text(verbatim: model.summary).font(.body.weight(.semibold))
                     .accessibilityIdentifier("seatView.summary")
-                Text("눈높이 1.2m(휠체어 사용자)에서 무대 위 출연자 영역의 점들이 가려지지 않고 보이는 비율입니다.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             }
         }
         .accessibilityElement(children: .combine)
@@ -253,6 +251,9 @@ struct SeatViewScreen: View {
         return SolidCard {
             DisclosureGroup {
                 VStack(alignment: .leading, spacing: 10) {
+                    Text("가시 비율은 눈높이 1.2m(휠체어 사용자)에서 무대 위 출연자 영역의 점들이 가려지지 않고 보이는 비율입니다.")
+                        .font(.subheadline)
+                    Divider()
                     if let note = model.config?.stage?.note?.text(), !note.isEmpty {
                         Label { Text(verbatim: note).font(.subheadline) } icon: { Image(systemName: "music.mic") }
                     }
@@ -277,11 +278,11 @@ struct SeatViewScreen: View {
                     }
                     .frame(minHeight: 44)
                     if let note = model.config?.modelNote?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
                     }
                     Text("3D 모델 출처: 한국체육산업개발(주) 올림픽공원 공연장 실감형 콘텐츠(공공데이터포털 15127487). 앱에 넣기 위해 형상을 단순화했습니다.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subtleText)
                 }
                 .padding(.top, 8)
             } label: {

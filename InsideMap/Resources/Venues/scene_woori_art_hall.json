@@ -33,9 +33,9 @@
     "en": "Wheelchair seats, section A side (last row, 1F)"
    },
    "floor": [
-    -11.0,
-    2.3,
-    -7.0
+    -11.2,
+    2.32,
+    -6.0
    ],
    "isWheelchair": true,
    "frontRowDistanceM": 1.0,
@@ -54,9 +54,9 @@
     "en": "Wheelchair seats, section C side (last row, 1F)"
    },
    "floor": [
-    -11.0,
-    2.3,
-    7.0
+    -11.2,
+    2.32,
+    6.0
    ],
    "isWheelchair": true,
    "frontRowDistanceM": 1.0,
