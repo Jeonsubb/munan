@@ -45,10 +45,9 @@ struct EvacuationScreen: View {
                     SolidCard {
                         VStack(alignment: .leading, spacing: 8) {
                             Label {
-                                Text("이 구역의 대피 경로 데이터가 없습니다.").font(.headline)
+                                Text("대피 경로 데이터 없음").font(.headline)
                             } icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(StatusTone.warning.color) }
-                            Text("공개된 자료로 대피 경로를 확인할 수 없는 공연장입니다. 입장할 때 안내 요원에게 가장 가까운 무계단 대피로를 물어 두세요.")
-                                .font(.subheadline)
+                            Text("입장할 때 안내 요원에게 무계단 대피로를 물어 두세요.").font(.subheadline)
                         }
                     }
                     .accessibilityIdentifier("evacuation.empty")
@@ -69,20 +68,23 @@ struct EvacuationScreen: View {
 
     private var caution: some View {
         SolidCard {
-            VStack(alignment: .leading, spacing: 10) {
-                Label {
-                    Text("실제 비상 상황에서는 안내 요원과 유도등을 먼저 따르세요.").font(.headline)
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(StatusTone.danger.color)
+            HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label {
+                        Text("비상시에는 안내 요원을 먼저 따르세요").font(.headline)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(StatusTone.danger.color)
+                    }
+                    InfoBadge(kind: .verified, title: "오프라인 열람 가능")
                 }
-                Text("아래 경로는 공개된 평면도에서 읽은 참고 정보입니다. 무계단 여부가 확인되지 않은 경로에는 \"현장 확인 필요\"라고 표시했습니다. 비상시에는 엘리베이터를 쓸 수 없는 경우가 많습니다.")
-                    .font(.subheadline)
-                FlowLayout(spacing: 8) {
-                    InfoBadge(kind: .verified, title: "오프라인에서 열람 가능")
-                }
+                Spacer(minLength: 0)
+                InfoButton(title: "대피 안내를 읽는 법", lines: [
+                    String(localized: "아래 경로는 공개된 평면도에서 읽은 참고 정보입니다."),
+                    String(localized: "무계단 여부가 확인되지 않은 경로에는 \"현장 확인 필요\"라고 표시했습니다."),
+                    String(localized: "비상시에는 엘리베이터를 쓸 수 없는 경우가 많습니다."),
+                ])
             }
         }
-        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("evacuation.caution")
     }
 }
@@ -113,8 +115,15 @@ private struct EvacuationCard: View {
         VStack(alignment: .leading, spacing: 10) {
             SolidCard {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("대피 경로 \(order): \(venue.place(route.exitPlaceId)?.name.text() ?? route.exitPlaceId) 방향")
-                        .font(.headline)
+                    HStack(alignment: .top) {
+                        Label {
+                            Text("\(order). \(venue.place(route.exitPlaceId)?.name.text() ?? route.exitPlaceId)").font(.headline)
+                        } icon: {
+                            Image(systemName: "figure.walk.departure")
+                        }
+                        Spacer(minLength: 0)
+                        if let note = route.note?.text(), !note.isEmpty { InfoButton(title: "이 경로의 근거", lines: [note]) }
+                    }
                     FlowLayout(spacing: 8) {
                         badges
                     }
@@ -128,13 +137,8 @@ private struct EvacuationCard: View {
                             }
                         }
                     }
-                    if let note = route.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.subheadline).foregroundStyle(Color.subtleText)
-                    }
                 }
             }
-            .accessibilityElement(children: .combine)
-
             ForEach(floors, id: \.self) { floorID in
                 if let floor = venue.floor(floorID), floor.planImage != nil {
                     PlanCanvas(imageName: floor.planImage, aspect: floor.planAspect ?? 1.4,
@@ -150,9 +154,9 @@ private struct EvacuationCard: View {
         switch route.stepFree {
         case true?: InfoBadge(kind: .stepFree, title: "무계단")
         case false?: InfoBadge(kind: .stairs)
-        default: InfoBadge(kind: .needsCheck, title: "무계단 여부 현장 확인 필요")
+        default: InfoBadge(kind: .needsCheck, title: "무계단 미확인 · 현장 확인 필요")
         }
-        if route.verified { InfoBadge(kind: .verified) } else { InfoBadge(kind: .needsCheck) }
+        if route.verified { InfoBadge(kind: .verified) }
     }
 
     private func markers(floor: String) -> [PlanMarker] {

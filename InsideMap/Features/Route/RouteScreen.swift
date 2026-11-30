@@ -79,7 +79,7 @@ struct RouteScreen: View {
                 if venue.links.isEmpty {
                     SolidCard {
                         Label {
-                            Text("이 공연장은 공개된 평면도가 없어 실내 동선을 안내하지 못합니다. 현장 안내를 이용해 주세요.").font(.subheadline)
+                            Text("공개된 평면도가 없어 실내 동선을 안내하지 못합니다.").font(.subheadline)
                         } icon: { Image(systemName: "map").foregroundStyle(StatusTone.warning.color) }
                     }
                 } else if let plan {
@@ -91,18 +91,12 @@ struct RouteScreen: View {
                     SolidCard {
                         VStack(alignment: .leading, spacing: 8) {
                             Label {
-                                Text("선택한 이동 유형으로 갈 수 있는 경로를 데이터에서 찾지 못했습니다.").font(.headline)
+                                Text("계단 없는 경로를 찾지 못했습니다").font(.headline)
                             } icon: { Image(systemName: "xmark.octagon.fill").foregroundStyle(StatusTone.danger.color) }
-                            Text("계단만 확인되는 구간은 휠체어와 유아차 경로에서 제외합니다. 다른 출입문이나 좌석 구역을 선택하거나 공연장에 문의해 주세요.")
-                                .font(.subheadline)
+                            Text("다른 출입문이나 좌석 구역을 골라 보세요.").font(.subheadline)
                         }
                     }
                     .accessibilityIdentifier("route.noPath")
-                }
-                SolidCard {
-                    Label { Text(environment.mobility.guidance).font(.subheadline) } icon: {
-                        Image(systemName: environment.mobility.symbolName).foregroundStyle(.tint)
-                    }
                 }
                 SourceList(venue: venue)
             }
@@ -111,10 +105,20 @@ struct RouteScreen: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle("문 안쪽 동선")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoButton(title: "이 안내를 읽는 법", lines: [
+                    String(localized: environment.mobility.guidance),
+                    String(localized: "경사와 문 폭은 공개된 자료가 없어 \"현장 확인 필요\"로 표시합니다."),
+                    String(localized: "소요 시간은 가정한 이동 속도로 계산한 추정값입니다."),
+                    String(localized: "무계단 여부를 공식 자료로 확인하지 못한 구간은 경로 선택에서 불리하게 계산하고, 화면에 표시합니다."),
+                ])
+            }
+        }
         .safeAreaInset(edge: .bottom) {
             BottomActionBar {
                 NavigationLink(value: VenueRoute.seatView(venue.id)) {
-                    Label("이 좌석에서 보이는 무대 확인", systemImage: "eye")
+                    Label("이 자리의 시야 보기", systemImage: "eye")
                         .font(.headline)
                         .frame(maxWidth: .infinity, minHeight: 32)
                         .padding(.vertical, 6)
@@ -160,11 +164,12 @@ struct RouteScreen: View {
                 }
                 if let zone {
                     Divider()
-                    favoriteButton(zone)
-                    if let note = zone.capacityNote?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText).padding(.top, 4)
+                    HStack(spacing: 4) {
+                        favoriteButton(zone)
+                        if let note = zone.capacityNote?.text(), !note.isEmpty {
+                            InfoButton(title: "좌석 구역 정보", lines: [note])
+                        }
                     }
-                    if !zone.verified { InfoBadge(kind: .needsCheck).padding(.top, 4) }
                 }
             }
         }
@@ -180,7 +185,7 @@ struct RouteScreen: View {
             }
             try? modelContext.save()
         } label: {
-            Label(isFavorite ? "즐겨찾는 좌석 구역에서 빼기" : "즐겨찾는 좌석 구역으로 저장",
+            Label(isFavorite ? "즐겨찾기 해제" : "즐겨찾기",
                   systemImage: isFavorite ? "star.fill" : "star")
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }
@@ -209,10 +214,6 @@ struct RouteScreen: View {
                 FlowLayout(spacing: 8) {
                     summaryBadges(plan)
                 }
-                if plan.unverifiedStepCount > 0 {
-                    Text("\(plan.unverifiedStepCount)개 단계는 공식 자료만으로 무계단 여부나 위치를 확인하지 못했습니다. 현장에서 확인해 주세요.")
-                        .font(.subheadline)
-                }
             }
         }
         .accessibilityElement(children: .combine)
@@ -238,16 +239,16 @@ struct RouteScreen: View {
                     } icon: { Image(systemName: "figure.walk").foregroundStyle(.tint) }
                     if let oLat = origin.lat, let oLon = origin.lon, let vLat = location?.lat, let vLon = location?.lon {
                         let meters = Geo.distanceMeters(lat1: oLat, lon1: oLon, lat2: vLat, lon2: vLon)
-                        Text("직선거리 \(RouteFormat.distance(meters)). 실제 보행로는 이보다 깁니다.").font(.subheadline)
-                        Text("최소 \(RouteFormat.duration(meters / environment.mobility.assumedSpeedMetersPerSecond)) (추정)").font(.subheadline)
+                        Text("직선거리 \(RouteFormat.distance(meters)) · 최소 \(RouteFormat.duration(meters / environment.mobility.assumedSpeedMetersPerSecond))")
+                            .font(.subheadline.weight(.semibold))
                     } else {
-                        Text("좌표 데이터가 없어 야외 구간의 거리를 계산하지 못했습니다.").font(.subheadline)
+                        Text("야외 구간 거리: 좌표 없음").font(.subheadline)
                     }
-                    Text("공원 안 야외 보행로의 경사와 턱 정보는 공개 데이터에 없습니다.").font(.footnote).foregroundStyle(Color.subtleText)
-                    if let note = origin.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
+                    HStack(spacing: 8) {
+                        InfoBadge(kind: .needsCheck)
+                        Spacer(minLength: 0)
+                        InfoButton(title: "야외 구간 정보", lines: [String(localized: "직선거리이며 실제 보행로는 이보다 깁니다. 공원 안 야외 보행로의 경사와 턱 정보는 공개 데이터에 없습니다."), origin.note?.text() ?? ""])
                     }
-                    InfoBadge(kind: .needsCheck)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -319,6 +320,18 @@ struct RouteStepCard: View {
     var step: RouteStep
     var floorName: String?
 
+    private var unknowns: String? {
+        var names: [String] = []
+        if step.link.kind != .elevator, step.link.slopePercent == nil { names.append(String(localized: "경사")) }
+        if step.link.doorWidthCm == nil, step.link.kind == .door || step.link.kind == .elevator { names.append(String(localized: "문 폭")) }
+        if step.distanceM == nil, step.link.kind != .elevator { names.append(String(localized: "거리")) }
+        return names.isEmpty ? nil : names.joined(separator: "·")
+    }
+
+    private var notes: [String] {
+        [step.link.note?.text() ?? "", step.to.note?.text() ?? ""].filter { !$0.isEmpty }
+    }
+
     var body: some View {
         SolidCard(padding: 14) {
             VStack(alignment: .leading, spacing: 10) {
@@ -329,50 +342,46 @@ struct RouteStepCard: View {
                         .background(Color(.tertiarySystemFill), in: Circle())
                         .accessibilityLabel(Text("\(order)번째 단계"))
                     VStack(alignment: .leading, spacing: 4) {
-                        Label { Text(step.link.kind.title) } icon: { Image(systemName: step.link.kind.symbolName) }
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.subtleText)
-                        Text(verbatim: "\(step.from.name.text()) → \(step.to.name.text())").font(.headline)
+                        Label {
+                            Text(verbatim: step.to.name.text()).font(.headline)
+                        } icon: {
+                            Image(systemName: step.link.kind.symbolName)
+                        }
+                        .accessibilityLabel(Text("\(Text(step.link.kind.title)): \(step.to.name.text())"))
                         if let floorName { Text(verbatim: floorName).font(.subheadline).foregroundStyle(Color.subtleText) }
                     }
+                    Spacer(minLength: 0)
+                    if !notes.isEmpty { InfoButton(title: "이 단계의 근거", lines: notes) }
                 }
-                Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 6) {
-                    row("거리", value: step.distanceM.map { RouteFormat.distance($0) + (step.distanceIsEstimated ? String(localized: " (평면도 기준 추정)") : "") })
-                    row("경사", value: step.link.kind == .elevator ? String(localized: "해당 없음") : step.link.slopePercent.map { String(localized: "\(Int($0.rounded()))%") })
-                    row("문 폭", value: step.link.doorWidthCm.map { String(localized: "\(Int($0.rounded()))cm") })
-                    row("소요 시간", value: step.seconds.map { String(localized: "\(RouteFormat.duration($0)) (추정)") })
+                FlowLayout(spacing: 14) {
+                    if let distance = step.distanceM {
+                        Label { Text(verbatim: RouteFormat.distance(distance)) } icon: { Image(systemName: "ruler") }
+                    }
+                    if let seconds = step.seconds {
+                        Label { Text(verbatim: RouteFormat.duration(seconds)) } icon: { Image(systemName: "clock") }
+                    }
+                    if let slope = step.link.slopePercent {
+                        Label { Text("경사 \(Int(slope.rounded()))%") } icon: { Image(systemName: "angle") }
+                    }
+                    if let width = step.link.doorWidthCm {
+                        Label { Text("문 폭 \(Int(width.rounded()))cm") } icon: { Image(systemName: "arrow.left.and.right") }
+                    }
                 }
-                .font(.subheadline)
+                .font(.subheadline.weight(.semibold))
                 FlowLayout(spacing: 8) {
                     badges
-                }
-                if let note = step.link.note?.text(), !note.isEmpty {
-                    Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
-                }
-                if let note = step.to.note?.text(), !note.isEmpty {
-                    Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
+                    if let unknowns { InfoBadge(kind: .needsCheck, title: "\(unknowns) 정보 없음") }
                 }
             }
         }
-        .accessibilityElement(children: .combine)
-    }
-
-    private func row(_ title: LocalizedStringKey, value: String?) -> some View {
-        GridRow {
-            Text(title).foregroundStyle(Color.subtleText)
-            if let value {
-                Text(verbatim: value).fontWeight(.semibold)
-            } else {
-                Text("현장 확인 필요").fontWeight(.semibold)
-            }
-        }
+        .accessibilityElement(children: .contain)
     }
 
     @ViewBuilder
     private var badges: some View {
         if step.warnings.contains(.stairs) { InfoBadge(kind: .stairs) }
         else if step.link.stepFree == true { InfoBadge(kind: .stepFree) }
-        else { InfoBadge(kind: .needsCheck, title: "무계단 여부 미확인") }
-        if step.link.verified { InfoBadge(kind: .verified) } else { InfoBadge(kind: .needsCheck, title: "위치 현장 확인 필요") }
+        else { InfoBadge(kind: .needsCheck, title: "무계단 미확인") }
+        if step.link.verified { InfoBadge(kind: .verified) }
     }
 }

@@ -50,9 +50,6 @@ struct FacilitiesScreen: View {
                 if let floor = currentFloor {
                     PlanCanvas(imageName: floor.planImage, aspect: floor.planAspect ?? 1.4,
                                markers: markers(on: floor), summary: planSummary(floor: floor))
-                    if let note = floor.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
-                    }
                 }
                 list
                 SourceList(venue: venue)
@@ -75,26 +72,25 @@ struct FacilitiesScreen: View {
 
     private var missingNotice: some View {
         SolidCard {
-            VStack(alignment: .leading, spacing: 8) {
-                Label {
-                    Text("공식 평면도에서 찾지 못한 시설").font(.headline)
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(StatusTone.warning.color)
+            HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Label {
+                        Text("평면도에 없는 시설").font(.subheadline.weight(.semibold))
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(StatusTone.warning.color)
+                    }
+                    Text(verbatim: missingCoreKinds.map { String(localized: $0.title) }.joined(separator: ", "))
+                        .font(.headline)
                 }
-                Text(verbatim: missingCoreKinds.map { String(localized: $0.title) }.joined(separator: ", "))
-                    .font(.body.weight(.semibold))
-                Text("위 시설은 공개된 평면도에 표시되어 있지 않아 위치를 안내하지 않습니다. 방문 전에 공연장에 문의해 주세요.")
-                    .font(.subheadline)
-                    .foregroundStyle(Color.subtleText)
+                Spacer(minLength: 0)
+                InfoButton(title: "평면도에 없는 시설", lines: [String(localized: "위 시설은 공개된 평면도에 표시되어 있지 않아 위치를 안내하지 않습니다. 없다는 뜻이 아니라 공개 자료에 표시가 없다는 뜻입니다. 방문 전에 공연장에 문의해 주세요.")])
             }
         }
-        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("facilities.missingNotice")
     }
 
     private var floorPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionTitle(title: "층")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(venue.floors) { floor in
@@ -112,7 +108,6 @@ struct FacilitiesScreen: View {
 
     private var kindPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionTitle(title: "시설 종류")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     FilterChip(title: String(localized: "전체"), isSelected: kindFilter == nil) { kindFilter = nil }
@@ -128,10 +123,8 @@ struct FacilitiesScreen: View {
 
     @ViewBuilder
     private var list: some View {
-        SectionTitle(title: "시설 목록", subtitle: "항목을 누르면 평면도에서 위치를 강조합니다.")
         if filtered.isEmpty {
-            EmptyNotice(systemImage: "magnifyingglass", title: "조건에 맞는 시설이 없습니다",
-                        message: "다른 층이나 다른 종류를 선택해 보세요.")
+            EmptyNotice(systemImage: "magnifyingglass", title: "해당 시설 없음", message: "다른 층이나 종류를 골라 보세요.")
         }
         ForEach(filtered) { place in
             Button {
@@ -171,8 +164,8 @@ private struct FacilityRow: View {
     var isSelected: Bool
 
     var body: some View {
-        SolidCard(padding: 14) {
-            HStack(alignment: .top, spacing: 14) {
+        SolidCard(padding: 12) {
+            HStack(spacing: 12) {
                 Image(systemName: place.kind.symbolName)
                     .font(.title3)
                     .frame(width: 44, height: 44)
@@ -180,22 +173,19 @@ private struct FacilityRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(verbatim: place.name.text().isEmpty ? String(localized: place.kind.title) : place.name.text()).font(.headline)
-                    Text("\(Text(place.kind.title)) · \(floorName ?? String(localized: "층 정보 없음"))")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.subtleText)
-                    if let note = place.note?.text(), !note.isEmpty {
-                        Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
+                    FlowLayout(spacing: 8) {
+                        if let floorName { Text(verbatim: floorName).font(.subheadline.weight(.semibold)).foregroundStyle(Color.subtleText) }
+                        VerificationBadge(verified: place.verified)
                     }
-                    VerificationBadge(verified: place.verified)
                 }
                 Spacer(minLength: 0)
-                if isSelected {
-                    Image(systemName: "scope").font(.title3).foregroundStyle(.tint).accessibilityHidden(true)
+                if let note = place.note?.text(), !note.isEmpty {
+                    InfoButton(title: "이 위치의 근거", lines: [note])
                 }
             }
         }
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.accentColor, lineWidth: isSelected ? 2.5 : 0))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityHint("평면도에서 이 시설의 위치를 강조합니다.")
     }
 }

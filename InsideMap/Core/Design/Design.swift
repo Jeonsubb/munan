@@ -180,8 +180,6 @@ struct BottomActionBar<Content: View>: View {
     var body: some View {
         VStack(spacing: 10) { content }
             .tint(Color.actionFill)
-            // 고정 영역이 화면을 가리지 않도록 이 버튼의 글자 크기는 접근성 크기 3단계까지만 커진다. 본문은 최대 크기까지 커진다.
-            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .padding(.horizontal, 20)
             .padding(.top, 12)
             .padding(.bottom, 8)
@@ -268,30 +266,30 @@ extension DataOrigin {
     }
 }
 
-/// 데이터 출처 표기. 어떤 공공데이터를 썼는지와 샘플 여부를 모든 데이터 화면 아래에 적는다.
+/// 데이터 출처 표기. 화면에는 샘플·실시간 배지만 두고, 데이터 이름과 기준 시각은 "i" 버튼 안에 둔다.
 struct DataSourceFooter: View {
     var datasets: [DatasetInfo]
     var origin: DataOrigin
     var fetchedAt: Date?
     var fallbackReason: String?
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            InfoBadge(kind: origin.badgeKind)
-            ForEach(datasets, id: \.self) { dataset in
-                Text("출처: 한국체육산업개발(주) \(AppLanguage.current == .en ? dataset.nameEn : dataset.nameKo) (공공데이터포털 \(dataset.identifier))")
-            }
-            if let fetchedAt {
-                Text("기준 시각: \(fetchedAt.formatted(date: .abbreviated, time: .shortened))")
-            }
-            if let fallbackReason, origin != .live {
-                Text(fallbackReason)
-            }
+    private var lines: [String] {
+        var result = datasets.map { dataset in
+            String(localized: "출처: 한국체육산업개발(주) \(AppLanguage.current == .en ? dataset.nameEn : dataset.nameKo) (공공데이터포털 \(dataset.identifier))")
         }
-        .font(.footnote)
-        .foregroundStyle(Color.subtleText)
+        if let fetchedAt { result.append(String(localized: "기준 시각: \(fetchedAt.formatted(date: .abbreviated, time: .shortened))")) }
+        if let fallbackReason, origin != .live { result.append(fallbackReason) }
+        if origin == .sample { result.append(String(localized: "샘플 데이터는 공공데이터포털에서 내려받은 실제 파일을 앱에 넣어 둔 것입니다.")) }
+        return result
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            InfoBadge(kind: origin.badgeKind)
+            Spacer(minLength: 0)
+            InfoButton(title: "데이터 출처", lines: lines)
+        }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -388,6 +386,43 @@ struct PickerRow<Content: View>: View {
             .accessibilityIdentifier(identifier)
         }
         .frame(minHeight: 44)
+    }
+}
+
+/// 긴 설명을 화면에서 빼고 필요할 때만 열어 보게 하는 버튼. 화면에는 "i" 기호만 남는다.
+struct InfoButton: View {
+    var title: LocalizedStringKey = "자세한 설명"
+    /// 열었을 때 보여 줄 문장들
+    var lines: [String]
+    @State private var isPresented = false
+
+    var body: some View {
+        Button {
+            isPresented = true
+        } label: {
+            Image(systemName: "info.circle")
+                .font(.title3)
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .accessibilityLabel(Text(title))
+        .sheet(isPresented: $isPresented) {
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        ForEach(lines.filter { !$0.isEmpty }, id: \.self) { line in
+                            Text(verbatim: line).font(.body).frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                    .padding(20)
+                }
+                .navigationTitle(Text(title))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("닫기") { isPresented = false } }
+                }
+            }
+            .presentationDetents([.medium, .large])
+        }
     }
 }
 

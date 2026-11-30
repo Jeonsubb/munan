@@ -38,8 +38,8 @@ final class PlannerViewModel {
             controller = nil
         }
         if let preset = config?.stage {
+            // 처음에는 아무것도 선택하지 않는다. 선택된 물체만 끌어서 옮길 수 있으므로, 화면을 스크롤하다가 무대를 잘못 옮기는 일을 막는다.
             objects = [PlannerObject.stage(from: preset)]
-            selectedID = "stage"
         }
         previewViewpointID = wheelchairViewpoints.first?.id
         recompute()
@@ -121,7 +121,7 @@ final class PlannerViewModel {
     func removeSelected() {
         guard let selected, selected.kind != .stage else { return }
         objects.removeAll { $0.id == selected.id }
-        selectedID = "stage"
+        selectedID = nil
         recompute()
     }
 
@@ -166,8 +166,8 @@ struct PlannerScreen: View {
     }
 
     private var unavailable: some View {
-        EmptyNotice(systemImage: "square.3.layers.3d.slash", title: "이 공연장은 기획사 모드를 쓸 수 없습니다",
-                    message: "3D 모델과 휠체어석 위치 데이터가 모두 있어야 시야 점수를 계산할 수 있습니다.")
+        EmptyNotice(systemImage: "square.3.layers.3d.slash", title: "휠체어석 위치 데이터 없음",
+                    message: "이 공연장은 시야 점수를 계산할 수 없습니다.")
             .padding(20)
             .accessibilityIdentifier("planner.unavailable")
     }
@@ -179,19 +179,27 @@ struct PlannerScreen: View {
                 summaryCard(model)
                 PlannerMap(model: model)
                 objectPicker(model)
-                if let selected = model.selected { ObjectEditor(model: model, object: selected) }
+                if let selected = model.selected {
+                    ObjectEditor(model: model, object: selected)
+                } else {
+                    Label("배치도에서 물체를 눌러 옮기세요", systemImage: "hand.draw")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.subtleText)
+                }
                 scoreList(model)
                 preview(model)
                 SolidCard {
-                    VStack(alignment: .leading, spacing: 8) {
+                    HStack {
                         Stepper(value: $model.threshold, in: 0.1...0.9, step: 0.05) {
-                            Text("경고 기준: 가시 비율 \(Int((model.threshold * 100).rounded()))% 미만")
+                            Text("경고 기준 \(Int((model.threshold * 100).rounded()))%")
                         }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("planner.threshold")
-                        Text("이 기준은 법정 기준이 아니라 기획자가 정하는 내부 기준입니다. 계산은 배치한 물체와 앞줄 관객만 가림 요소로 보며, 조명·음향 장비와 공연장 구조물은 반영하지 않습니다.")
-                            .font(.footnote)
-                            .foregroundStyle(Color.subtleText)
+                        InfoButton(title: "계산 방법과 한계", lines: [
+                            String(localized: "이 기준은 법정 기준이 아니라 기획자가 정하는 내부 기준입니다."),
+                            String(localized: "계산은 배치한 물체와 앞줄 관객만 가림 요소로 보며, 조명·음향 장비와 공연장 구조물은 반영하지 않습니다."),
+                            String(localized: "휠체어석 위치는 공식 좌석 배치도와 3D 모델을 대조해 추정한 값이며 현장 확인이 필요합니다."),
+                        ])
                     }
                 }
             }
@@ -199,7 +207,7 @@ struct PlannerScreen: View {
         }
         .safeAreaInset(edge: .bottom) {
             BottomActionBar {
-                PrimaryActionButton(title: "결과를 PDF로 내보내기", systemImage: "square.and.arrow.up",
+                PrimaryActionButton(title: "PDF로 내보내기", systemImage: "square.and.arrow.up",
                                     hint: "배치와 휠체어석별 시야 점수를 PDF 문서로 만듭니다.") {
                     exported = PlannerReport.export(model: model)
                 }
@@ -219,9 +227,6 @@ struct PlannerScreen: View {
                     Image(systemName: model.failing.isEmpty ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
                         .foregroundStyle(model.failing.isEmpty ? StatusTone.ok.color : StatusTone.danger.color)
                 }
-                Text("무대, 스크린, 콘솔 부스를 옮기면 휠체어석별 시야 점수를 다시 계산합니다.")
-                    .font(.subheadline)
-                    .foregroundStyle(Color.subtleText)
             }
         }
         .accessibilityElement(children: .combine)
@@ -232,8 +237,10 @@ struct PlannerScreen: View {
         @Bindable var model = model
         return SolidCard {
             VStack(alignment: .leading, spacing: 10) {
-                PickerRow(title: "편집할 물체", systemImage: "hand.tap", value: model.selected.map { model.name(of: $0) } ?? "", identifier: "planner.objectPicker") {
+                PickerRow(title: "편집할 물체", systemImage: "hand.tap",
+                          value: model.selected.map { model.name(of: $0) } ?? String(localized: "선택 안 함"), identifier: "planner.objectPicker") {
                     Picker("편집할 물체", selection: $model.selectedID) {
+                        Text("선택 안 함").tag(String?.none)
                         ForEach(model.objects) { object in
                             Text(verbatim: model.name(of: object)).tag(String?.some(object.id))
                         }
@@ -256,7 +263,7 @@ struct PlannerScreen: View {
 
     private func scoreList(_ model: PlannerViewModel) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(title: "휠체어석별 시야 점수", subtitle: "항목을 누르면 그 자리에서 본 3D 화면을 아래에 보여 줍니다.")
+            SectionTitle(title: "휠체어석별 시야")
             ForEach(model.scores) { score in
                 Button {
                     model.previewViewpointID = score.viewpoint.id
@@ -306,11 +313,15 @@ private struct ScoreRow: View {
                             .foregroundStyle(passes ? StatusTone.ok.color : StatusTone.danger.color)
                     }
                 }
-                Text("무대 약 \(score.seated.roundedPercent)% 보임 · 앞줄 기립 시 약 \(score.standing.roundedPercent)%")
-                    .font(.subheadline.monospacedDigit())
-                Text("무대 중심까지 약 \(Int(score.distanceM.rounded()))m")
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(Color.subtleText)
+                FlowLayout(spacing: 14) {
+                    Label { Text("\(score.seated.roundedPercent)%") } icon: { Image(systemName: "figure.seated.side.right") }
+                        .accessibilityLabel(Text("무대 약 \(score.seated.roundedPercent)% 보임"))
+                    Label { Text("\(score.standing.roundedPercent)%") } icon: { Image(systemName: "figure.stand") }
+                        .accessibilityLabel(Text("앞줄 관객 기립 시 약 \(score.standing.roundedPercent)%"))
+                    Label { Text("\(Int(score.distanceM.rounded()))m") } icon: { Image(systemName: "ruler") }
+                        .accessibilityLabel(Text("무대 중심까지 약 \(Int(score.distanceM.rounded()))m"))
+                }
+                .font(.subheadline.weight(.semibold).monospacedDigit())
             }
         }
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.accentColor, lineWidth: isSelected ? 2.5 : 0))
@@ -396,8 +407,6 @@ struct PlannerMap: View {
                 }
             }
             .frame(width: size.width, height: size.height)
-            .contentShape(Rectangle())
-            .gesture(interactive ? drag(size: size) : nil)
         }
         .aspectRatio(aspect, contentMode: .fit)
         .background(Color.white)
@@ -427,17 +436,25 @@ struct PlannerMap: View {
         return CGPoint(x: Double(size.width) / 2 + x * scale, y: Double(size.height) / 2 + z * scale)
     }
 
+    /// 물체 하나. 선택된 물체만 끌어서 옮길 수 있고, 다른 물체는 누르면 선택된다.
+    /// 끌기 동작을 배치도 전체가 아니라 물체에만 붙여서, 배치도 위에서 화면을 스크롤해도 물체가 움직이지 않게 한다.
     private func objectShape(_ object: PlannerObject, size: CGSize) -> some View {
         let scale = 1 / metersPerPoint(size)
         let selected = object.id == model.selectedID
         let fill: Color = object.kind == .stage ? Color(red: 0.10, green: 0.12, blue: 0.20)
             : (object.kind == .screen ? Color(red: 0.15, green: 0.35, blue: 0.75) : Color(red: 0.35, green: 0.20, blue: 0.55))
+        let width = max(object.width * scale, 10), height = max(object.depth * scale, 10)
         return Rectangle()
             .fill(fill.opacity(0.88))
             .overlay(Rectangle().strokeBorder(selected ? Color.yellow : Color.white, lineWidth: selected ? 3 : 1.5))
             .overlay(Image(systemName: object.kind.symbolName).font(.system(size: 11, weight: .bold)).foregroundStyle(.white))
-            .frame(width: max(object.width * scale, 10), height: max(object.depth * scale, 10))
+            .frame(width: width, height: height)
             .rotationEffect(.degrees(-object.yawDeg))
+            // 작은 물체도 손가락으로 잡을 수 있도록 터치 영역을 44pt 이상으로 넓힌다.
+            .frame(width: max(width, 48), height: max(height, 48))
+            .contentShape(Rectangle())
+            .onTapGesture { if interactive { model.selectedID = object.id } }
+            .gesture(interactive && selected ? drag(size: size) : nil)
             .position(point(x: object.x, z: object.z, size: size))
     }
 

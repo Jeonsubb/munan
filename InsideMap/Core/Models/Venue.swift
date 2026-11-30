@@ -190,13 +190,26 @@ struct ParkVenueLocation: Codable, Hashable, Sendable {
     var note: LocalizedText?
 }
 
+/// 공원 단위 편의 서비스(예: 안내센터의 휠체어 대여).
+struct ParkAmenity: Codable, Hashable, Sendable, Identifiable {
+    var id: String
+    var kind: String
+    var name: LocalizedText
+    var lat: Double?
+    var lon: Double?
+    var verified: Bool
+    var sourceId: String?
+    var note: LocalizedText?
+}
+
 struct Park: Codable, Hashable, Sendable {
     var sources: [SourceRef]
     var points: [ParkPoint]
     var parkingLots: [ParkingLot]
     var venues: [ParkVenueLocation]
+    var amenities: [ParkAmenity]?
 
-    static let empty = Park(sources: [], points: [], parkingLots: [], venues: [])
+    static let empty = Park(sources: [], points: [], parkingLots: [], venues: [], amenities: nil)
 
     func location(of venueId: String) -> ParkVenueLocation? { venues.first { $0.venueId == venueId } }
 }

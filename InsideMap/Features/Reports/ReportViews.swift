@@ -54,7 +54,7 @@ struct ReportListView: View {
                 }
                 if model.reports.isEmpty && !model.isLoading {
                     EmptyNotice(systemImage: "exclamationmark.bubble", title: "아직 제보가 없습니다",
-                                message: "동선의 장애물이나 고장 난 엘리베이터를 발견하면 사진과 함께 알려 주세요.")
+                                message: "장애물이나 고장을 사진과 함께 알려 주세요.")
                 }
                 ForEach(model.reports) { report in
                     ReportCard(report: report, venueName: environment.venue(report.venueID)?.name.text(),
@@ -86,18 +86,16 @@ struct ReportListView: View {
     }
 
     private var backendNotice: some View {
-        SolidCard {
-            Label {
-                switch model.backend {
-                case .cloudKit:
-                    Text("제보는 iCloud 공개 데이터베이스에 저장되어 다른 사용자와 공유됩니다. 이름이나 연락처는 수집하지 않습니다.")
-                case .device:
-                    Text("지금은 이 기기에만 저장됩니다. iCloud 설정이 없는 환경이어서 다른 사용자와 공유되지 않습니다.")
-                }
-            } icon: {
-                Image(systemName: model.backend == .cloudKit ? "icloud" : "iphone").foregroundStyle(.tint)
-            }
-            .font(.subheadline)
+        HStack {
+            InfoBadge(kind: model.backend == .cloudKit ? .verified : .needsCheck,
+                      title: model.backend == .cloudKit ? "iCloud로 공유 중" : "이 기기에만 저장")
+            Spacer(minLength: 0)
+            InfoButton(title: "제보는 어디에 저장되나요?", lines: [
+                model.backend == .cloudKit
+                    ? String(localized: "제보는 iCloud 공개 데이터베이스에 저장되어 다른 사용자와 공유됩니다. 이름이나 연락처는 수집하지 않습니다.")
+                    : String(localized: "지금은 이 기기에만 저장됩니다. iCloud 설정이 없는 환경이어서 다른 사용자와 공유되지 않습니다."),
+                String(localized: "다른 사용자가 같은 문제를 확인하면 \"확인됨\" 표시가 붙습니다."),
+            ])
         }
         .accessibilityIdentifier("reports.backendNotice")
     }
@@ -213,7 +211,7 @@ struct ReportComposer: View {
                             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                             .accessibilityLabel(Text("선택한 사진"))
                     }
-                    Text("사진에 다른 사람의 얼굴이 나오지 않게 해 주세요. 이름과 연락처는 수집하지 않습니다.")
+                    Text("다른 사람의 얼굴이 나오지 않게 해 주세요.")
                         .font(.footnote)
                         .foregroundStyle(Color.subtleText)
                 } header: {

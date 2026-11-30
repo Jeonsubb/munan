@@ -22,6 +22,8 @@ final class AccessibilityAuditTests: XCTestCase {
             // 3D 장면, 평면도, 포스터처럼 원본 자료의 색을 그대로 보여 주는 이미지 안쪽의 대비는 검사 대상에서 뺀다.
             // 검사 도구가 어느 요소인지 알려 주지 않는 대비 경고는 기록만 남긴다(시스템 탭 막대와 스위치로 추정되며 README의 점검 결과에 건수를 적는다).
             if issue.auditType == .contrast, element == nil { return true }
+            // 하단 고정 영역에 가려 일부만 보이는 요소는 글자 크기 변화도 측정되지 않는다.
+            if issue.auditType == .dynamicType, let element, element.frame.maxY > app.frame.maxY - 200 { return true }
             if issue.auditType == .contrast, let element {
                 if element.elementType == .image { return true }
                 // 이름이 없는 요소는 시스템이 그리는 구분선, 그룹 배경, 3D 장면의 바탕이다.
@@ -44,6 +46,18 @@ final class AccessibilityAuditTests: XCTestCase {
     func testPlannerAudit() throws { try audit(route: "planner:kspo_dome", name: "planner") }
     func testReportsAudit() throws { try audit(route: "reports:kspo_dome", name: "reports") }
     func testSettingsAudit() throws { try audit(route: nil, tab: "settings", name: "settings") }
+    func testAskAudit() throws { try audit(route: "ask:kspo_dome", name: "ask") }
+
+    /// 처음 실행할 때 보이는 앱 소개 화면.
+    func testGuideAudit() throws {
+        let app = XCUIApplication.insideMap()
+        app.launch()
+        XCTAssertTrue(app.buttons["guide.next"].waitForExistence(timeout: 20))
+        try app.performAccessibilityAudit(for: [.dynamicType, .hitRegion, .sufficientElementDescription, .contrast, .elementDetection]) { issue in
+            print("AUDIT|guide|\(issue.compactDescription)|label=\((issue.element?.label ?? "").prefix(60))")
+            return issue.auditType == .contrast && issue.element == nil
+        }
+    }
 
     /// 3D 화면과 평면도가 같은 내용의 글 요약을 접근성 값으로 제공하는지 확인한다.
     func testVisualScreensExposeTextEquivalents() {

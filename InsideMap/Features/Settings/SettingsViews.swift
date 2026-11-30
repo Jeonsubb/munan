@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-/// 이동 유형 선택. 처음 실행할 때와 홈·설정에서 연다.
+/// 이동 유형 선택. 홈과 설정에서 연다(처음 실행할 때는 앱 소개의 마지막 장에서 고른다).
 struct MobilityOnboardingView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dismiss) private var dismiss
@@ -11,11 +11,8 @@ struct MobilityOnboardingView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 12) {
                     Text("어떻게 이동하시나요?").font(.title.weight(.bold))
-                    Text("선택에 따라 경로와 안내 문구가 달라집니다. 나중에 설정에서 바꿀 수 있습니다.")
-                        .font(.body)
-                        .foregroundStyle(Color.subtleText)
                     ForEach(MobilityType.allCases) { type in
                         Button {
                             choice = type
@@ -33,7 +30,7 @@ struct MobilityOnboardingView: View {
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {
                 BottomActionBar {
-                    PrimaryActionButton(title: "이 유형으로 시작", systemImage: "checkmark", hint: nil) {
+                    PrimaryActionButton(title: "선택 완료", systemImage: "checkmark", hint: nil) {
                         environment.mobility = choice ?? environment.mobility
                         environment.hasChosenMobility = true
                         dismiss()
@@ -46,7 +43,8 @@ struct MobilityOnboardingView: View {
     }
 }
 
-private struct MobilityRow: View {
+/// 이동 유형 한 줄. 긴 안내 문구는 경로 화면의 "i" 버튼 안에 있다.
+struct MobilityRow: View {
     var type: MobilityType
     var isSelected: Bool
 
@@ -54,19 +52,17 @@ private struct MobilityRow: View {
         SolidCard(padding: 14) {
             HStack(spacing: 14) {
                 Image(systemName: type.symbolName)
-                    .font(.title2)
-                    .frame(width: 44, height: 44)
+                    .font(.title)
+                    .frame(width: 48, height: 48)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(type.title).font(.headline)
-                    Text(type.guidance).font(.subheadline).foregroundStyle(Color.subtleText)
-                }
+                Text(type.title).font(.title3.weight(.semibold))
                 Spacer(minLength: 0)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
                     .foregroundStyle(isSelected ? Color.accentColor : Color.subtleText)
                     .accessibilityHidden(true)
             }
+            .frame(minHeight: 48)
         }
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.accentColor, lineWidth: isSelected ? 2.5 : 0))
         .accessibilityElement(children: .combine)
@@ -80,6 +76,7 @@ struct SettingsView: View {
     @Query(sort: \FavoriteZone.addedAt, order: .reverse) private var favorites: [FavoriteZone]
     @Query(sort: \BookedPerformance.addedAt, order: .reverse) private var booked: [BookedPerformance]
     @State private var showMobility = false
+    @State private var showGuide = false
     @State private var previewMessage: String?
 
     var body: some View {
@@ -152,6 +149,17 @@ struct SettingsView: View {
 
             Section {
                 Button {
+                    showGuide = true
+                } label: {
+                    Label("앱 소개 다시 보기", systemImage: "questionmark.circle").frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("settings.guide")
+            } header: {
+                FormHeader(title: "앱 소개")
+            }
+
+            Section {
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 } label: {
                     Label("시스템 설정에서 앱 언어 바꾸기", systemImage: "globe").frame(minHeight: 44)
@@ -183,6 +191,7 @@ struct SettingsView: View {
         }
         .navigationTitle("설정")
         .sheet(isPresented: $showMobility) { MobilityOnboardingView() }
+        .sheet(isPresented: $showGuide) { GuideView(isReplay: true) }
     }
 
     private func dataRow(_ title: LocalizedStringKey, ok: Bool) -> some View {

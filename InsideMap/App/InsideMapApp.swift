@@ -41,6 +41,7 @@ struct RootView: View {
         case "planner": return .planner(parts[1])
         case "parking": return .parking(parts[1])
         case "reports": return .reports(parts[1])
+        case "ask": return .ask(parts[1])
         default: return nil
         }
     }
@@ -63,8 +64,8 @@ struct RootView: View {
                 .tabItem { Label("설정", systemImage: "gearshape") }
                 .tag(AppTab.settings)
         }
-        .sheet(isPresented: Binding(get: { !environment.hasChosenMobility }, set: { if !$0 { environment.hasChosenMobility = true } })) {
-            MobilityOnboardingView()
+        .fullScreenCover(isPresented: Binding(get: { !environment.hasChosenMobility }, set: { if !$0 { environment.hasChosenMobility = true } })) {
+            GuideView()
                 .interactiveDismissDisabled()
         }
         .onAppear {

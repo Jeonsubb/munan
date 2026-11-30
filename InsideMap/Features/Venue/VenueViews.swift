@@ -11,6 +11,7 @@ enum VenueRoute: Hashable {
     case planner(String)
     case parking(String)
     case reports(String)
+    case ask(String)
 
     @MainActor @ViewBuilder
     var destination: some View {
@@ -23,6 +24,7 @@ enum VenueRoute: Hashable {
         case .planner(let id): VenueResolver(venueID: id) { PlannerScreen(venue: $0) }
         case .parking(let id): ParkingView(targetVenueID: id)
         case .reports(let id): ReportListView(venueID: id)
+        case .ask(let id): VenueResolver(venueID: id) { AskScreen(venue: $0) }
         }
     }
 }
@@ -83,34 +85,34 @@ private struct VenueRow: View {
 
     var body: some View {
         GlassCard {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline) {
+            HStack(spacing: 14) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(verbatim: venue.name.text()).font(.title3.weight(.bold))
-                    Spacer(minLength: 8)
-                    Image(systemName: "chevron.right").foregroundStyle(Color.subtleText).accessibilityHidden(true)
+                    HStack(spacing: 14) {
+                        capability("eye", available: scene?.stage != nil && !(scene?.viewpoints.isEmpty ?? true), label: "3D 시야")
+                        capability("point.topleft.down.to.point.bottomright.curvepath", available: !venue.links.isEmpty, label: "실내 동선")
+                        capability("figure.roll", available: venue.seatZones.contains { $0.id.hasPrefix("wc") }, label: "휠체어석 위치")
+                    }
                 }
-                if let summary = venue.summary?.text(), !summary.isEmpty {
-                    Text(verbatim: summary).font(.subheadline).foregroundStyle(Color.subtleText)
-                }
-                FlowLayout(spacing: 8) {
-                    badges
-                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right").foregroundStyle(Color.subtleText).accessibilityHidden(true)
             }
         }
         .accessibilityElement(children: .combine)
         .accessibilityHint("공연장 안내로 이동합니다.")
     }
 
-    @ViewBuilder
-    private var badges: some View {
-        if scene?.modelFile != nil {
-            InfoBadge(kind: .verified, title: "3D 시야 제공")
-        } else {
-            InfoBadge(kind: .needsCheck, title: "3D 준비 중")
+    /// 제공 여부를 기호 모양(체크 또는 빗금)과 접근성 문구로 함께 전달한다.
+    private func capability(_ symbol: String, available: Bool, label: LocalizedStringKey) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: symbol)
+            Image(systemName: available ? "checkmark.circle.fill" : "minus.circle")
+                .foregroundStyle(available ? StatusTone.ok.color : Color.subtleText)
         }
-        if venue.floors.contains(where: { $0.planImage != nil }) {
-            InfoBadge(kind: .verified, title: "평면도 동선 제공")
-        }
+        .font(.subheadline.weight(.semibold))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text(available ? "제공" : "자료 없음"))
     }
 }
 
@@ -123,9 +125,6 @@ struct VenueHubView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                if let summary = venue.summary?.text(), !summary.isEmpty {
-                    SolidCard { Text(verbatim: summary).font(.body) }
-                }
                 VenueFeatureGrid(venue: venue)
                 SourceList(venue: venue)
             }
@@ -134,10 +133,15 @@ struct VenueHubView: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle(Text(verbatim: venue.name.text()))
         .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            if let summary = venue.summary?.text(), !summary.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) { InfoButton(title: "공연장 소개", lines: [summary]) }
+            }
+        }
         .safeAreaInset(edge: .bottom) {
             BottomActionBar {
                 NavigationLink(value: VenueRoute.route(venue.id)) {
-                    Label("좌석까지 가는 길 보기", systemImage: "point.topleft.down.to.point.bottomright.curvepath.fill")
+                    Label("좌석까지 가는 길", systemImage: "point.topleft.down.to.point.bottomright.curvepath.fill")
                         .font(.headline)
                         .frame(maxWidth: .infinity, minHeight: 32)
                         .padding(.vertical, 6)
@@ -150,54 +154,56 @@ struct VenueHubView: View {
     }
 }
 
-/// 공연장에서 확인할 수 있는 기능 목록.
+/// 공연장에서 확인할 수 있는 기능. 큰 아이콘과 짧은 이름만 보여 준다.
 struct VenueFeatureGrid: View {
     @Environment(AppEnvironment.self) private var environment
+    @Environment(\.dynamicTypeSize) private var typeSize
     var venue: Venue
 
     private struct Item: Identifiable {
         var id: String
         var title: LocalizedStringKey
-        var subtitle: LocalizedStringKey
+        var hint: LocalizedStringKey
         var symbol: String
         var route: VenueRoute
     }
 
     private var items: [Item] {
         [
-            Item(id: "seat", title: "3D 좌석 시야", subtitle: "휠체어석 눈높이에서 무대가 얼마나 보이는지", symbol: "eye", route: .seatView(venue.id)),
-            Item(id: "route", title: "문 안쪽 동선", subtitle: "출입문에서 좌석 구역까지 단계별 안내", symbol: "point.topleft.down.to.point.bottomright.curvepath", route: .route(venue.id)),
-            Item(id: "facilities", title: "편의시설", subtitle: "장애인 화장실, 엘리베이터, 수유실 위치", symbol: "toilet", route: .facilities(venue.id)),
-            Item(id: "evacuation", title: "비상 대피", subtitle: "좌석 구역별 대피 경로, 오프라인 열람", symbol: "figure.walk.departure", route: .evacuation(venue.id)),
-            Item(id: "parking", title: "주차", subtitle: "실시간 주차 현황과 혼잡 경향", symbol: "parkingsign.circle", route: .parking(venue.id)),
-            Item(id: "reports", title: "사용자 제보", subtitle: "동선 장애물과 고장 신고", symbol: "exclamationmark.bubble", route: .reports(venue.id)),
-            Item(id: "planner", title: "기획사 모드", subtitle: "무대 배치에 따른 휠체어석 시야 점수", symbol: "square.3.layers.3d", route: .planner(venue.id)),
+            Item(id: "seat", title: "좌석 시야", hint: "휠체어석 눈높이에서 무대가 얼마나 보이는지 3D로 봅니다.", symbol: "eye", route: .seatView(venue.id)),
+            Item(id: "route", title: "가는 길", hint: "출입문에서 좌석 구역까지 단계별로 안내합니다.", symbol: "point.topleft.down.to.point.bottomright.curvepath", route: .route(venue.id)),
+            Item(id: "ask", title: "AI에게 묻기", hint: "말하듯 물으면 확인된 정보만 골라서 답합니다.", symbol: "sparkles", route: .ask(venue.id)),
+            Item(id: "facilities", title: "편의시설", hint: "장애인 화장실, 엘리베이터, 수유실 위치를 봅니다.", symbol: "toilet", route: .facilities(venue.id)),
+            Item(id: "evacuation", title: "비상 대피", hint: "좌석 구역별 대피 경로를 봅니다. 오프라인에서도 열립니다.", symbol: "figure.walk.departure", route: .evacuation(venue.id)),
+            Item(id: "parking", title: "주차", hint: "실시간 주차 현황과 혼잡 경향을 봅니다.", symbol: "parkingsign.circle", route: .parking(venue.id)),
+            Item(id: "reports", title: "제보", hint: "동선 장애물과 고장을 신고하거나 확인합니다.", symbol: "exclamationmark.bubble", route: .reports(venue.id)),
+            Item(id: "planner", title: "기획사 모드", hint: "무대 배치에 따른 휠체어석 시야 점수를 계산합니다.", symbol: "square.3.layers.3d", route: .planner(venue.id)),
         ]
     }
 
     var body: some View {
-        VStack(spacing: 10) {
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2)
+        LazyVGrid(columns: columns, spacing: 12) {
             ForEach(items) { item in
                 NavigationLink(value: item.route) {
                     SolidCard(padding: 14) {
-                        HStack(spacing: 14) {
+                        VStack(spacing: 10) {
                             Image(systemName: item.symbol)
-                                .font(.title2)
+                                .font(.system(.largeTitle))
                                 .foregroundStyle(.tint)
-                                .frame(width: 44, height: 44)
+                                .frame(minHeight: 44)
                                 .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(item.title).font(.headline)
-                                Text(item.subtitle).font(.subheadline).foregroundStyle(Color.subtleText)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").foregroundStyle(.tertiary).accessibilityHidden(true)
+                            Text(item.title)
+                                .font(.headline)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
-                        .frame(minHeight: 44)
+                        .frame(maxWidth: .infinity, minHeight: 96)
                     }
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .combine)
+                .accessibilityHint(Text(item.hint))
                 .accessibilityIdentifier("feature.\(item.id)")
             }
         }

@@ -100,19 +100,13 @@ struct HomeView: View {
         Button {
             showMobility = true
         } label: {
-            GlassCard {
-                AdaptiveStack(spacing: 14) {
+            GlassCard(padding: 14) {
+                HStack(spacing: 14) {
                     Image(systemName: environment.mobility.symbolName)
                         .font(.title)
                         .frame(minWidth: 44, minHeight: 44)
                         .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("내 이동 유형").font(.subheadline).foregroundStyle(Color.subtleText)
-                        Text(environment.mobility.title).font(.title3.weight(.bold))
-                        Text("좌석까지 어떻게 가고, 그 자리에서 무엇이 보이는지 예매 전에 확인하세요.")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.subtleText)
-                    }
+                    Text(environment.mobility.title).font(.title3.weight(.bold))
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").foregroundStyle(Color.subtleText).accessibilityHidden(true)
                 }
@@ -120,13 +114,14 @@ struct HomeView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("내 이동 유형"))
+        .accessibilityValue(Text(environment.mobility.title))
         .accessibilityHint("이동 유형을 바꿉니다.")
         .accessibilityIdentifier("home.mobilityCard")
     }
 
     private var venueFilter: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(title: "공연장별로 보기")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     FilterChip(title: String(localized: "전체"), isSelected: model.venueFilter == nil) { model.venueFilter = nil }
@@ -150,10 +145,7 @@ struct HomeView: View {
                 .padding(.vertical, 40)
         } else {
             if model.weekOffset == 0 {
-                if model.today.isEmpty {
-                    SectionTitle(title: "오늘 공연")
-                    SolidCard { Text("오늘 날짜에 해당하는 공연이 현재 데이터에 없습니다.").font(.subheadline) }
-                } else {
+                if !model.today.isEmpty {
                     section(title: "오늘 공연", items: model.today)
                 }
             }
@@ -188,13 +180,13 @@ struct HomeView: View {
                 SolidCard {
                     VStack(alignment: .leading, spacing: 10) {
                         Label {
-                            Text("이 주에 해당하는 공연이 현재 데이터에 없습니다.").font(.subheadline)
+                            Text("이 주 공연 데이터 없음").font(.headline)
                         } icon: {
                             Image(systemName: "calendar.badge.exclamationmark").foregroundStyle(StatusTone.warning.color)
                         }
                         if model.hasAnyDatedPerformance {
                             Button { model.jumpToNearestWeekWithData() } label: {
-                                Label("공연이 있는 가장 가까운 주 보기", systemImage: "calendar.badge.clock")
+                                Label("공연 있는 주 보기", systemImage: "calendar.badge.clock")
                                     .frame(maxWidth: .infinity, minHeight: 44)
                             }
                             .buttonStyle(.bordered)
@@ -202,7 +194,7 @@ struct HomeView: View {
                         }
                         if model.weekOffset != 0 {
                             Button { model.weekOffset = 0 } label: {
-                                Label("이번 주로 돌아가기", systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity, minHeight: 44)
+                                Label("이번 주", systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity, minHeight: 44)
                             }
                             .buttonStyle(.bordered)
                         }
@@ -218,7 +210,7 @@ struct HomeView: View {
                 }
                 if model.weekOffset != 0 {
                     Button { model.weekOffset = 0 } label: {
-                        Label("이번 주로 돌아가기", systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity, minHeight: 44)
+                        Label("이번 주", systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.bordered)
                 }
@@ -329,23 +321,27 @@ struct PerformanceDetailView: View {
                     }
                 }
 
+                if let bookingMessage {
+                    SolidCard {
+                        Label {
+                            Text(verbatim: bookingMessage).font(.subheadline.weight(.semibold))
+                        } icon: {
+                            Image(systemName: "bell.badge").foregroundStyle(.tint)
+                        }
+                    }
+                    .accessibilityIdentifier("detail.bookingMessage")
+                }
+
                 if let venue {
-                    SectionTitle(title: "이 공연장에서 확인할 것", subtitle: "예매 전에 좌석 시야와 동선을 먼저 확인하세요.")
                     VenueFeatureGrid(venue: venue)
                 } else {
                     SolidCard {
                         Label {
-                            Text("이 공연 데이터에는 공연장 이름이 없어 공연장을 자동으로 연결하지 못했습니다. 공연장 탭에서 직접 선택해 주세요.")
-                                .font(.subheadline)
+                            Text("공연장 정보 없음. 공연장 탭에서 골라 주세요.").font(.subheadline)
                         } icon: {
                             Image(systemName: "questionmark.circle").foregroundStyle(StatusTone.info.color)
                         }
                     }
-                }
-
-                if let bookingMessage {
-                    SolidCard { Text(verbatim: bookingMessage).font(.subheadline) }
-                        .accessibilityIdentifier("detail.bookingMessage")
                 }
 
                 if let url = performance.detailURL {
@@ -359,7 +355,7 @@ struct PerformanceDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             BottomActionBar {
-                PrimaryActionButton(title: isBooked ? "예매 표시 해제" : "예매한 공연으로 표시",
+                PrimaryActionButton(title: isBooked ? "예매 표시 해제" : "예매했어요",
                                     systemImage: isBooked ? "bookmark.slash" : "bookmark",
                                     hint: "공연 당일에 주차 상황과 추천 도착 시각을 알려 드립니다.") {
                     Task { await toggleBooking() }
@@ -390,18 +386,18 @@ struct PerformanceDetailView: View {
         environment.shared.booked = summary
         WidgetRefresher.reload()
         let fireDate = await environment.notifications.scheduleDayOf(summary: summary)
-        var lines = [String(localized: "예매한 공연으로 표시했습니다.")]
+        var lines: [String] = []
         if let hour = summary.recommendedArrivalHour {
-            lines.append(String(localized: "주차 혼잡 이력 기준 추천 도착 시각: \(hour)시 이전"))
+            lines.append(String(localized: "추천 도착: \(hour)시 이전 (주차 혼잡 기록 기준)"))
         } else {
-            lines.append(String(localized: "이 요일의 주차 혼잡 기록이 부족해 추천 도착 시각은 계산하지 못했습니다."))
+            lines.append(String(localized: "추천 도착 시각: 기록 부족"))
         }
         if let fireDate {
             lines.append(String(localized: "알림 예약: \(fireDate.formatted(date: .abbreviated, time: .shortened))"))
         } else if performance.startDate == nil || (performance.startDate ?? .distantPast) < .now {
-            lines.append(String(localized: "공연일이 지났거나 날짜를 알 수 없어 당일 알림은 예약하지 않았습니다."))
+            lines.append(String(localized: "지난 공연이라 알림은 예약하지 않았습니다."))
         } else {
-            lines.append(String(localized: "알림 권한이 없어 당일 알림은 예약하지 못했습니다. 설정에서 알림을 허용해 주세요."))
+            lines.append(String(localized: "알림 권한이 없어 알림은 예약하지 못했습니다."))
         }
         bookingMessage = lines.joined(separator: "\n")
     }

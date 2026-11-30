@@ -98,8 +98,7 @@ struct SeatViewScreen: View {
     private var unavailable: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                EmptyNotice(systemImage: "cube.transparent", title: "3D 시야 준비 중",
-                            message: "이 공연장은 3D 모델이나 관람 위치 데이터가 아직 없어 평면도 기반 안내만 제공합니다.")
+                EmptyNotice(systemImage: "cube.transparent", title: "3D 시야 준비 중", message: "평면도 기반 안내만 제공합니다.")
                 if let seatFloor = venue.floors.first(where: { $0.planImage != nil }) {
                     PlanCanvas(imageName: seatFloor.planImage, aspect: seatFloor.planAspect ?? 1.4, markers: [],
                                summary: String(localized: "\(seatFloor.name.text()) 평면도"))
@@ -126,6 +125,10 @@ struct SeatViewScreen: View {
                 }
 
                 resultCard(model)
+                // 3D 화면과 같은 내용의 글 요약(글래스 카드 밖의 불투명 배경 위에 둔다).
+                Text(verbatim: model.summary)
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityIdentifier("seatView.summary")
 
                 SolidCard {
                     VStack(alignment: .leading, spacing: 6) {
@@ -145,10 +148,13 @@ struct SeatViewScreen: View {
                             }
                         }
                         if let viewpoint = model.viewpoint {
-                            if let note = viewpoint.note?.text(), !note.isEmpty {
-                                Text(verbatim: note).font(.footnote).foregroundStyle(Color.subtleText)
+                            HStack {
+                                VerificationBadge(verified: viewpoint.verified)
+                                Spacer(minLength: 0)
+                                if let note = viewpoint.note?.text(), !note.isEmpty {
+                                    InfoButton(title: "이 위치의 근거", lines: [note])
+                                }
                             }
-                            VerificationBadge(verified: viewpoint.verified)
                         }
                     }
                 }
@@ -169,7 +175,7 @@ struct SeatViewScreen: View {
         .safeAreaInset(edge: .bottom) {
             BottomActionBar {
                 NavigationLink(value: VenueRoute.route(venue.id)) {
-                    Label("이 좌석까지 가는 길 보기", systemImage: "point.topleft.down.to.point.bottomright.curvepath.fill")
+                    Label("이 자리까지 가는 길", systemImage: "point.topleft.down.to.point.bottomright.curvepath.fill")
                         .font(.headline)
                         .frame(maxWidth: .infinity, minHeight: 32)
                         .padding(.vertical, 6)
@@ -217,13 +223,11 @@ struct SeatViewScreen: View {
     private func resultCard(_ model: SeatViewModel) -> some View {
         GlassCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("무대 가시 비율").font(.subheadline.weight(.semibold)).foregroundStyle(Color.subtleText)
+                Label("무대가 보이는 정도", systemImage: "eye").font(.subheadline.weight(.semibold))
                 AdaptiveStack(spacing: 20, verticalAlignment: .top) {
-                    ratioColumn(title: "앉은 관객 기준", result: model.seatedResult, symbol: "figure.seated.side.right")
-                    ratioColumn(title: "앞줄 관객 기립 시", result: model.standingResult, symbol: "figure.stand")
+                    ratioColumn(title: "앞줄이 앉았을 때", result: model.seatedResult, symbol: "figure.seated.side.right")
+                    ratioColumn(title: "앞줄이 일어서면", result: model.standingResult, symbol: "figure.stand")
                 }
-                Text(verbatim: model.summary).font(.body.weight(.semibold))
-                    .accessibilityIdentifier("seatView.summary")
             }
         }
         .accessibilityElement(children: .combine)
