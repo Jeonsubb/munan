@@ -1,12 +1,73 @@
 {
  "venueId": "woori_art_hall",
  "modelFile": "woori_art_hall",
- "modelNote": null,
+ "modelNote": {
+  "ko": "3D 모델은 원본이 하나의 메시여서 좌석과 구조물이 완전히 나뉘어 있지 않습니다.",
+  "en": "The source model is a single mesh, so seats and structure are not fully separated."
+ },
  "hiddenNodes": [
   "roof"
  ],
- "stage": null,
- "viewpoints": [],
+ "stage": {
+  "center": [
+   11,
+   0.05,
+   0
+  ],
+  "widthM": 18,
+  "depthM": 14,
+  "heightM": 1.2,
+  "yawDeg": -90,
+  "verified": false,
+  "note": {
+   "ko": "무대 위치와 크기는 3D 모델의 무대 바닥에서 읽은 값입니다(오차 약 0.5m).",
+   "en": "Stage position and size were read from the stage floor in the 3D model (about 0.5 m error)."
+  }
+ },
+ "viewpoints": [
+  {
+   "id": "wc_left",
+   "zoneId": "wc_left",
+   "name": {
+    "ko": "휠체어석 A구역 쪽 (1층 맨 뒷줄)",
+    "en": "Wheelchair seats, section A side (last row, 1F)"
+   },
+   "floor": [
+    -11.0,
+    2.3,
+    -7.0
+   ],
+   "isWheelchair": true,
+   "frontRowDistanceM": 1.0,
+   "frontRowDropM": 0.25,
+   "verified": false,
+   "note": {
+    "ko": "공식 좌석배치도에는 1층 맨 뒷줄 양쪽(GATE 3~4 사이, GATE 5~6 사이)에 휠체어 기호가 6개씩 그려져 있습니다. 3D 모델 위의 좌표와 바닥 높이는 모델에서 읽어 추정한 값입니다(오차 약 0.3m).",
+    "en": "The official seating chart shows six wheelchair symbols on each side of the last 1F row (between Gates 3-4 and Gates 5-6). The model coordinates and floor height are estimates read from the 3D model (about 0.3 m error)."
+   }
+  },
+  {
+   "id": "wc_right",
+   "zoneId": "wc_right",
+   "name": {
+    "ko": "휠체어석 C구역 쪽 (1층 맨 뒷줄)",
+    "en": "Wheelchair seats, section C side (last row, 1F)"
+   },
+   "floor": [
+    -11.0,
+    2.3,
+    7.0
+   ],
+   "isWheelchair": true,
+   "frontRowDistanceM": 1.0,
+   "frontRowDropM": 0.25,
+   "verified": false,
+   "note": {
+    "ko": "공식 좌석배치도에는 1층 맨 뒷줄 양쪽(GATE 3~4 사이, GATE 5~6 사이)에 휠체어 기호가 6개씩 그려져 있습니다. 3D 모델 위의 좌표와 바닥 높이는 모델에서 읽어 추정한 값입니다(오차 약 0.3m).",
+    "en": "The official seating chart shows six wheelchair symbols on each side of the last 1F row (between Gates 3-4 and Gates 5-6). The model coordinates and floor height are estimates read from the 3D model (about 0.3 m error)."
+   }
+  }
+ ],
  "planWidthMeters": null,
  "planWidthNote": null,
  "topView": {

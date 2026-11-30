@@ -175,11 +175,15 @@ enum RoutePlanner {
         var base = distance(of: link, a: a, b: b, options: options).value ?? relativeLength(a: a, b: b, options: options)
         if link.kind == .elevator { base = max(base, 30) }
         var multiplier = 1.0
-        if isStairs { multiplier *= 6 }                       // 보행 보조: 마지막 대안
+        var penalty = 0.0
+        if isStairs {                                          // 보행 보조: 다른 길이 없을 때만 쓰는 마지막 대안
+            multiplier *= 10
+            penalty = 300
+        }
         if link.stepFree == nil { multiplier *= 1.6 }          // 무계단 여부 미확인 구간은 불리하게
         if !link.verified { multiplier *= 1.15 }
         if link.kind == .ramp && mobility == .manualWheelchair { multiplier *= 1.3 }
-        return max(base, 1) * multiplier
+        return max(base, 1) * multiplier + penalty
     }
 
     static func distance(of link: VenueLink, a: VenuePlace, b: VenuePlace, options: Options) -> (value: Double?, estimated: Bool) {

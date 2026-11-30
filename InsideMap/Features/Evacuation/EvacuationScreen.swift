@@ -28,16 +28,14 @@ struct EvacuationScreen: View {
                 caution
                 if zones.count > 1 {
                     SolidCard {
-                        Picker(selection: Binding(get: { zone?.id }, set: { zoneID = $0 })) {
-                            ForEach(zones) { zone in
-                                Text(verbatim: zone.name.text()).tag(String?.some(zone.id))
+                        PickerRow(title: "좌석 구역", systemImage: "figure.roll") {
+                            Picker("좌석 구역", selection: Binding(get: { zone?.id }, set: { zoneID = $0 })) {
+                                ForEach(zones) { zone in
+                                    Text(verbatim: zone.name.text()).tag(String?.some(zone.id))
+                                }
                             }
-                        } label: {
-                            Label("좌석 구역", systemImage: "figure.roll")
+                            .accessibilityIdentifier("evacuation.zonePicker")
                         }
-                        .pickerStyle(.menu)
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("evacuation.zonePicker")
                     }
                 } else if let zone {
                     SectionTitle(title: "좌석 구역", subtitle: nil)

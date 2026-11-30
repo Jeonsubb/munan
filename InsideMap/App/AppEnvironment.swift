@@ -46,7 +46,11 @@ final class AppEnvironment {
         notifications = NotificationScheduler()
         shared = SharedStore(appGroupID: config.appGroupID)
         mobility = UserDefaults.standard.string(forKey: Self.mobilityKey).flatMap(MobilityType.init(rawValue:)) ?? .manualWheelchair
-        hasChosenMobility = UserDefaults.standard.bool(forKey: Self.chosenKey)
+        hasChosenMobility = launch.skipOnboarding || UserDefaults.standard.bool(forKey: Self.chosenKey)
+        if let raw = launch.initialRoute.flatMap({ $0.split(separator: ":").count > 2 ? String($0.split(separator: ":")[2]) : nil }),
+           let type = MobilityType(rawValue: raw) {
+            mobility = type
+        }
     }
 
     func venue(_ id: String?) -> Venue? {
@@ -61,12 +65,23 @@ struct LaunchOptions: Sendable {
     var resetState = false
     var forceSampleData = false
     var forceOpaqueSurfaces = false
+    var skipOnboarding = false
+    /// "-UITestRoute seatView:kspo_dome"처럼 지정하면 해당 화면을 바로 연다(화면 점검용).
+    var initialRoute: String?
+    var initialTab: String?
 
     static var current: LaunchOptions {
         let arguments = ProcessInfo.processInfo.arguments
+        func value(after flag: String) -> String? {
+            guard let index = arguments.firstIndex(of: flag), arguments.indices.contains(index + 1) else { return nil }
+            return arguments[index + 1]
+        }
         return LaunchOptions(inMemoryStore: arguments.contains("-UITestInMemoryStore"),
                              resetState: arguments.contains("-UITestResetState"),
                              forceSampleData: arguments.contains("-UITestForceSampleData"),
-                             forceOpaqueSurfaces: arguments.contains("-UITestReduceTransparency"))
+                             forceOpaqueSurfaces: arguments.contains("-UITestReduceTransparency"),
+                             skipOnboarding: arguments.contains("-UITestSkipOnboarding"),
+                             initialRoute: value(after: "-UITestRoute"),
+                             initialTab: value(after: "-UITestTab"))
     }
 }

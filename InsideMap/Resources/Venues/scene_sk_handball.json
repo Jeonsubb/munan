@@ -1,12 +1,73 @@
 {
  "venueId": "sk_handball",
  "modelFile": "sk_handball",
- "modelNote": null,
+ "modelNote": {
+  "ko": "3D 모델에는 무대가 없고, 바닥 객석(수납식 관람석)은 일부만 표현되어 있습니다. 난간은 단순화 과정에서 모양이 바뀌어 실제보다 시야를 더 가릴 수 있습니다.",
+  "en": "The 3D model has no stage and only partly shows the retractable floor seating. Railings were distorted by simplification and may block more of the view than in reality."
+ },
  "hiddenNodes": [
   "roof"
  ],
- "stage": null,
- "viewpoints": [],
+ "stage": {
+  "center": [
+   -18,
+   0,
+   0
+  ],
+  "widthM": 30,
+  "depthM": 18,
+  "heightM": 1.5,
+  "yawDeg": 90,
+  "verified": false,
+  "note": {
+   "ko": "무대 크기 30m×18m는 기관이 공개한 무대설치구간 도면의 치수입니다. 놓이는 위치와 높이 1.5m는 가정값이며 기획사 모드에서 바꿀 수 있습니다.",
+   "en": "The 30 m x 18 m stage size comes from the official stage-area drawing. Its position and the 1.5 m height are assumptions and can be changed in planner mode."
+  }
+ },
+ "viewpoints": [
+  {
+   "id": "ref_stand_front",
+   "zoneId": null,
+   "name": {
+    "ko": "고정석 앞 통로, 무대 맞은편 (참고 위치)",
+    "en": "Front walkway of fixed stand, opposite the stage (reference)"
+   },
+   "floor": [
+    32.0,
+    3.43,
+    0
+   ],
+   "isWheelchair": false,
+   "frontRowDistanceM": null,
+   "frontRowDropM": null,
+   "verified": false,
+   "note": {
+    "ko": "이 공연장의 공식 자료에는 휠체어석 위치가 없습니다. 3D 모델에서 고른 참고 위치이며 실제 휠체어석 위치가 아닙니다.",
+    "en": "Official sources for this venue do not show wheelchair seat locations. This is a reference position chosen on the 3D model, not an actual wheelchair seat."
+   }
+  },
+  {
+   "id": "ref_floor_rear",
+   "zoneId": null,
+   "name": {
+    "ko": "바닥 뒤쪽 (참고 위치)",
+    "en": "Rear of arena floor (reference)"
+   },
+   "floor": [
+    22,
+    0,
+    0
+   ],
+   "isWheelchair": false,
+   "frontRowDistanceM": null,
+   "frontRowDropM": null,
+   "verified": false,
+   "note": {
+    "ko": "이 공연장의 공식 자료에는 휠체어석 위치가 없습니다. 3D 모델에서 고른 참고 위치이며 실제 휠체어석 위치가 아닙니다.",
+    "en": "Official sources for this venue do not show wheelchair seat locations. This is a reference position chosen on the 3D model, not an actual wheelchair seat."
+   }
+  }
+ ],
  "planWidthMeters": null,
  "planWidthNote": null,
  "topView": {

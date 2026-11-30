@@ -1,12 +1,73 @@
 {
  "venueId": "lawn_88",
  "modelFile": "lawn_88",
- "modelNote": null,
+ "modelNote": {
+  "ko": "야외 잔디마당입니다. 모델에는 좌석이 없고 잔디 지형과 중앙 원형 바닥만 있습니다.",
+  "en": "Outdoor lawn. The model has no seats, only the lawn terrain and a central circular floor."
+ },
  "hiddenNodes": [
   "roof"
  ],
- "stage": null,
- "viewpoints": [],
+ "stage": {
+  "center": [
+   0,
+   0.15,
+   2.3
+  ],
+  "widthM": 13,
+  "depthM": 13,
+  "heightM": 0.95,
+  "yawDeg": 0,
+  "verified": false,
+  "note": {
+   "ko": "중앙 원형 바닥을 무대로 가정했습니다. 이 바닥이 무대인지는 공식 자료로 확인하지 못했고, 실제 공연에서는 임시 무대를 세웁니다.",
+   "en": "The central circular floor is assumed to be the stage. This is not confirmed by official sources; shows build temporary stages."
+  }
+ },
+ "viewpoints": [
+  {
+   "id": "ref_lawn_near",
+   "zoneId": null,
+   "name": {
+    "ko": "잔디 앞쪽 (참고 위치)",
+    "en": "Front lawn (reference)"
+   },
+   "floor": [
+    0,
+    0.47,
+    20
+   ],
+   "isWheelchair": false,
+   "frontRowDistanceM": 1.0,
+   "frontRowDropM": 0.05,
+   "verified": false,
+   "note": {
+    "ko": "이 공연장의 공식 자료에는 휠체어석 위치가 없습니다. 3D 모델에서 고른 참고 위치이며 실제 휠체어석 위치가 아닙니다.",
+    "en": "Official sources for this venue do not show wheelchair seat locations. This is a reference position chosen on the 3D model, not an actual wheelchair seat."
+   }
+  },
+  {
+   "id": "ref_lawn_far",
+   "zoneId": null,
+   "name": {
+    "ko": "잔디 뒤쪽 (참고 위치)",
+    "en": "Rear lawn (reference)"
+   },
+   "floor": [
+    0,
+    0.8,
+    30
+   ],
+   "isWheelchair": false,
+   "frontRowDistanceM": 1.0,
+   "frontRowDropM": 0.02,
+   "verified": false,
+   "note": {
+    "ko": "이 공연장의 공식 자료에는 휠체어석 위치가 없습니다. 3D 모델에서 고른 참고 위치이며 실제 휠체어석 위치가 아닙니다.",
+    "en": "Official sources for this venue do not show wheelchair seat locations. This is a reference position chosen on the 3D model, not an actual wheelchair seat."
+   }
+  }
+ ],
  "planWidthMeters": null,
  "planWidthNote": null,
  "topView": {

@@ -228,16 +228,14 @@ struct PlannerScreen: View {
         @Bindable var model = model
         return SolidCard {
             VStack(alignment: .leading, spacing: 10) {
-                Picker(selection: $model.selectedID) {
-                    ForEach(model.objects) { object in
-                        Text(verbatim: model.name(of: object)).tag(String?.some(object.id))
+                PickerRow(title: "편집할 물체", systemImage: "hand.tap") {
+                    Picker("편집할 물체", selection: $model.selectedID) {
+                        ForEach(model.objects) { object in
+                            Text(verbatim: model.name(of: object)).tag(String?.some(object.id))
+                        }
                     }
-                } label: {
-                    Label("편집할 물체", systemImage: "hand.tap")
+                    .accessibilityIdentifier("planner.objectPicker")
                 }
-                .pickerStyle(.menu)
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("planner.objectPicker")
                 AdaptiveStack(spacing: 10) {
                     Button { model.add(.screen) } label: {
                         Label("스크린 추가", systemImage: "plus.rectangle.on.rectangle").frame(maxWidth: .infinity, minHeight: 44)

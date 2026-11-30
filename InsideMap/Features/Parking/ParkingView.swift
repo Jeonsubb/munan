@@ -174,7 +174,7 @@ struct ParkingView: View {
 
     private var venuePicker: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(title: "목적 공연장", subtitle: "공연장과 가까운 순으로 주차장을 정렬합니다.")
+            SectionTitle(title: "목적 공연장", subtitle: "공식 주차 안내에서 이 공연장과 함께 적힌 주차장을 먼저 보여 줍니다.")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(environment.venues.venues) { venue in
@@ -212,23 +212,23 @@ struct ParkingView: View {
             SectionTitle(title: "요일·시간대별 혼잡 경향", subtitle: "주차장 혼잡도 정보에 기록된 등급의 횟수입니다.")
             SolidCard {
                 VStack(alignment: .leading, spacing: 14) {
-                    Picker("요일", selection: $model.weekday) {
-                        ForEach(1...7, id: \.self) { day in
-                            Text(verbatim: Self.weekdayName(day)).tag(day)
+                    PickerRow(title: "요일", systemImage: "calendar") {
+                        Picker("요일", selection: $model.weekday) {
+                            ForEach(1...7, id: \.self) { day in
+                                Text(verbatim: Self.weekdayName(day)).tag(day)
+                            }
                         }
+                        .accessibilityIdentifier("parking.weekdayPicker")
                     }
-                    .pickerStyle(.menu)
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("parking.weekdayPicker")
-
-                    Picker("주차구역", selection: $model.lotFilter) {
-                        Text("전체 주차구역").tag(String?.none)
-                        ForEach(model.lots, id: \.self) { lot in
-                            Text(verbatim: lot).tag(String?.some(lot))
+                    PickerRow(title: "주차구역", systemImage: "parkingsign") {
+                        Picker("주차구역", selection: $model.lotFilter) {
+                            Text("전체 주차구역").tag(String?.none)
+                            ForEach(model.lots, id: \.self) { lot in
+                                Text(verbatim: lot).tag(String?.some(lot))
+                            }
                         }
+                        .accessibilityIdentifier("parking.lotPicker")
                     }
-                    .pickerStyle(.menu)
-                    .frame(minHeight: 44)
 
                     if model.dayBuckets.isEmpty {
                         Text("선택한 요일에는 혼잡도 기록이 없습니다.").font(.subheadline).foregroundStyle(.secondary)

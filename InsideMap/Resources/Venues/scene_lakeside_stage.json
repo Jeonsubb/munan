@@ -1,12 +1,73 @@
 {
  "venueId": "lakeside_stage",
  "modelFile": "lakeside_stage",
- "modelNote": null,
+ "modelNote": {
+  "ko": "야외 공연장입니다. 원형 바닥과 돌 벤치 객석이 모델에 들어 있습니다.",
+  "en": "Outdoor venue. The model includes the circular floor and stone bench seating."
+ },
  "hiddenNodes": [
   "roof"
  ],
- "stage": null,
- "viewpoints": [],
+ "stage": {
+  "center": [
+   -0.9,
+   0,
+   -4.5
+  ],
+  "widthM": 13,
+  "depthM": 13,
+  "heightM": 0.24,
+  "yawDeg": 0,
+  "verified": false,
+  "note": {
+   "ko": "3D 모델의 원형 바닥(반지름 약 9.4m)을 무대로 보았습니다. 실제 공연에서는 임시 무대를 따로 세울 수 있습니다.",
+   "en": "The circular floor in the model (about 9.4 m radius) is treated as the stage. Shows may build a temporary stage instead."
+  }
+ },
+ "viewpoints": [
+  {
+   "id": "ref_terrace",
+   "zoneId": null,
+   "name": {
+    "ko": "객석 위쪽 평지 (참고 위치)",
+    "en": "Flat terrace above the benches (reference)"
+   },
+   "floor": [
+    -0.9,
+    2.32,
+    16
+   ],
+   "isWheelchair": false,
+   "frontRowDistanceM": 2.0,
+   "frontRowDropM": 0.8,
+   "verified": false,
+   "note": {
+    "ko": "이 공연장의 공식 자료에는 휠체어석 위치가 없습니다. 3D 모델에서 고른 참고 위치이며 실제 휠체어석 위치가 아닙니다.",
+    "en": "Official sources for this venue do not show wheelchair seat locations. This is a reference position chosen on the 3D model, not an actual wheelchair seat."
+   }
+  },
+  {
+   "id": "ref_front",
+   "zoneId": null,
+   "name": {
+    "ko": "무대 앞 평지 (참고 위치)",
+    "en": "Flat area in front of the stage (reference)"
+   },
+   "floor": [
+    -0.9,
+    0,
+    6.6
+   ],
+   "isWheelchair": false,
+   "frontRowDistanceM": null,
+   "frontRowDropM": null,
+   "verified": false,
+   "note": {
+    "ko": "이 공연장의 공식 자료에는 휠체어석 위치가 없습니다. 3D 모델에서 고른 참고 위치이며 실제 휠체어석 위치가 아닙니다.",
+    "en": "Official sources for this venue do not show wheelchair seat locations. This is a reference position chosen on the 3D model, not an actual wheelchair seat."
+   }
+  }
+ ],
  "planWidthMeters": null,
  "planWidthNote": null,
  "topView": {

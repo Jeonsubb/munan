@@ -295,6 +295,27 @@ struct AdaptiveStack<Content: View>: View {
     }
 }
 
+/// 이름표와 메뉴형 선택기를 한 줄(큰 글씨에서는 두 줄)에 놓는다.
+struct PickerRow<Content: View>: View {
+    var title: LocalizedStringKey
+    var systemImage: String
+    @ViewBuilder var picker: Content
+
+    var body: some View {
+        AdaptiveStack(spacing: 8) {
+            Label(title, systemImage: systemImage)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            Spacer(minLength: 0)
+            picker
+                .pickerStyle(.menu)
+                .labelsHidden()
+        }
+        .frame(minHeight: 44)
+    }
+}
+
 struct SectionTitle: View {
     var title: LocalizedStringKey
     var subtitle: LocalizedStringKey?

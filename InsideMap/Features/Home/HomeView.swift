@@ -16,6 +16,9 @@ final class HomeViewModel {
         isLoading = false
     }
 
+    /// 0이면 이번 주, -1이면 지난주
+    var weekOffset = 0
+
     private var filtered: [Performance] {
         let all = loaded?.value ?? []
         guard let venueFilter else { return all }
@@ -27,20 +30,39 @@ final class HomeViewModel {
         return filtered.filter { $0.isOngoing(on: day) }
     }
 
-    var thisWeek: [Performance] {
+    /// 선택한 주의 월요일과 일요일
+    var weekRange: (start: Date, end: Date) {
         let calendar = Calendar.seoul
-        let day = now()
-        guard let end = calendar.date(byAdding: .day, value: 7, to: day),
-              let tomorrow = calendar.date(byAdding: .day, value: 1, to: day) else { return [] }
-        let todayIDs = Set(today.map(\.id))
-        return filtered.filter { $0.overlaps(from: tomorrow, to: end) && !todayIDs.contains($0.id) }
+        let base = calendar.date(byAdding: .weekOfYear, value: weekOffset, to: now()) ?? now()
+        let start = calendar.dateInterval(of: .weekOfYear, for: base)?.start ?? calendar.startOfDay(for: base)
+        let end = calendar.date(byAdding: .day, value: 6, to: start) ?? start
+        return (start, end)
+    }
+
+    var week: [Performance] {
+        let range = weekRange
+        return filtered.filter { $0.overlaps(from: range.start, to: range.end) }
             .sorted { ($0.startDate ?? .distantFuture) < ($1.startDate ?? .distantFuture) }
     }
 
-    /// 오늘과 이번 주에 해당하는 공연이 데이터에 없을 때 보여 주는 최근 공연.
-    var recent: [Performance] { Array(filtered.prefix(40)) }
+    var weekTitle: String {
+        let range = weekRange
+        let format = Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: Calendar.seoul.timeZone)
+        return "\(range.start.formatted(format)) ~ \(range.end.formatted(format))"
+    }
 
-    var hasCurrent: Bool { !today.isEmpty || !thisWeek.isEmpty }
+    /// 데이터에 공연이 들어 있는 주 가운데 오늘과 가장 가까운 주로 옮긴다.
+    func jumpToNearestWeekWithData() {
+        let calendar = Calendar.seoul
+        let today = now()
+        let candidates = filtered.compactMap(\.startDate)
+        guard let nearest = candidates.min(by: { abs($0.timeIntervalSince(today)) < abs($1.timeIntervalSince(today)) }),
+              let thisWeek = calendar.dateInterval(of: .weekOfYear, for: today)?.start,
+              let thatWeek = calendar.dateInterval(of: .weekOfYear, for: nearest)?.start else { return }
+        weekOffset = calendar.dateComponents([.weekOfYear], from: thisWeek, to: thatWeek).weekOfYear ?? 0
+    }
+
+    var hasAnyDatedPerformance: Bool { filtered.contains { $0.startDate != nil } }
 }
 
 struct HomeView: View {
@@ -126,27 +148,80 @@ struct HomeView: View {
             ProgressView("공연 정보를 불러오는 중입니다.")
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 40)
-        } else if model.hasCurrent {
-            if !model.today.isEmpty {
-                section(title: "오늘 공연", items: model.today)
-            }
-            if !model.thisWeek.isEmpty {
-                section(title: "이번 주 공연", items: model.thisWeek)
-            }
         } else {
-            SolidCard {
-                Label {
-                    Text("오늘과 이번 주에 해당하는 공연이 현재 데이터에 없습니다. 데이터에 들어 있는 최근 공연을 보여 드립니다.")
-                        .font(.subheadline)
-                } icon: {
-                    Image(systemName: "calendar.badge.exclamationmark").foregroundStyle(StatusTone.warning.color)
+            if model.weekOffset == 0 {
+                if model.today.isEmpty {
+                    SectionTitle(title: "오늘 공연")
+                    SolidCard { Text("오늘 날짜에 해당하는 공연이 현재 데이터에 없습니다.").font(.subheadline) }
+                } else {
+                    section(title: "오늘 공연", items: model.today)
                 }
             }
-            if model.recent.isEmpty {
-                EmptyNotice(systemImage: "music.note.list", title: "표시할 공연이 없습니다",
-                            message: "다른 공연장을 선택하거나 전체 보기를 눌러 보세요.")
+            weekSection
+        }
+    }
+
+    private var weekSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(title: model.weekOffset == 0 ? "이번 주 공연" : "주간 공연")
+            SolidCard(padding: 8) {
+                HStack(spacing: 4) {
+                    Button { model.weekOffset -= 1 } label: {
+                        Image(systemName: "chevron.left").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(Text("이전 주"))
+                    .accessibilityIdentifier("home.week.previous")
+                    Text(verbatim: model.weekTitle)
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .frame(maxWidth: .infinity)
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("home.week.title")
+                    Button { model.weekOffset += 1 } label: {
+                        Image(systemName: "chevron.right").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(Text("다음 주"))
+                    .accessibilityIdentifier("home.week.next")
+                }
+            }
+            .sensoryFeedback(.selection, trigger: model.weekOffset)
+            if model.week.isEmpty {
+                SolidCard {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label {
+                            Text("이 주에 해당하는 공연이 현재 데이터에 없습니다.").font(.subheadline)
+                        } icon: {
+                            Image(systemName: "calendar.badge.exclamationmark").foregroundStyle(StatusTone.warning.color)
+                        }
+                        if model.hasAnyDatedPerformance {
+                            Button { model.jumpToNearestWeekWithData() } label: {
+                                Label("공연이 있는 가장 가까운 주 보기", systemImage: "calendar.badge.clock")
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                            }
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("home.week.jump")
+                        }
+                        if model.weekOffset != 0 {
+                            Button { model.weekOffset = 0 } label: {
+                                Label("이번 주로 돌아가기", systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity, minHeight: 44)
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                    }
+                }
             } else {
-                section(title: "최근 공연", items: model.recent)
+                ForEach(model.week) { performance in
+                    NavigationLink(value: performance) {
+                        PerformanceRow(performance: performance, venueName: environment.venue(performance.venueID)?.name.text())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("home.performance.\(performance.id)")
+                }
+                if model.weekOffset != 0 {
+                    Button { model.weekOffset = 0 } label: {
+                        Label("이번 주로 돌아가기", systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                }
             }
         }
     }

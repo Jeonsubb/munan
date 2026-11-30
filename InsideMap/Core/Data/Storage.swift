@@ -84,10 +84,18 @@ enum AppStorageSchema {
     @MainActor
     static func makeContainer(inMemory: Bool = false) -> ModelContainer {
         let schema = Schema(models)
-        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)
-        if let container = try? ModelContainer(for: schema, configurations: [configuration]) { return container }
+        if !inMemory {
+            // App Group 권한이 있으면 SwiftData가 기본 저장 위치를 공유 컨테이너로 잡는다.
+            // 캐시와 개인 설정은 앱 전용 영역에 두어야 하므로 저장 위치를 직접 지정한다.
+            let directory = URL.applicationSupportDirectory
+            try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let configuration = ModelConfiguration("InsideMap", schema: schema, url: directory.appending(path: "InsideMap.store"),
+                                                   allowsSave: true, cloudKitDatabase: .none)
+            if let container = try? ModelContainer(for: schema, configurations: [configuration]) { return container }
+        }
         // 저장소를 열 수 없으면(스키마 변경 등) 메모리 저장소로 대체해 앱이 멈추지 않게 한다.
-        let fallback = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+        let fallback = ModelConfiguration("InsideMapMemory", schema: schema, isStoredInMemoryOnly: true, allowsSave: true,
+                                          groupContainer: .none, cloudKitDatabase: .none)
         // swiftlint:disable:next force_try
         return try! ModelContainer(for: schema, configurations: [fallback])
     }

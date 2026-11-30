@@ -133,37 +133,34 @@ struct RouteScreen: View {
     private var selectors: some View {
         SolidCard {
             VStack(alignment: .leading, spacing: 4) {
-                Picker(selection: $originID) {
-                    Text("선택 안 함").tag(String?.none)
-                    ForEach(park.points) { point in
-                        Text(verbatim: point.name.text()).tag(String?.some(point.id))
+                PickerRow(title: "출발지", systemImage: "location") {
+                    Picker("출발지", selection: $originID) {
+                        Text("선택 안 함").tag(String?.none)
+                        ForEach(park.points) { point in
+                            Text(verbatim: point.name.text()).tag(String?.some(point.id))
+                        }
                     }
-                } label: {
-                    Label("출발지", systemImage: "location")
+                    .accessibilityIdentifier("route.originPicker")
                 }
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("route.originPicker")
                 Divider()
-                Picker(selection: $gateID) {
-                    Text("가장 적합한 문 자동 선택").tag(String?.none)
-                    ForEach(gates) { gate in
-                        Text(verbatim: gate.name.text()).tag(String?.some(gate.id))
+                PickerRow(title: "출입문", systemImage: "door.left.hand.open") {
+                    Picker("출입문", selection: $gateID) {
+                        Text("가장 적합한 문 자동 선택").tag(String?.none)
+                        ForEach(gates) { gate in
+                            Text(verbatim: "\(venue.floor(gate.floor)?.name.text() ?? "") \(gate.name.text())").tag(String?.some(gate.id))
+                        }
                     }
-                } label: {
-                    Label("출입문", systemImage: "door.left.hand.open")
+                    .accessibilityIdentifier("route.gatePicker")
                 }
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("route.gatePicker")
                 Divider()
-                Picker(selection: Binding(get: { zone?.id }, set: { zoneID = $0 })) {
-                    ForEach(venue.seatZones) { zone in
-                        Text(verbatim: zone.name.text()).tag(String?.some(zone.id))
+                PickerRow(title: "좌석 구역", systemImage: "figure.roll") {
+                    Picker("좌석 구역", selection: Binding(get: { zone?.id }, set: { zoneID = $0 })) {
+                        ForEach(venue.seatZones) { zone in
+                            Text(verbatim: zone.name.text()).tag(String?.some(zone.id))
+                        }
                     }
-                } label: {
-                    Label("좌석 구역", systemImage: "figure.roll")
+                    .accessibilityIdentifier("route.zonePicker")
                 }
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("route.zonePicker")
                 if let zone {
                     Divider()
                     favoriteButton(zone)
@@ -173,7 +170,6 @@ struct RouteScreen: View {
                     if !zone.verified { InfoBadge(kind: .needsCheck).padding(.top, 4) }
                 }
             }
-            .pickerStyle(.menu)
         }
     }
 

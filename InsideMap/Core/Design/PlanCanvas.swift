@@ -22,7 +22,9 @@ struct PlanCanvas: View {
     /// 경로를 이루는 좌표 묶음(층이 바뀌면 묶음이 나뉜다)
     var paths: [[PlanPoint]] = []
     var summary: String
-    @State private var zoom: CGFloat = 1
+    /// 평면도 이미지에서 건물이 차지하는 부분이 작을 때 처음부터 확대해서 보여 준다.
+    var initialZoom: CGFloat = 2
+    @State private var zoom: CGFloat?
     @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
@@ -30,6 +32,7 @@ struct PlanCanvas: View {
             GeometryReader { proxy in
                 let baseWidth = proxy.size.width
                 let baseHeight = baseWidth / max(aspect, 0.1)
+                let zoom = zoom ?? initialZoom
                 ScrollView([.horizontal, .vertical], showsIndicators: true) {
                     ZStack(alignment: .topLeading) {
                         planImage
@@ -42,6 +45,7 @@ struct PlanCanvas: View {
                     }
                     .frame(width: baseWidth * zoom, height: baseHeight * zoom)
                 }
+                .defaultScrollAnchor(.center)
                 .frame(width: proxy.size.width, height: min(baseHeight, proxy.size.height))
                 .background(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -54,15 +58,15 @@ struct PlanCanvas: View {
             .accessibilityAddTraits(.isImage)
 
             HStack(spacing: 10) {
-                Button { withAnimation(nil) { zoom = max(1, zoom - 0.5) } } label: {
+                Button { zoom = max(1, (zoom ?? initialZoom) - 0.5) } label: {
                     Image(systemName: "minus.magnifyingglass").frame(width: 44, height: 44)
                 }
-                .disabled(zoom <= 1)
+                .disabled((zoom ?? initialZoom) <= 1)
                 .accessibilityLabel(Text("평면도 축소"))
-                Button { withAnimation(nil) { zoom = min(4, zoom + 0.5) } } label: {
+                Button { zoom = min(5, (zoom ?? initialZoom) + 0.5) } label: {
                     Image(systemName: "plus.magnifyingglass").frame(width: 44, height: 44)
                 }
-                .disabled(zoom >= 4)
+                .disabled((zoom ?? initialZoom) >= 5)
                 .accessibilityLabel(Text("평면도 확대"))
             }
             .buttonStyle(.bordered)
@@ -114,14 +118,14 @@ private struct MarkerView: View {
         ZStack {
             Circle()
                 .fill(Color.white)
-                .frame(width: marker.highlighted ? 34 : 26, height: marker.highlighted ? 34 : 26)
+                .frame(width: marker.highlighted ? 30 : 20, height: marker.highlighted ? 30 : 20)
             Circle()
                 .strokeBorder(Color.black, lineWidth: marker.highlighted ? 3 : 1.5)
-                .frame(width: marker.highlighted ? 34 : 26, height: marker.highlighted ? 34 : 26)
+                .frame(width: marker.highlighted ? 30 : 20, height: marker.highlighted ? 30 : 20)
             if let order = marker.order {
-                Text("\(order)").font(.system(size: 14, weight: .heavy, design: .rounded)).foregroundStyle(Color.black)
+                Text("\(order)").font(.system(size: 12, weight: .heavy, design: .rounded)).foregroundStyle(Color.black)
             } else {
-                Image(systemName: marker.symbol).font(.system(size: 12, weight: .bold)).foregroundStyle(Color.black)
+                Image(systemName: marker.symbol).font(.system(size: 9, weight: .bold)).foregroundStyle(Color.black)
             }
         }
         .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
