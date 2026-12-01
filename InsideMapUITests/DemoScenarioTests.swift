@@ -42,6 +42,21 @@ final class DemoScenarioTests: XCTestCase {
         }
         // 스크롤이 멈추기 전에 누르면 누름이 스크롤 정지로 처리되어 버튼이 눌리지 않는다.
         if swipes > 0 { Thread.sleep(forTimeInterval: 0.5) }
+        // 기능 타일이 하단 고정 버튼이나 탭 막대에 가려져 있으면, 가려지지 않는 높이까지 조금씩 올린다.
+        if identifier.hasPrefix("feature.") {
+            var moves = 0
+            while target.frame.maxY > app.frame.height - 270 && moves < 5 {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.32)))
+                moves += 1
+            }
+            while target.frame.minY < 120 && moves < 8 {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+                moves += 1
+            }
+            if moves > 0 { Thread.sleep(forTimeInterval: 0.5) }
+        }
         target.tap()
     }
 
