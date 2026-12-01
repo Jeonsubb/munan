@@ -125,10 +125,6 @@ struct SeatViewScreen: View {
                 }
 
                 resultCard(model)
-                // 3D 화면과 같은 내용의 글 요약(글래스 카드 밖의 불투명 배경 위에 둔다).
-                Text(verbatim: model.summary)
-                    .font(.subheadline.weight(.semibold))
-                    .accessibilityIdentifier("seatView.summary")
 
                 SolidCard {
                     VStack(alignment: .leading, spacing: 6) {
@@ -221,7 +217,7 @@ struct SeatViewScreen: View {
     }
 
     private func resultCard(_ model: SeatViewModel) -> some View {
-        GlassCard {
+        SolidCard {
             VStack(alignment: .leading, spacing: 12) {
                 Label("무대가 보이는 정도", systemImage: "eye").font(.subheadline.weight(.semibold))
                 AdaptiveStack(spacing: 20, verticalAlignment: .top) {
@@ -230,7 +226,10 @@ struct SeatViewScreen: View {
                 }
             }
         }
-        .accessibilityElement(children: .combine)
+        // 숫자 두 개를 한 문장으로 묶어 읽어 준다(3D 화면과 같은 내용의 글 요약).
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: model.summary))
+        .accessibilityIdentifier("seatView.summary")
     }
 
     private func ratioColumn(title: LocalizedStringKey, result: SightlineResult?, symbol: String) -> some View {

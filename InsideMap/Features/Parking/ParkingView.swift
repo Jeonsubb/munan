@@ -299,21 +299,23 @@ private struct LotRow: View {
     var body: some View {
         SolidCard(padding: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .top) {
-                    Text(verbatim: suggestion.lot.name.text().isEmpty ? suggestion.lot.id : suggestion.lot.name.text())
-                        .font(.headline)
+                HStack(alignment: .center) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: suggestion.lot.name.text().isEmpty ? suggestion.lot.id : suggestion.lot.name.text())
+                            .font(.headline)
+                        FlowLayout(spacing: 8) {
+                            if suggestion.isOfficialNearest {
+                                InfoBadge(kind: .verified, title: "가장 가까움 (공식 안내)")
+                            } else if suggestion.isListedForVenue {
+                                InfoBadge(kind: .verified, title: "이 공연장 이용 구역")
+                            }
+                            if !suggestion.lot.verified { InfoBadge(kind: .needsCheck) }
+                        }
+                    }
                     Spacer(minLength: 0)
                     if let note = suggestion.lot.note?.text(), !note.isEmpty {
                         InfoButton(title: "이 안내의 근거", lines: [note])
                     }
-                }
-                FlowLayout(spacing: 8) {
-                    if suggestion.isOfficialNearest {
-                        InfoBadge(kind: .verified, title: "가장 가까움 (공식 안내)")
-                    } else if suggestion.isListedForVenue {
-                        InfoBadge(kind: .verified, title: "이 공연장 이용 구역")
-                    }
-                    if !suggestion.lot.verified { InfoBadge(kind: .needsCheck) }
                 }
                 FlowLayout(spacing: 14) {
                     if let gate = gateName, !gate.isEmpty {

@@ -202,11 +202,11 @@ struct RouteScreen: View {
                 AdaptiveStack(spacing: 16) {
                     Label {
                         if let distance = plan.totalDistanceM { Text(verbatim: RouteFormat.distance(distance)) }
-                        else { Text("거리 일부 미확인") }
+                        else { Text("거리 미확인") }
                     } icon: { Image(systemName: "ruler") }
                     Label {
                         if let seconds = plan.totalSeconds { Text("\(RouteFormat.duration(seconds)) (추정)") }
-                        else { Text("소요 시간 산정 불가") }
+                        else { Text("시간 미확인") }
                     } icon: { Image(systemName: "clock") }
                     Label { Text("\(plan.steps.count)단계") } icon: { Image(systemName: "list.number") }
                 }

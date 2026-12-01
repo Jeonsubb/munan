@@ -30,7 +30,12 @@ struct RootView: View {
     @State private var selection: AppTab = .home
 
     var body: some View {
-        if let route = Self.route(from: environment.launch.initialRoute) {
+        if let id = environment.launch.initialRoute.flatMap({ $0.hasPrefix("performance:") ? String($0.dropFirst("performance:".count)) : nil }) {
+            NavigationStack {
+                PerformanceLoader(performanceID: id)
+                    .navigationDestination(for: VenueRoute.self) { $0.destination }
+            }
+        } else if let route = Self.route(from: environment.launch.initialRoute) {
             NavigationStack {
                 route.destination
                     .navigationDestination(for: VenueRoute.self) { $0.destination }
@@ -95,6 +100,23 @@ struct RootView: View {
             case "settings": selection = .settings
             default: break
             }
+        }
+    }
+}
+
+/// 공연 id로 공연 상세를 바로 여는 화면(화면 점검용 실행 인자에서 쓴다).
+private struct PerformanceLoader: View {
+    @Environment(AppEnvironment.self) private var environment
+    var performanceID: String
+    @State private var performance: Performance?
+
+    var body: some View {
+        Group {
+            if let performance { PerformanceDetailView(performance: performance) } else { ProgressView() }
+        }
+        .task {
+            let loaded = await environment.performances.performances(language: .current, forceRefresh: false)
+            performance = loaded.value.first { $0.id == performanceID }
         }
     }
 }

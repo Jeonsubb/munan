@@ -71,7 +71,7 @@ struct EvacuationScreen: View {
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 8) {
                     Label {
-                        Text("비상시에는 안내 요원을 먼저 따르세요").font(.headline)
+                        Text("비상시엔 안내 요원 먼저").font(.headline)
                     } icon: {
                         Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(StatusTone.danger.color)
                     }
@@ -115,17 +115,19 @@ private struct EvacuationCard: View {
         VStack(alignment: .leading, spacing: 10) {
             SolidCard {
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .top) {
-                        Label {
-                            Text("\(order). \(venue.place(route.exitPlaceId)?.name.text() ?? route.exitPlaceId)").font(.headline)
-                        } icon: {
-                            Image(systemName: "figure.walk.departure")
+                    HStack(alignment: .center) {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label {
+                                Text("\(order). \(venue.place(route.exitPlaceId)?.name.text() ?? route.exitPlaceId)").font(.headline)
+                            } icon: {
+                                Image(systemName: "figure.walk.departure")
+                            }
+                            FlowLayout(spacing: 8) {
+                                badges
+                            }
                         }
                         Spacer(minLength: 0)
                         if let note = route.note?.text(), !note.isEmpty { InfoButton(title: "이 경로의 근거", lines: [note]) }
-                    }
-                    FlowLayout(spacing: 8) {
-                        badges
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         ForEach(Array(places.enumerated()), id: \.offset) { index, place in
@@ -134,6 +136,7 @@ private struct EvacuationCard: View {
                                 Image(systemName: place.kind.symbolName).frame(width: 22).accessibilityHidden(true)
                                 Text(verbatim: place.name.text().isEmpty ? String(localized: place.kind.title) : place.name.text())
                                     .font(.body)
+                                    .compactLines(1)
                             }
                         }
                     }

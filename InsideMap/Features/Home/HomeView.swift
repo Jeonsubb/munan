@@ -47,7 +47,8 @@ final class HomeViewModel {
 
     var weekTitle: String {
         let range = weekRange
-        let format = Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: Calendar.seoul.timeZone)
+        var format = Date.FormatStyle.dateTime.month(.abbreviated).day()
+        format.timeZone = Calendar.seoul.timeZone
         return "\(range.start.formatted(format)) ~ \(range.end.formatted(format))"
     }
 
@@ -136,6 +137,7 @@ struct HomeView: View {
 
     private func reload(force: Bool) async {
         await model.load(using: environment.performances, force: force)
+        if environment.launch.initialTab == "homeWeek", model.weekOffset == 0, model.week.isEmpty { model.jumpToNearestWeekWithData() }
         await environment.tickets.check(model.loaded?.value ?? []) { environment.venue($0)?.name.text() }
     }
 
@@ -280,6 +282,7 @@ struct PerformanceRow: View {
                     Text(verbatim: performance.title)
                         .font(.headline)
                         .multilineTextAlignment(.leading)
+                        .compactLines(2)
                     if !performance.dateText.isEmpty {
                         Label { Text(verbatim: performance.dateText) } icon: { Image(systemName: "calendar") }
                             .font(.subheadline)
@@ -345,7 +348,7 @@ struct PerformanceDetailView: View {
                 AdaptiveStack(spacing: 16, verticalAlignment: .top) {
                     PosterThumbnail(url: performance.imageURL, width: 110)
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(verbatim: performance.title).font(.title2.weight(.bold))
+                        Text(verbatim: performance.title).font(.title3.weight(.bold)).compactLines(2)
                         if let artist = performance.artist { Text(verbatim: artist).font(.body).foregroundStyle(Color.subtleText) }
                         if !performance.dateText.isEmpty {
                             Label { Text(verbatim: performance.dateText) } icon: { Image(systemName: "calendar") }

@@ -408,6 +408,21 @@ struct PickerRow<Content: View>: View {
     }
 }
 
+/// 보통 글자 크기에서는 줄 수를 제한해 화면을 간결하게 하고, 접근성 글자 크기에서는 전체를 보여 준다.
+/// 잘린 글도 VoiceOver는 전체를 읽는다.
+struct CompactLines: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var limit: Int
+
+    func body(content: Content) -> some View {
+        content.lineLimit(typeSize.isAccessibilitySize ? nil : limit)
+    }
+}
+
+extension View {
+    func compactLines(_ limit: Int) -> some View { modifier(CompactLines(limit: limit)) }
+}
+
 /// 긴 설명을 화면에서 빼고 필요할 때만 열어 보게 하는 버튼. 화면에는 "i" 기호만 남는다.
 struct InfoButton: View {
     var title: LocalizedStringKey = "자세한 설명"

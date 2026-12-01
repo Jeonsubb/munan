@@ -63,7 +63,7 @@ final class AccessibilityAuditTests: XCTestCase {
     func testVisualScreensExposeTextEquivalents() {
         var app = XCUIApplication.insideMap(extra: ["-UITestSkipOnboarding", "-UITestRoute", "seatView:kspo_dome"])
         app.launch()
-        let summary = app.staticTexts.matching(identifier: "seatView.summary").firstMatch
+        let summary = app.descendants(matching: .any).matching(identifier: "seatView.summary").firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 20))
         XCTAssertTrue(summary.label.contains("%"), "가시 비율이 글로 제공되어야 한다: \(summary.label)")
         let scene = app.descendants(matching: .any).matching(identifier: "seatView.scene").firstMatch
@@ -87,6 +87,6 @@ final class AccessibilityAuditTests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "0")
         toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap()
         XCTAssertEqual(toggle.value as? String, "1")
-        XCTAssertTrue(app.staticTexts.matching(identifier: "seatView.summary").firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "seatView.summary").firstMatch.exists)
     }
 }

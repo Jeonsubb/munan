@@ -567,5 +567,8 @@
  "새 공연: %@": "New show: %@",
  "예매하러 가기": "Book tickets",
  "예매 사이트를 엽니다.": "Opens the booking site.",
- "이 공연장에 새 공연이 올라오면 알려 드립니다.": "Notifies you when a new show is listed at this venue."
+ "이 공연장에 새 공연이 올라오면 알려 드립니다.": "Notifies you when a new show is listed at this venue.",
+ "거리 미확인": "Distance unknown",
+ "시간 미확인": "Time unknown",
+ "비상시엔 안내 요원 먼저": "In an emergency, follow staff first"
 }
