@@ -88,7 +88,7 @@ struct HomeView: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppBackground())
             .navigationTitle("문 안쪽 지도")
             .navigationDestination(for: Performance.self) { PerformanceDetailView(performance: $0) }
             .navigationDestination(for: VenueRoute.self) { $0.destination }
@@ -106,17 +106,25 @@ struct HomeView: View {
         Button {
             showMobility = true
         } label: {
-            GlassCard(padding: 14) {
-                HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("예매 전에, 문 안쪽까지")
+                    .font(.title2.weight(.bold))
+                HStack(spacing: 12) {
                     Image(systemName: environment.mobility.symbolName)
-                        .font(.title)
-                        .frame(minWidth: 44, minHeight: 44)
+                        .font(.title2)
+                        .frame(width: 48, height: 48)
+                        .background(Color.white.opacity(0.18), in: Circle())
                         .accessibilityHidden(true)
-                    Text(environment.mobility.title).font(.title3.weight(.bold))
+                    Text(environment.mobility.title).font(.headline)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").foregroundStyle(Color.subtleText).accessibilityHidden(true)
+                    Image(systemName: "chevron.right").font(.headline).accessibilityHidden(true)
                 }
             }
+            .foregroundStyle(.white)
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Brand.gradient, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .shadow(color: Color(red: 0.04, green: 0.18, blue: 0.42).opacity(0.3), radius: 14, y: 8)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -376,7 +384,7 @@ struct PerformanceDetailView: View {
             }
             .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("공연 상세")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {

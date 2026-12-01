@@ -66,7 +66,7 @@ struct ReportListView: View {
             }
             .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("사용자 제보")
         .task { await model.load(store: environment.reports, venueID: venueID) }
         .refreshable { await model.load(store: environment.reports, venueID: venueID) }

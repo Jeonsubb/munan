@@ -72,7 +72,7 @@ struct VenueListView: View {
                 }
                 .padding(20)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(AppBackground())
             .navigationTitle("공연장")
             .navigationDestination(for: VenueRoute.self) { $0.destination }
         }
@@ -130,7 +130,7 @@ struct VenueHubView: View {
             }
             .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle(Text(verbatim: venue.name.text()))
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
@@ -166,6 +166,20 @@ struct VenueFeatureGrid: View {
         var hint: LocalizedStringKey
         var symbol: String
         var route: VenueRoute
+
+        /// 기능마다 다른 색. 흰 기호와의 대비가 4.5:1 이상인 짙은 색만 쓴다.
+        var color: Color {
+            switch id {
+            case "seat": return Color(red: 0.04, green: 0.31, blue: 0.61)
+            case "route": return Color(red: 0.04, green: 0.42, blue: 0.42)
+            case "ask": return Color(red: 0.36, green: 0.25, blue: 0.66)
+            case "facilities": return Color(red: 0.04, green: 0.42, blue: 0.18)
+            case "evacuation": return Color(red: 0.63, green: 0.08, blue: 0.10)
+            case "parking": return Color(red: 0.23, green: 0.25, blue: 0.62)
+            case "reports": return Color(red: 0.60, green: 0.29, blue: 0.00)
+            default: return Color(red: 0.24, green: 0.29, blue: 0.36)
+            }
+        }
     }
 
     private var items: [Item] {
@@ -189,9 +203,10 @@ struct VenueFeatureGrid: View {
                     SolidCard(padding: 14) {
                         VStack(spacing: 10) {
                             Image(systemName: item.symbol)
-                                .font(.system(.largeTitle))
-                                .foregroundStyle(.tint)
-                                .frame(minHeight: 44)
+                                .font(.system(.title, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 62, height: 62)
+                                .background(item.color.gradient, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                                 .accessibilityHidden(true)
                             Text(item.title)
                                 .font(.headline)

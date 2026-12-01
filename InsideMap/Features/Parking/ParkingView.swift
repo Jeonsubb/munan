@@ -123,7 +123,7 @@ struct ParkingView: View {
             }
             .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("주차")
         .refreshable { await model.load(using: environment.parking, force: true) }
         .task {

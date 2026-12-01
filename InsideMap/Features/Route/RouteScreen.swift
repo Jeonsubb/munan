@@ -102,7 +102,7 @@ struct RouteScreen: View {
             }
             .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("문 안쪽 동선")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

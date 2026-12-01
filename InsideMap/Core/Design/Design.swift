@@ -50,6 +50,24 @@ extension Color {
     })
 }
 
+/// 화면 바탕. 위쪽에 브랜드 색을 옅게 깔아 기본 설정 화면과 구분되게 한다.
+struct AppBackground: View {
+    var body: some View {
+        ZStack {
+            Color(.systemGroupedBackground)
+            LinearGradient(colors: [Color.accentColor.opacity(0.20), Color.accentColor.opacity(0.05), .clear],
+                           startPoint: .top, endPoint: .center)
+        }
+        .ignoresSafeArea()
+    }
+}
+
+enum Brand {
+    /// 흰 글자와의 대비가 7:1 이상인 짙은 파랑에서 청록으로 가는 그러데이션.
+    static let gradient = LinearGradient(colors: [Color(red: 0.04, green: 0.18, blue: 0.42), Color(red: 0.03, green: 0.36, blue: 0.52)],
+                                         startPoint: .topLeading, endPoint: .bottomTrailing)
+}
+
 // MARK: - 접근성 환경
 
 private struct ForceOpaqueSurfacesKey: EnvironmentKey {
@@ -122,7 +140,8 @@ struct SolidCard<Content: View>: View {
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(.secondarySystemGroupedBackground), in: shape)
-            .overlay(shape.strokeBorder(Color.primary.opacity(contrast == .increased ? 0.6 : 0.1), lineWidth: contrast == .increased ? 1.5 : 0.5))
+            .overlay(shape.strokeBorder(Color.primary.opacity(contrast == .increased ? 0.6 : 0.06), lineWidth: contrast == .increased ? 1.5 : 0.5))
+            .shadow(color: Color.black.opacity(0.07), radius: 10, y: 4)
     }
 }
 

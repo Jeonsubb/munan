@@ -61,7 +61,7 @@ struct EvacuationScreen: View {
             }
             .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("비상 대피")
         .navigationBarTitleDisplayMode(.inline)
     }

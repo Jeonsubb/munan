@@ -67,7 +67,7 @@ struct GuideView: View {
                 .accessibilityIdentifier(page < lastPage ? "guide.next" : "guide.start")
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .sensoryFeedback(.selection, trigger: page)
     }
 

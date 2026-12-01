@@ -158,7 +158,7 @@ struct PlannerScreen: View {
                 ProgressView("배치 화면을 준비하는 중입니다.")
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("기획사 모드")
         .navigationBarTitleDisplayMode(.inline)
         .task { if model == nil { model = PlannerViewModel(venue: venue, config: environment.venues.scene(for: venue.id)) } }

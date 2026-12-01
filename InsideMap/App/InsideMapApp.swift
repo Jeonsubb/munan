@@ -10,6 +10,7 @@ struct InsideMapApp: App {
         let environment = environment
         WindowGroup {
             RootView()
+                .fontDesign(.rounded)
                 .environment(environment)
                 .environment(\.forceOpaqueSurfaces, environment.launch.forceOpaqueSurfaces)
                 .modelContainer(environment.container)

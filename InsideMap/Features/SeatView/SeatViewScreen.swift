@@ -83,7 +83,7 @@ struct SeatViewScreen: View {
                 ProgressView("3D 모델을 여는 중입니다.")
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("3D 좌석 시야")
         .navigationBarTitleDisplayMode(.inline)
         .task {

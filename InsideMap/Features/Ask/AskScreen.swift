@@ -92,7 +92,7 @@ struct AskScreen: View {
         Group {
             if let model { content(model) } else { ProgressView("확인된 정보를 모으는 중입니다.") }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(AppBackground())
         .navigationTitle("AI에게 묻기")
         .navigationBarTitleDisplayMode(.inline)
         .task {
