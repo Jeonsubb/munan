@@ -37,6 +37,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.jeonsubb.InsideMap.ticketcheck]
         KSPOParkingAPIKey: $(KSPO_PARKING_API_KEY)
         KCISAServiceKey: $(KCISA_SERVICE_KEY)
         DataGoKrServiceKey: $(DATA_GO_KR_SERVICE_KEY)

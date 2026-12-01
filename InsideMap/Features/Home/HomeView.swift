@@ -67,6 +67,7 @@ final class HomeViewModel {
 
 struct HomeView: View {
     @Environment(AppEnvironment.self) private var environment
+    @Environment(\.scenePhase) private var scenePhase
     @State private var model = HomeViewModel()
     @State private var showMobility = false
 
@@ -76,6 +77,7 @@ struct HomeView: View {
                 LazyVStack(alignment: .leading, spacing: 20) {
                     mobilityCard
                     venueFilter
+                    ticketAlertToggle
                     content
                     if let loaded = model.loaded {
                         DataSourceFooter(datasets: loaded.datasets, origin: loaded.origin, fetchedAt: loaded.fetchedAt,
@@ -90,8 +92,12 @@ struct HomeView: View {
             .navigationTitle("문 안쪽 지도")
             .navigationDestination(for: Performance.self) { PerformanceDetailView(performance: $0) }
             .navigationDestination(for: VenueRoute.self) { $0.destination }
-            .refreshable { await model.load(using: environment.performances, force: true) }
-            .task { if model.loaded == nil { await model.load(using: environment.performances) } }
+            .refreshable { await reload(force: true) }
+            .task { if model.loaded == nil { await reload(force: false) } }
+            .onChange(of: scenePhase) { _, phase in
+                // 앱으로 돌아올 때마다 공연 목록을 다시 받아 새 공연을 확인한다.
+                if phase == .active, model.loaded != nil { Task { await reload(force: true) } }
+            }
             .sheet(isPresented: $showMobility) { MobilityOnboardingView() }
         }
     }
@@ -118,6 +124,29 @@ struct HomeView: View {
         .accessibilityValue(Text(environment.mobility.title))
         .accessibilityHint("이동 유형을 바꿉니다.")
         .accessibilityIdentifier("home.mobilityCard")
+    }
+
+    private func reload(force: Bool) async {
+        await model.load(using: environment.performances, force: force)
+        await environment.tickets.check(model.loaded?.value ?? []) { environment.venue($0)?.name.text() }
+    }
+
+    /// 선택한 공연장에 새 공연이 올라오면 알림을 받는 스위치.
+    @ViewBuilder
+    private var ticketAlertToggle: some View {
+        if let venueID = model.venueFilter {
+            SolidCard(padding: 12) {
+                Toggle(isOn: Binding(get: { environment.tickets.isFollowing(venueID) }, set: { on in
+                    Task { await environment.tickets.setFollowing(venueID, on, current: model.loaded?.value ?? []) }
+                })) {
+                    Label("새 공연 알림", systemImage: "bell.badge")
+                        .font(.headline)
+                }
+                .frame(minHeight: 44)
+                .accessibilityHint("이 공연장에 새 공연이 올라오면 알려 드립니다.")
+                .accessibilityIdentifier("home.ticketAlert")
+            }
+        }
     }
 
     private var venueFilter: some View {
@@ -344,9 +373,6 @@ struct PerformanceDetailView: View {
                     }
                 }
 
-                if let url = performance.detailURL {
-                    SecondaryActionButton(title: "예매 페이지 열기", systemImage: "safari") { openURL(url) }
-                }
             }
             .padding(20)
         }
@@ -355,12 +381,22 @@ struct PerformanceDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             BottomActionBar {
-                PrimaryActionButton(title: isBooked ? "예매 표시 해제" : "예매했어요",
-                                    systemImage: isBooked ? "bookmark.slash" : "bookmark",
-                                    hint: "공연 당일에 주차 상황과 추천 도착 시각을 알려 드립니다.") {
-                    Task { await toggleBooking() }
+                if let url = performance.detailURL {
+                    PrimaryActionButton(title: "예매하러 가기", systemImage: "ticket", hint: "예매 사이트를 엽니다.") { openURL(url) }
+                        .accessibilityIdentifier("detail.openBooking")
                 }
+                Button {
+                    Task { await toggleBooking() }
+                } label: {
+                    Label(isBooked ? "예매 표시 해제" : "예매했어요", systemImage: isBooked ? "bookmark.slash" : "bookmark")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 28)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
                 .disabled(working)
+                .accessibilityHint("공연 당일에 주차 상황과 추천 도착 시각을 알려 드립니다.")
                 .accessibilityIdentifier("detail.bookButton")
             }
         }

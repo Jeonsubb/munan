@@ -66,6 +66,22 @@ final class DataTests: XCTestCase {
         XCTAssertEqual(buckets.first { $0.hour == 14 }?.dominant, .full)
     }
 
+    @MainActor
+    func testTicketWatcherDetectsOnlyNewUpcomingPerformancesAtFollowedVenues() {
+        let calendar = Calendar.seoul
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1))!
+        func make(_ id: String, venue: String?, day: Int) -> Performance {
+            let date = calendar.date(from: DateComponents(year: 2026, month: 12, day: day))
+            return Performance(id: id, title: id, dateText: "", startDate: date, endDate: date, venueText: nil, venueID: venue,
+                               artist: nil, imageURL: nil, detailURL: nil, datasetID: "x")
+        }
+        let current = [make("old", venue: "kspo_dome", day: 20), make("new", venue: "kspo_dome", day: 20),
+                       make("other", venue: "sk_handball", day: 20), make("ended", venue: "kspo_dome", day: -5), make("novenue", venue: nil, day: 20)]
+        let found = TicketWatcher.detect(current: current, seen: ["old"], followed: ["kspo_dome"], now: now, includePast: false)
+        XCTAssertEqual(found.map(\.id), ["new"])
+        XCTAssertEqual(TicketWatcher.detect(current: current, seen: ["old"], followed: [], now: now, includePast: false).count, 0)
+    }
+
     func testVenueAliasMatching() {
         let venue = Venue(id: "kspo_dome", name: LocalizedText(ko: "KSPO DOME", en: "KSPO DOME"), aliases: ["체조경기장"], summary: nil,
                           sources: [], floors: [], places: [], links: [], seatZones: [], evacuation: [])

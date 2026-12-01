@@ -114,9 +114,18 @@ final class DefaultPerformanceRepository: PerformanceRepository {
         self.bundle = bundle
     }
 
+    /// 시험용: 이 id의 공연을 빼 두었다가, 풀어도 된다는 조건이 참이 된 뒤의 새로 고침부터 포함한다
+    /// ("알림을 켠 뒤에 새 공연이 올라온 상황"을 실제 데이터로 재현).
+    var holdBackUntilRefreshID: String?
+    var canReleaseHoldBack: () -> Bool = { true }
+    private var holdBackReleased = false
+
     func performances(language: AppLanguage, forceRefresh: Bool) async -> Loaded<[Performance]> {
         if !forceRefresh, let hit = memory[language] { return hit }
-        let result = await load(language: language)
+        var result = await load(language: language)
+        if let id = holdBackUntilRefreshID, !holdBackReleased {
+            if forceRefresh, canReleaseHoldBack() { holdBackReleased = true } else { result.value.removeAll { $0.id == id } }
+        }
         memory[language] = result
         return result
     }

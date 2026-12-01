@@ -9,6 +9,8 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
     override init() {
         super.init()
         center.delegate = self
+        let book = UNNotificationAction(identifier: TicketWatcher.bookAction, title: String(localized: "예매 페이지 열기"), options: [.foreground])
+        center.setNotificationCategories([UNNotificationCategory(identifier: TicketWatcher.category, actions: [book], intentIdentifiers: [])])
     }
 
     func requestAuthorization() async -> Bool {
@@ -80,6 +82,16 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
     }
 
     private static func identifier(_ performanceID: String) -> String { "booked-" + performanceID }
+
+    /// 알림을 눌렀을 때: (공연 id, 바로 열 예매 주소)
+    var onOpen: ((String, String?) -> Void)?
+
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        let info = response.notification.request.content.userInfo
+        guard let id = info["performanceID"] as? String else { return }
+        let booking = response.actionIdentifier == TicketWatcher.bookAction ? info["bookingURL"] as? String : nil
+        await MainActor.run { self.onOpen?(id, booking) }
+    }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
                                             willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {

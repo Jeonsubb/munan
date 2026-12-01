@@ -4,13 +4,22 @@ import SwiftUI
 @main
 struct InsideMapApp: App {
     @State private var environment = AppEnvironment()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
+        let environment = environment
         WindowGroup {
             RootView()
                 .environment(environment)
                 .environment(\.forceOpaqueSurfaces, environment.launch.forceOpaqueSurfaces)
                 .modelContainer(environment.container)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { TicketWatcher.scheduleBackgroundCheck() }
+        }
+        .backgroundTask(.appRefresh(TicketWatcher.backgroundTaskID)) {
+            await environment.checkNewPerformances(forceRefresh: true)
+            await MainActor.run { TicketWatcher.scheduleBackgroundCheck() }
         }
     }
 }
@@ -63,6 +72,15 @@ struct RootView: View {
             NavigationStack { SettingsView() }
                 .tabItem { Label("설정", systemImage: "gearshape") }
                 .tag(AppTab.settings)
+        }
+        .sheet(item: Binding(get: { environment.openedPerformance }, set: { environment.openedPerformance = $0 })) { performance in
+            NavigationStack {
+                PerformanceDetailView(performance: performance)
+                    .navigationDestination(for: VenueRoute.self) { $0.destination }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button("닫기") { environment.openedPerformance = nil } }
+                    }
+            }
         }
         .fullScreenCover(isPresented: Binding(get: { !environment.hasChosenMobility }, set: { if !$0 { environment.hasChosenMobility = true } })) {
             GuideView()
