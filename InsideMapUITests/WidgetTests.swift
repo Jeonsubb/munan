@@ -26,11 +26,11 @@ final class WidgetTests: XCTestCase {
         let search = springboard.searchFields.firstMatch
         if search.waitForExistence(timeout: 5) {
             search.tap()
-            search.typeText("문 안쪽")
+            search.typeText("문안")
             notes.append("search=true")
         } else { notes.append("search=false") }
         sleep(2)
-        let cell = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "문 안쪽 지도")).firstMatch
+        let cell = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "문안")).firstMatch
         if cell.waitForExistence(timeout: 5) { cell.tap(); notes.append("cell=true") } else { notes.append("cell=false") }
         sleep(2)
         // 위젯 상세 화면 아래쪽의 "위젯 추가" 버튼. 같은 이름의 메뉴 항목과 구분하기 위해 좌표로 누른다.

@@ -518,7 +518,7 @@ enum PlannerReport {
         let margin: CGFloat = 40
         let format = UIGraphicsPDFRendererFormat()
         format.documentInfo = [kCGPDFContextTitle as String: String(localized: "휠체어석 시야 점수 보고서"),
-                               kCGPDFContextCreator as String: "문 안쪽 지도"]
+                               kCGPDFContextCreator as String: "문안"]
         let renderer = UIGraphicsPDFRenderer(bounds: page, format: format)
         return renderer.pdfData { context in
             context.beginPage()

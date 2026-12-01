@@ -1,5 +1,5 @@
 // 앱 아이콘(1024px)을 그린다. usage: make_icon <out.png>
-// 열린 문과 그 안쪽으로 이어지는 점선 경로, 경로 끝의 좌석 표시로 "문 안쪽 지도"를 나타낸다.
+// 열린 문과 그 안쪽으로 이어지는 점선 경로, 경로 끝의 좌석 표시로 "문안"을 나타낸다.
 import AppKit
 import CoreGraphics
 

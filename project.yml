@@ -29,7 +29,7 @@ targets:
     info:
       path: InsideMap/Info.plist
       properties:
-        CFBundleDisplayName: 문 안쪽 지도
+        CFBundleDisplayName: 문안
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [ko, en]
@@ -66,7 +66,7 @@ targets:
     info:
       path: InsideMapWidget/Info.plist
       properties:
-        CFBundleDisplayName: 문 안쪽 지도
+        CFBundleDisplayName: 문안
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

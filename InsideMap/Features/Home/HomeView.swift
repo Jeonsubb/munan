@@ -90,7 +90,7 @@ struct HomeView: View {
                 .padding(.vertical, 12)
             }
             .background(AppBackground())
-            .navigationTitle("문 안쪽 지도")
+            .navigationTitle("문안")
             .navigationDestination(for: Performance.self) { PerformanceDetailView(performance: $0) }
             .navigationDestination(for: VenueRoute.self) { $0.destination }
             .refreshable { await reload(force: true) }

@@ -91,7 +91,7 @@ final class DemoScenarioTests: XCTestCase {
         XCTAssertTrue(element("guide.next").waitForExistence(timeout: 30))
         // 앱 화면이 처음 나타난 시각. 녹화 영상의 시간축을 맞추는 첫 번째 기준점으로 쓴다.
         NSLog("DEMOSYNC|appear")
-        scene(0, "앱 소개: 문 안쪽 지도는 출입문에서 좌석까지의 길과 그 자리의 시야를 예매 전에 보여 줍니다")
+        scene(0, "앱 소개: 문안은 출입문에서 좌석까지의 길과 그 자리의 시야를 예매 전에 보여 줍니다")
         pause(6.0)
         for _ in 0..<3 {
             tap("guide.next")
